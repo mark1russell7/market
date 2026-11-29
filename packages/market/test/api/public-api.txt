@@ -1228,7 +1228,7 @@ export declare const SUPPLY_CODES: readonly ["supplies-format", "supplies-twice"
 export declare const SUPPLY_FORMAT = "supply-catalog/1";
 
 ### build/supplies-entry.d.ts#SUPPLY_KINDS
-export declare const SUPPLY_KINDS: readonly ["water", "food", "power", "light", "heat", "first-aid", "communication"];
+export declare const SUPPLY_KINDS: readonly ["water", "food", "power", "light", "heat", "first-aid", "communication", "protection"];
 
 ### build/supplies-entry.d.ts#ScaledReason
 interface ScaledReason {

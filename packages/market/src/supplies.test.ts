@@ -63,7 +63,16 @@ describe("the reference catalog of supplies", () => {
       "supplies-no-read communication.mesh-text-node",
       "supplies-no-read communication.mesh-text-node",
       "supplies-no-read power.anker-737",
-      "supplies-no-read power.anker-737",
+      "supplies-no-read power.anker-737",      "supplies-no-read protection.respirator-n95",
+      "supplies-no-read protection.respirator-p100",
+      "supplies-no-read protection.respirator-elastomeric-half",
+      "supplies-no-read protection.respirator-elastomeric-full",
+      "supplies-no-read protection.filter-p100",
+      "supplies-no-read protection.cartridge-organic-vapor",
+      "supplies-no-read protection.cartridge-acid-gas",
+      "supplies-no-read protection.cartridge-combination",
+      "supplies-no-read protection.duct-tape",
+      "supplies-no-read protection.plastic-sheet",
     ]);
   });
 
@@ -152,6 +161,30 @@ describe("the reference catalog of supplies", () => {
     expect(bottled.map((product) => [product.id, product.title])).toEqual([["water.jug-1gal", "Drinking water, commercially bottled, in a jug of 1 gal"]]);
   });
 
+  it("gives each protection item one count of its class, and the tape and the sheet in a length and an area", () => {
+    const protection = SUPPLY_CATALOG.products.filter((product) => product.kind === "protection");
+    expect(protection.map((product) => product.id)).toEqual([
+      "protection.respirator-n95",
+      "protection.respirator-p100",
+      "protection.respirator-elastomeric-half",
+      "protection.respirator-elastomeric-full",
+      "protection.filter-p100",
+      "protection.cartridge-organic-vapor",
+      "protection.cartridge-acid-gas",
+      "protection.cartridge-combination",
+      "protection.duct-tape",
+      "protection.plastic-sheet",
+    ]);
+    for (const product of protection.slice(0, 8)) {
+      const gifts = giftsOf(SUPPLY_CATALOG, product.id, 3);
+      expect(gifts, product.id).toEqual([{ resource: product.gives[0]!.resource, read: true, amount: 3, unit: "{each}" }]);
+    }
+    expect(giftsOf(SUPPLY_CATALOG, "protection.duct-tape", 2)).toEqual([{ resource: "tape.duct", read: true, amount: expect.closeTo(2 * 54.864, 9), unit: "m" }]);
+    expect(giftsOf(SUPPLY_CATALOG, "protection.plastic-sheet", 1)).toEqual([{ resource: "sheet.plastic", read: true, amount: expect.closeTo(23.22576, 9), unit: "m^2" }]);
+    const kinds = new Map(SUPPLY_CATALOG.resources.map((resource) => [resource.code, resource.kind]));
+    for (const product of protection) for (const gift of product.gives) expect(kinds.get(gift.resource), product.id).toBe("protection");
+  });
+
   it("keeps a gift with no read as no read, not as 0", () => {
     const [gift] = giftsOf(SUPPLY_CATALOG, "power.anker-737", 2);
     expect(gift?.read).toBe(false);
@@ -178,6 +211,8 @@ describe("the reference catalog of supplies", () => {
       "communication.am-fm-radio",
       "communication.mesh-text-node",
       "power.anker-737",
+      "protection.duct-tape",
+      "protection.plastic-sheet",
     ]);
     for (const product of sized) {
       const size = product.size!;
@@ -419,7 +454,7 @@ describe("the gate of the catalog", () => {
   it("refuses a resource with a kind that is not a supply kind", () => {
     const resources = SUPPLY_CATALOG.resources.map((resource) => (resource.code === "food.no-cook" ? { ...resource, kind: "snacks" as never } : resource));
     expect(errors({ ...SUPPLY_CATALOG, resources })).toEqual(["supplies-kind"]);
-    expect(SUPPLY_CATALOG.resources.map((resource) => resource.kind)).toEqual(["water", "water", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "power", "power", "heat", "heat", "heat"]);
+    expect(SUPPLY_CATALOG.resources.map((resource) => resource.kind)).toEqual(["water", "water", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "power", "power", "heat", "heat", "heat", "protection", "protection", "protection", "protection", "protection", "protection", "protection", "protection", "protection", "protection"]);
   });
 
   it("refuses a unit from JSON that is not a known unit, in an amount and in a resource, and does not throw", () => {

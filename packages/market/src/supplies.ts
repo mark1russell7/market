@@ -16,8 +16,8 @@ import { buyCandidates, type BuyCandidate, type CandidateOptions, type ProductWa
 /** The format of a catalog of supplies. */
 export const SUPPLY_FORMAT = "supply-catalog/1";
 
-/** The kinds of the supplies. */
-export const SUPPLY_KINDS = ["water", "food", "power", "light", "heat", "first-aid", "communication"] as const;
+/** The kinds of the supplies. Since 0.12.0, the kind `protection` holds the respirators, their filters and cartridges, and the materials to seal a room. */
+export const SUPPLY_KINDS = ["water", "food", "power", "light", "heat", "first-aid", "communication", "protection"] as const;
 
 /** A kind of a supply. */
 export type SupplyKind = (typeof SUPPLY_KINDS)[number];
