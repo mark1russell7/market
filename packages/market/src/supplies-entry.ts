@@ -18,6 +18,7 @@ export {
   soakWater,
   quickSoakWater,
   fuelEnergyPerMass,
+  foodEnergyPerMass,
   giftsOf,
   kitMax,
   supplyWants,

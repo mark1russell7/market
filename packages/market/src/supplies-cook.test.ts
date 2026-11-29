@@ -1,6 +1,6 @@
 import { canonicalUnit, divide, quantity, valueIn } from "@mark1russell7/quantity";
 import { describe, expect, it } from "vitest";
-import { checkSupplies, cookWater, fuelEnergyPerMass, giftsOf, quickSoakWater, soakWater, unsoakedCookWater, type CitedRate, type CitedSpan, type QuickSoak, type SupplyCatalog, type SupplyProduct, type SupplyResource } from "./supplies.ts";
+import { checkSupplies, cookWater, foodEnergyPerMass, fuelEnergyPerMass, giftsOf, quickSoakWater, soakWater, unsoakedCookWater, type CitedRate, type CitedSpan, type QuickSoak, type SupplyCatalog, type SupplyProduct, type SupplyResource } from "./supplies.ts";
 import { SUPPLY_CATALOG } from "./supplies-data.ts";
 
 const errors = (catalog: SupplyCatalog): string[] =>
@@ -212,6 +212,44 @@ describe("the stoves of the reference catalog", () => {
     expect(fuelEnergyPerMass(resource("fuel.butane"))).toBeDefined();
     expect("fuelEnergy" in resource("fuel.isobutane-mix")).toBe(false);
     expect(fuelEnergyPerMass(resource("fuel.isobutane-mix"))).toBeUndefined();
+  });
+});
+
+describe("the food energy of a food resource", () => {
+  it("gives the cited rate of each food in kcal/kg, and nothing for a resource with no food energy", () => {
+    expect(resource("food.legume-dry").foodEnergy).toEqual({ amount: 347, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.beans-pinto" });
+    expect(foodEnergyPerMass(resource("food.legume-dry"))).toEqual({ value: 3470, unit: "kcal/kg" });
+    expect(foodEnergyPerMass(resource("food.potato"))?.value).toBeCloseTo(770, 9);
+    expect(foodEnergyPerMass(resource("food.carrot"))?.value).toBeCloseTo(410, 9);
+    expect(foodEnergyPerMass(resource("food.no-cook"))).toBeUndefined();
+    expect(foodEnergyPerMass(resource("fuel.propane"))).toBeUndefined();
+  });
+
+  it("gives each food in a unit of mass a food energy, and the same rate as the energy of each of its products", () => {
+    const mass = SUPPLY_CATALOG.resources.filter((each) => each.kind === "food" && each.unit === "kg");
+    expect(mass.filter((each) => each.foodEnergy === undefined).map((each) => each.code)).toEqual([]);
+    expect(errors(SUPPLY_CATALOG)).not.toContain("supplies-food-energy");
+  });
+
+  it("refuses a food energy on a resource that is not food in a mass, and a bad rate", () => {
+    const potato = resource("food.potato");
+    const rate = potato.foodEnergy!;
+    expect(errors(withResource({ ...resource("water.stored"), foodEnergy: rate }))).toEqual(["supplies-food-energy"]);
+    expect(errors(withResource({ ...resource("food.no-cook"), foodEnergy: rate }))).toEqual(["supplies-food-energy"]);
+    expect(errors(withResource({ ...potato, foodEnergy: { ...rate, fact: "no.such-fact" } }))).toEqual(["supplies-fact"]);
+    expect(errors(withResource({ ...potato, foodEnergy: { ...rate, unit: "kJ/kg" } }))).toEqual(["supplies-unit"]);
+    expect(errors(withResource({ ...potato, foodEnergy: { ...rate, amount: 0 } }))).toEqual(["supplies-amount"]);
+  });
+
+  it("refuses a product with an energy rate that is not the food energy of its resource", () => {
+    const beans = product("food.beans-dry-1kg");
+    const legume = resource("food.legume-dry");
+    expect(errors(withResource({ ...legume, foodEnergy: { ...legume.foodEnergy!, amount: 340 } }))).toEqual(["supplies-food-energy"]);
+    const other = withResource({ ...legume, foodEnergy: { ...legume.foodEnergy!, fact: "fdc.oats" } });
+    expect(errors(other)).toEqual(["supplies-food-energy"]);
+    expect(checkSupplies(other).find((each) => each.code === "supplies-food-energy")?.id).toBe(beans.id);
+    // The same rate in other units is the same food energy.
+    expect(errors(withResource({ ...legume, foodEnergy: { amount: 3470, unit: "kcal", per: { amount: 1, unit: "kg" }, fact: "fdc.beans-pinto" } }))).toEqual([]);
   });
 });
 

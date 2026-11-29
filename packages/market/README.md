@@ -205,6 +205,7 @@ The entry `@mark1russell7/market/supplies` has the format and the gate of a cata
 | `soakWater(product)` | It gives the water of the cold soak of a dry food in `L/kg`, as `cookWater`. With no soak rate, it gives `undefined`. |
 | `quickSoakWater(product)` | Since 0.10.1, it gives the water of the quick soak of a dry food in `L/kg`, as `soakWater`. With no quick soak, it gives `undefined`. |
 | `fuelEnergyPerMass(resource)` | It gives the energy of a fuel in `kJ/kg`, for example 50327 kJ/kg for propane. A resource with no fuel energy gives `undefined`. |
+| `foodEnergyPerMass(resource)` | Since 0.11.10, it gives the food energy of a food in `kcal/kg`, for example 3470 kcal/kg for dry pinto beans. A resource with no food energy gives `undefined`. |
 | `buyListEnergy(catalog, units)` | It gives the food energy of each line of a buy list in `kcal`, with the resources of the product, and their sum. |
 
 `SUPPLY_CATALOG` is the reference catalog. Its facts come from Ready.gov (FEMA, a US federal work), from FoodData Central (USDA, CC0 1.0) and from the other sources of the catalog. It has gaps:
@@ -212,6 +213,7 @@ The entry `@mark1russell7/market/supplies` has the format and the gate of a cata
 - The energy of the power bank is no read. The page of the maker gives 24,000 mAh and no Wh, and a charge does not convert to energy without its voltage.
 - The flashlight, the sleeping bag, the first aid kit and the NOAA weather radio cite the kit list of Ready.gov. Their shelf life is no read, because the source gives no time.
 - Peanut butter gives `food.no-cook` in kcal: food that needs no water and no fuel. This is important in a long power cut. The unit of a resource is the unit that its next step takes. A cooking converter takes dry food in kg, and no-cook food goes to the food need in kcal. It has no series of average prices yet.
+- Since 0.11.10, each food resource in a unit of mass has its food energy (`foodEnergy`) from FoodData Central. It is the one table of the food energy of each food. The fresh potatoes, sweet potatoes, cabbage and carrots are for a garden harvest (`@mark1russell7/stack-yields`). No product gives them yet, and the fuel and the time to cook them are no read.
 - Since 0.8.7, the catalog has infant formula powder. Its resource and its product are in the tables below. The powder is not ready to feed: a converter mixes it with safe water first.
 - The canned soup is ready to serve, so it also gives `food.no-cook`. One can is 530 g, the portion of the FDC item, so it gives 217.3 kcal. It has no series of average prices yet.
 - Each product with a size in its definition has that size, and the soup has the 530 g of its FDC portion. A product with no known size has no field `size`. It does not have a no read. These products are the flashlight, the sleeping bag, the three stoves and the first aid kit. The two radios on batteries, the mesh text node and the power bank are also in this group.

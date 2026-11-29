@@ -73,6 +73,13 @@ export interface SupplyResource {
    * with no cited value has no field `fuelEnergy`. `fuelEnergyPerMass` gives the value in `kJ/kg`.
    */
   readonly fuelEnergy?: FuelEnergy | undefined;
+  /**
+   * The food energy of a mass of a food, for example 347 kcal in 100 g of dry pinto beans. Only a resource of the kind
+   * `food` with a unit of mass has it. It is the one table of the food energy of each food: a garden harvest and a
+   * product use the same rate. A product of one food resource with this field cites the same fact for its energy.
+   * `foodEnergyPerMass` gives the value in `kcal/kg`. Since 0.11.10.
+   */
+  readonly foodEnergy?: CitedRate | undefined;
 }
 
 /**
@@ -366,6 +373,7 @@ export const SUPPLY_CODES = [
   "supplies-no-reason",
   "supplies-energy",
   "supplies-cook-profile",
+  "supplies-food-energy",
 ] as const;
 
 /** A code of a finding of the catalog gate. */
@@ -448,6 +456,8 @@ const DEVICE_TIME_UNIT = "h";
 const COOK_WATER_UNIT = "L/kg";
 /** The unit of the energy of a fuel for each mass. */
 const FUEL_ENERGY_RATE_UNIT = "kJ/kg";
+/** The unit of the food energy of a food for each mass. */
+const FOOD_ENERGY_RATE_UNIT = "kcal/kg";
 /**
  * This function gives true for the unit of a size. That is a mass or a volume that converts to `kg` or `L`, or one
  * bare count, for example `{each}`. The kind of a unit is not sufficient. For example, `g/{each}` has the kind
@@ -529,7 +539,9 @@ function soundCatalog(input: unknown): { readonly catalog: SupplyCatalog; readon
  * - An error for a cited rate or time with no fact of the catalog, or with an amount that is not more than 0.
  * - An error for a cited rate or time with a unit that does not fit. The cook water is a volume for each volume or
  *   mass. The bulk is a mass for each volume. The cook time converts to `min`. The fuel energy of a resource is an
- *   energy for each mass, with a heating value.
+ *   energy for each mass, with a heating value. The food energy of a resource is a food energy for each mass.
+ * - An error `supplies-food-energy` for a food energy on a resource that is not food in a unit of mass. And an error
+ *   for a product of one food resource with a food energy, when the rate of the energy of the product is different.
  * - An error for cook facts on a product that is not food, and for a cook water for each volume with no bulk mass.
  *   The soak water and the quick soak water have the same checks as the cook water. A quick soak has a boil time.
  * - An error for a stove that burns a resource that is not in the catalog, or a resource that is not of the kind heat.
@@ -627,6 +639,8 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
   };
 
   const resources = new Map<string, SupplyResource>();
+  // The resources of the kind food in a unit of mass with a food energy. A product of one of them cites the same rate.
+  const foodRates = new Map<string, CitedRate>();
   for (const resource of catalog.resources) {
     if (resources.has(resource.code)) error("supplies-twice", "resource", resource.code, `The resource ${resource.code} is two times in the catalog.`);
     if (!known(resource.unit)) error("supplies-unit", "resource", resource.code, `The unit ${String(resource.unit)} of the resource ${resource.code} is not a known unit.`);
@@ -637,6 +651,14 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
       const heating: unknown = isRecord(resource.fuelEnergy) ? resource.fuelEnergy.heating : undefined;
       if (isRecord(resource.fuelEnergy) && !(HEATING_VALUES as readonly unknown[]).includes(heating))
         error("supplies-amount", "resource", resource.code, `The fuel energy of the resource ${resource.code} has the heating value ${String(heating)}. It must be ${HEATING_VALUES.join(" or ")}.`);
+    }
+    if (resource.foodEnergy !== undefined) {
+      rate("resource", resource.code, "food energy", resource.foodEnergy, [ENERGY_UNIT], [MASS_UNIT]);
+      noBound("resource", resource.code, "food energy", resource.foodEnergy);
+      // A unit that is not known has its own error, supplies-unit.
+      if (resource.kind !== "food" || (known(resource.unit) && !convertible(resource.unit, MASS_UNIT)))
+        error("supplies-food-energy", "resource", resource.code, `The resource ${resource.code} has a food energy. Only a resource of the kind food with a unit of mass has one.`);
+      else if (isRecord(resource.foodEnergy)) foodRates.set(resource.code, resource.foodEnergy);
     }
     resources.set(resource.code, resource);
   }
@@ -1053,6 +1075,23 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
     }
   }
 
+  // A product of one food resource with a food energy cites the same rate as the resource: the catalog has one food energy for each food.
+  for (const product of catalog.products) {
+    if (!Array.isArray(product.gives)) continue;
+    const foods = product.gives.map((gift: unknown) => (isRecord(gift) && typeof gift["resource"] === "string" ? resources.get(gift["resource"]) : undefined)).filter((resource) => resource?.kind === "food");
+    const food = foods.length === 1 ? foods[0] : undefined;
+    const cited = food === undefined ? undefined : foodRates.get(food.code);
+    const energy: unknown = product.energy;
+    if (food === undefined || cited === undefined || !isRecord(energy) || !isRecord(energy["scaled"])) continue;
+    const scaled: unknown = energy["scaled"]["rate"];
+    // A rate with a bad fact, amount or unit has its own error. The gate compares only a sound rate.
+    if (!isRecord(scaled) || typeof scaled["fact"] !== "string" || facts.get(scaled["fact"])?.use !== "fact") continue;
+    const same = sameRate(scaled, cited);
+    if (same === undefined) continue;
+    if (scaled["fact"] !== cited.fact || !same)
+      error("supplies-food-energy", "product", product.id, `The energy of the product ${product.id} has a rate that is not the food energy of its resource ${food.code} (${cited.fact}).`);
+  }
+
   for (const fact of catalog.facts) if (!used.has(fact.id)) warning("supplies-unused", "unit", fact.id, `No product uses the fact ${fact.id}.`);
   const cited = new Set(catalog.facts.map((fact) => fact.source));
   for (const source of catalog.sources) if (!cited.has(source.id)) warning("supplies-unused", "source", source.id, `No fact cites the source ${source.id}.`);
@@ -1255,6 +1294,34 @@ export function fuelEnergyPerMass(resource: SupplyResource): Quantity | undefine
   if (energy === undefined) return undefined;
   const value = divide(amountIn(energy.amount, energy.unit), amountIn(energy.per.amount, energy.per.unit));
   return quantity(valueIn(value, FUEL_ENERGY_RATE_UNIT), FUEL_ENERGY_RATE_UNIT);
+}
+
+/**
+ * This function gives the food energy of a food in `kcal/kg`, from its cited rate. For example, 347 kcal in 100 g gives
+ * 3470 kcal/kg. A resource with no field `foodEnergy` gives `undefined`. Since 0.11.10.
+ *
+ * @param resource - The resource of the food
+ * @returns The food energy for each kilogram of the food, or `undefined`
+ * @throws The error of `@mark1russell7/quantity` when a unit is not known or does not convert
+ */
+export function foodEnergyPerMass(resource: SupplyResource): Quantity | undefined {
+  const energy = resource.foodEnergy;
+  if (energy === undefined) return undefined;
+  const value = divide(amountIn(energy.amount, energy.unit), amountIn(energy.per.amount, energy.per.unit));
+  return quantity(valueIn(value, FOOD_ENERGY_RATE_UNIT), FOOD_ENERGY_RATE_UNIT);
+}
+
+/** This function tells if a rate of a record gives the same value as a cited rate. It gives undefined for a rate with a bad amount or unit. */
+function sameRate(value: Record<string, unknown>, cited: CitedRate): boolean | undefined {
+  const per = value["per"];
+  if (!isRecord(per) || !positive(value["amount"]) || !positive(per["amount"]) || !known(value["unit"]) || !known(per["unit"])) return undefined;
+  try {
+    const a = divide(amountIn(value["amount"] as number, value["unit"] as string), amountIn(per["amount"] as number, per["unit"] as string));
+    const b = divide(amountIn(cited.amount, cited.unit), amountIn(cited.per.amount, cited.per.unit));
+    return Math.abs(valueIn(a, FOOD_ENERGY_RATE_UNIT) - valueIn(b, FOOD_ENERGY_RATE_UNIT)) <= 1e-9 * Math.abs(valueIn(b, FOOD_ENERGY_RATE_UNIT));
+  } catch {
+    return undefined;
+  }
 }
 
 /** The price of one unit of a product from an average price, or no read with the reason. */

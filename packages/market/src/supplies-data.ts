@@ -235,6 +235,34 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       locator: "FDC ID 175199",
     },
     {
+      id: "fdc.potato",
+      use: "fact",
+      text: "The item 170026 (potatoes, flesh and skin, raw) gives 77 kcal in 100 g.",
+      source: "fdc.sr-legacy",
+      locator: "FDC ID 170026",
+    },
+    {
+      id: "fdc.sweet-potato",
+      use: "fact",
+      text: "The item 168482 (sweet potato, raw, unprepared) gives 86 kcal in 100 g.",
+      source: "fdc.sr-legacy",
+      locator: "FDC ID 168482",
+    },
+    {
+      id: "fdc.cabbage",
+      use: "fact",
+      text: "The item 169975 (cabbage, raw) gives 25 kcal in 100 g.",
+      source: "fdc.sr-legacy",
+      locator: "FDC ID 169975",
+    },
+    {
+      id: "fdc.carrot",
+      use: "fact",
+      text: "The item 170393 (carrots, raw) gives 41 kcal in 100 g.",
+      source: "fdc.sr-legacy",
+      locator: "FDC ID 170393",
+    },
+    {
       id: "fdc.peanut-butter",
       use: "fact",
       text: "The item 174266 (peanut butter, smooth style, with salt) gives 598 kcal in 100 g.",
@@ -562,14 +590,21 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
     // Commercially bottled water is also stored drinking water. A separate code lets a rule that needs bottled water take only it.
     { code: "water.bottled", unit: "L", title: "Drinking water, commercially bottled and sealed", kind: "water" },
     // Each dry food has one resource for each cook profile: the water, the time and the food energy of its cook. A store of a resource does not tell its products apart.
-    { code: "food.rice-white-dry", unit: "kg", title: "Dry white long-grain rice, to cook with water and fuel", kind: "food" },
-    { code: "food.oats-rolled-dry", unit: "kg", title: "Dry rolled oats, to cook with water and fuel", kind: "food" },
-    { code: "food.legume-dry", unit: "kg", title: "Dry beans, to cook with water and fuel", kind: "food" },
-    { code: "food.pasta-dry", unit: "kg", title: "Dry pasta, to boil in water that the cook drains", kind: "food" },
-    { code: "food.flour", unit: "kg", title: "Flour, to bake or cook with water and fuel", kind: "food" },
+    // A food in a unit of mass has its food energy: the one rate that its products and a garden harvest use.
+    { code: "food.rice-white-dry", unit: "kg", title: "Dry white long-grain rice, to cook with water and fuel", kind: "food", foodEnergy: { amount: 365, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.rice-white" } },
+    { code: "food.oats-rolled-dry", unit: "kg", title: "Dry rolled oats, to cook with water and fuel", kind: "food", foodEnergy: { amount: 379, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.oats" } },
+    // The catalog has one product of dry beans, of pinto beans. A product of a bean with a different energy gets its own resource.
+    { code: "food.legume-dry", unit: "kg", title: "Dry beans, to cook with water and fuel", kind: "food", foodEnergy: { amount: 347, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.beans-pinto" } },
+    { code: "food.pasta-dry", unit: "kg", title: "Dry pasta, to boil in water that the cook drains", kind: "food", foodEnergy: { amount: 371, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.pasta" } },
+    { code: "food.flour", unit: "kg", title: "Flour, to bake or cook with water and fuel", kind: "food", foodEnergy: { amount: 364, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.flour-white" } },
+    // Fresh foods of a garden harvest (M2-grow). No product gives them yet. The fuel and the time to cook them are no read.
+    { code: "food.potato", unit: "kg", title: "Fresh potatoes, flesh and skin", kind: "food", foodEnergy: { amount: 77, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.potato" } },
+    { code: "food.sweet-potato", unit: "kg", title: "Fresh sweet potatoes", kind: "food", foodEnergy: { amount: 86, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.sweet-potato" } },
+    { code: "food.cabbage", unit: "kg", title: "Fresh cabbage", kind: "food", foodEnergy: { amount: 25, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.cabbage" } },
+    { code: "food.carrot", unit: "kg", title: "Fresh carrots", kind: "food", foodEnergy: { amount: 41, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.carrot" } },
     { code: "food.no-cook", unit: "kcal", title: "Food energy to eat with no water and no fuel", kind: "food" },
     { code: "food.infant-formula-ready", unit: "kcal", title: "Infant formula, ready to feed, with no water and no fuel", kind: "food" },
-    { code: "food.infant-formula-powder", unit: "kg", title: "Infant formula, powder, to mix with safe water and no fuel", kind: "food" },
+    { code: "food.infant-formula-powder", unit: "kg", title: "Infant formula, powder, to mix with safe water and no fuel", kind: "food", foodEnergy: { amount: 524, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.infant-formula-powder" } },
     { code: "energy.battery", unit: "Wh", title: "Energy in a battery", kind: "power" },
     { code: "battery.aa", unit: "{each}", title: "AA cells", kind: "power" },
     {
