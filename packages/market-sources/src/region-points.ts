@@ -134,9 +134,16 @@ export function parseGeoNamesCities(text: string): GeoNamesCity[] {
  */
 export function linodePlace(id: string, label: string, country: string): RegionPlace {
   const upper = country.toUpperCase();
-  const match = /^(.*?),\s*([A-Z]{2})$/.exec(label.trim());
-  const city = (match?.[1] ?? label).replace(/\s+\d+$/, "").trim();
-  const state = upper === "US" ? match?.[2] : undefined;
+  const trimmed = label.trim();
+  const comma = trimmed.lastIndexOf(",");
+  const code = comma < 0 ? "" : trimmed.slice(comma + 1).trim();
+  const coded = /^[A-Z]{2}$/.test(code);
+  // A loop, not a regular expression with `\s+\d+$`: that expression is slow on a label with many spaces.
+  let city = (coded ? trimmed.slice(0, comma) : trimmed).trimEnd();
+  let end = city.length;
+  while (end > 0 && city.charCodeAt(end - 1) >= 48 && city.charCodeAt(end - 1) <= 57) end -= 1;
+  if (end < city.length && end > 0 && /\s/.test(city.charAt(end - 1))) city = city.slice(0, end).trimEnd();
+  const state = upper === "US" && coded ? code : undefined;
   return { key: `linode/${id}`, country: upper, name: city, ...(state === undefined ? {} : { admin1: state }) };
 }
 

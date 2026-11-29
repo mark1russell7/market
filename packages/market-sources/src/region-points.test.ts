@@ -52,6 +52,20 @@ describe("linodePlace", () => {
     expect(linodePlace("x-two", "Alpha 2, XA", "xa")).toEqual({ key: "linode/x-two", country: "XA", name: "Alpha" });
     expect(linodePlace("us-x", "Newtown, NJ", "us")).toEqual({ key: "linode/us-x", country: "US", name: "Newtown", admin1: "NJ" });
   });
+
+  it("keeps a city name that ends with digits but no space, and a label with no code", () => {
+    expect(linodePlace("x", "Area51, XA", "xa").name).toBe("Area51");
+    expect(linodePlace("y", "Alpha 3", "xa")).toEqual({ key: "linode/y", country: "XA", name: "Alpha" });
+    expect(linodePlace("z", "Alpha, Somewhere", "us")).toEqual({ key: "linode/z", country: "US", name: "Alpha, Somewhere" });
+  });
+
+  // The probe of the class of slow regular expressions (CodeQL js/polynomial-redos): a long run of spaces must read in linear time.
+  it("reads a label of many spaces in linear time", () => {
+    const spaces = " ".repeat(200_000);
+    expect(linodePlace("x", `a${spaces}b${spaces}1${spaces}x, XA`, "xa").name).toBe(`a${spaces}b${spaces}1${spaces}x`);
+    expect(linodePlace("x", `a${spaces}${spaces}`, "xa").name).toBe("a");
+    expect(placeKey(`a${spaces}b`)).toBe("a b");
+  }, 2000);
 });
 
 describe("placeRegions (AL-201)", () => {
