@@ -84,6 +84,7 @@ EBAY_US: build/index.d.ts#EBAY_US
 type EbayClient: build/index.d.ts#EbayClient
 type EbayClientOptions: build/index.d.ts#EbayClientOptions
 type Exchange: polite-crawler/api#Exchange (external)
+type GeoNamesCity: build/index.d.ts#GeoNamesCity
 KROGER_HOST: build/index.d.ts#KROGER_HOST
 KROGER_LOCATIONS_QUOTA: build/index.d.ts#KROGER_LOCATIONS_QUOTA
 KROGER_LOCATIONS_QUOTA_KEY: build/index.d.ts#KROGER_LOCATIONS_QUOTA_KEY
@@ -119,6 +120,8 @@ PLAN_PRICING_SPEC: build/index.d.ts#PLAN_PRICING_SPEC
 PLAN_PROVIDERS: build/index.d.ts#PLAN_PROVIDERS
 type Pace: polite-crawler/api#Pace (external)
 type ParseResult: build/index.d.ts#ParseResult
+type PlaceResult: build/index.d.ts#PlaceResult
+type PlacedRegion: build/index.d.ts#PlacedRegion
 type PlanAnswers: build/index.d.ts#PlanAnswers
 type PlanClient: build/index.d.ts#PlanClient
 type PlanClientOptions: build/index.d.ts#PlanClientOptions
@@ -133,6 +136,12 @@ type PlanRegionPrices: build/index.d.ts#PlanRegionPrices
 type PlanRegions: build/index.d.ts#PlanRegions
 type PlanSpec: build/index.d.ts#PlanSpec
 type PlanTerm: build/index.d.ts#PlanTerm
+REGION_ALIASES: build/index.d.ts#REGION_ALIASES
+REGION_POINTS_SOURCES: build/index.d.ts#REGION_POINTS_SOURCES
+REGION_POINT_TABLE: build/index.d.ts#REGION_POINT_TABLE
+type RegionAlias: build/index.d.ts#RegionAlias
+type RegionPlace: build/index.d.ts#RegionPlace
+type RegionPointsSource: build/index.d.ts#RegionPointsSource
 type Reply: polite-crawler/api#Reply (external)
 SECRET_MARK: build/index.d.ts#SECRET_MARK
 SOURCE_TERMS: build/index.d.ts#SOURCE_TERMS
@@ -159,9 +168,11 @@ createEbayClient: build/index.d.ts#createEbayClient
 createKrogerClient: build/index.d.ts#createKrogerClient
 createKrogerLocationClient: build/index.d.ts#createKrogerLocationClient
 createPlanClient: build/index.d.ts#createPlanClient
+divisionsOf: build/index.d.ts#divisionsOf
 ebayCondition: build/index.d.ts#ebayCondition
 isAzurePricesUrl: build/index.d.ts#isAzurePricesUrl
 krogerGtin: build/index.d.ts#krogerGtin
+linodePlace: build/index.d.ts#linodePlace
 parseAzureRegionsPage: build/index.d.ts#parseAzureRegionsPage
 parseAzureRetailPricePages: build/index.d.ts#parseAzureRetailPricePages
 parseAzureRetailPrices: build/index.d.ts#parseAzureRetailPrices
@@ -174,16 +185,21 @@ parseDigiKeyKeywordSearch: build/index.d.ts#parseDigiKeyKeywordSearch
 parseDigiKeyProductDetails: build/index.d.ts#parseDigiKeyProductDetails
 parseEbayItem: build/index.d.ts#parseEbayItem
 parseEbaySearch: build/index.d.ts#parseEbaySearch
+parseGeoNamesCities: build/index.d.ts#parseGeoNamesCities
 parseKrogerLocation: build/index.d.ts#parseKrogerLocation
 parseKrogerLocations: build/index.d.ts#parseKrogerLocations
 parseKrogerProduct: build/index.d.ts#parseKrogerProduct
 parseKrogerProducts: build/index.d.ts#parseKrogerProducts
 parsePlanLists: build/index.d.ts#parsePlanLists
 parsePlanProvider: build/index.d.ts#parsePlanProvider
+placeKey: build/index.d.ts#placeKey
+placeRegions: build/index.d.ts#placeRegions
 planListUrl: build/index.d.ts#planListUrl
 planNextPage: build/index.d.ts#planNextPage
 planProviderSchema: build/index.d.ts#planProviderSchema
 redact: build/index.d.ts#redact
+regionPoint: build/index.d.ts#regionPoint
+regionPointsDataText: build/index.d.ts#regionPointsDataText
 
 ## Declarations
 
@@ -508,6 +524,18 @@ interface EbayClientOptions<S extends Signal> {
   readonly quota?: QuotaGate | undefined;
 }
 
+### build/index.d.ts#GeoNamesCity
+interface GeoNamesCity {
+  readonly geonameId: string;
+  readonly name: string;
+  readonly keys: readonly string[];
+  readonly country: string;
+  readonly admin1: string;
+  readonly lat: number;
+  readonly lon: number;
+  readonly population: number;
+}
+
 ### build/index.d.ts#KROGER_HOST
 export declare const KROGER_HOST = "api.kroger.com";
 
@@ -670,6 +698,24 @@ type ParseResult = {
   readonly problems: readonly string[];
 };
 
+### build/index.d.ts#PlaceResult
+interface PlaceResult {
+  readonly placed: readonly PlacedRegion[];
+  readonly unplaced: readonly {
+    readonly key: string;
+    readonly reason: string;
+  }[];
+}
+
+### build/index.d.ts#PlacedRegion
+interface PlacedRegion {
+  readonly key: string;
+  readonly lat: number;
+  readonly lon: number;
+  readonly geonameId: string;
+  readonly city: string;
+}
+
 ### build/index.d.ts#PlanAnswers
 interface PlanAnswers {
   readonly plans: readonly unknown[];
@@ -802,6 +848,39 @@ interface PlanTerm {
   readonly regionMonthly?: string | undefined;
 }
 
+### build/index.d.ts#REGION_ALIASES
+export declare const REGION_ALIASES: Readonly<Record<string, RegionAlias>>;
+
+### build/index.d.ts#REGION_POINTS_SOURCES
+export declare const REGION_POINTS_SOURCES: readonly RegionPointsSource[];
+
+### build/index.d.ts#REGION_POINT_TABLE
+export declare const REGION_POINT_TABLE: Readonly<Record<string, readonly [lat: number, lon: number, geonameId: string, city: string]>>;
+
+### build/index.d.ts#RegionAlias
+interface RegionAlias {
+  readonly name: string;
+  readonly admin1?: string | undefined;
+  readonly reason: string;
+}
+
+### build/index.d.ts#RegionPlace
+interface RegionPlace {
+  readonly key: string;
+  readonly country: string;
+  readonly name: string;
+  readonly admin1?: string | undefined;
+}
+
+### build/index.d.ts#RegionPointsSource
+interface RegionPointsSource {
+  readonly name: string;
+  readonly url: string;
+  readonly read: string;
+  readonly terms: string;
+  readonly attribution: string;
+}
+
 ### build/index.d.ts#SECRET_MARK
 export declare const SECRET_MARK = "[secret]";
 
@@ -879,6 +958,13 @@ export declare function createKrogerLocationClient<S extends Signal>(options: Kr
 ### build/index.d.ts#createPlanClient
 export declare function createPlanClient<S extends Signal>(options: PlanClientOptions<S>): PlanClient<S>;
 
+### build/index.d.ts#divisionsOf
+export declare function divisionsOf(rows: readonly {
+  readonly country: string;
+  readonly code: string;
+  readonly name: string;
+}[]): Map<string, Set<string>>;
+
 ### build/index.d.ts#ebayCondition
 export declare function ebayCondition(conditionId: unknown): Condition;
 
@@ -887,6 +973,9 @@ export declare function isAzurePricesUrl(link: string): boolean;
 
 ### build/index.d.ts#krogerGtin
 export declare function krogerGtin(productId: unknown): string | null;
+
+### build/index.d.ts#linodePlace
+export declare function linodePlace(id: string, label: string, country: string): RegionPlace;
 
 ### build/index.d.ts#parseAzureRegionsPage
 export declare function parseAzureRegionsPage(html: string): AzureRegionsResult;
@@ -924,6 +1013,9 @@ export declare function parseEbayItem(answer: unknown, at: string): ParseResult;
 ### build/index.d.ts#parseEbaySearch
 export declare function parseEbaySearch(answer: unknown, at: string): ParseResult;
 
+### build/index.d.ts#parseGeoNamesCities
+export declare function parseGeoNamesCities(text: string): GeoNamesCity[];
+
 ### build/index.d.ts#parseKrogerLocation
 export declare function parseKrogerLocation(answer: unknown): KrogerLocationsResult;
 
@@ -942,6 +1034,12 @@ export declare function parsePlanLists(provider: PlanProvider, answers: PlanAnsw
 ### build/index.d.ts#parsePlanProvider
 export declare function parsePlanProvider(value: unknown): PlanProviderRead;
 
+### build/index.d.ts#placeKey
+export declare function placeKey(name: string): string;
+
+### build/index.d.ts#placeRegions
+export declare function placeRegions(places: readonly RegionPlace[], cities: readonly GeoNamesCity[], divisions: ReadonlyMap<string, ReadonlySet<string>>, aliases?: Readonly<Record<string, RegionAlias>>): PlaceResult;
+
 ### build/index.d.ts#planListUrl
 export declare function planListUrl(provider: PlanProvider, read: PlanListRead, after?: string): string;
 
@@ -953,3 +1051,12 @@ export declare const planProviderSchema: z.ZodType<PlanProvider>;
 
 ### build/index.d.ts#redact
 export declare function redact(text: string, secrets: readonly string[]): string;
+
+### build/index.d.ts#regionPoint
+export declare function regionPoint(provider: string, region: string): {
+  readonly lat: number;
+  readonly lon: number;
+} | undefined;
+
+### build/index.d.ts#regionPointsDataText
+export declare function regionPointsDataText(sources: readonly RegionPointsSource[], placed: readonly PlacedRegion[]): string;

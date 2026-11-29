@@ -145,6 +145,19 @@ The Azure Retail Prices API gives the name of a region, but not its country. The
 - **Parser.** `parseAzureRegionsPage(html)` reads the tables of the page. `azureRegion(name)` finds a region by its programmatic name.
 - **Update.** Start `node scripts/azure-regions.ts` in the package folder. It reads the page through the polite send of `polite-crawler`, and writes `src/azure-regions-data.ts`.
 
+#### The points of the regions
+
+The placement query groups two copies in one metro by the distance between their points (AL-201). No provider gives the latitude and the longitude of a region. Thus `REGION_POINT_TABLE` gives the point of the city of each region of Vultr, Linode and Azure, by `<provider>/<region id>`.
+
+- **Sources.** The point, the id and the name of each city come from the cities table of [GeoNames](https://www.geonames.org/) (`cities15000`), under CC BY 4.0. The place of each region comes from the region lists of the Vultr and Linode APIs, and from `AZURE_REGION_TABLE`. `REGION_POINTS_SOURCES` gives each source with its date and its attribution.
+- **Terms.** The table keeps no text of the provider lists. It keeps only the id of each region, and the point, the id and the name of its city.
+- **Match.** The city with the name of the place in the country of the region gives the point. With two cities of the name, the city with the most people gives it. A Linode label in the United States gives the state of the city.
+- **Areas.** A place that names a state, a province or a country gets no point. A division of the name that does not hold the city of the name marks an area, for example Washington for the region `westus2`. The divisions come from the admin1 table of `@mark1russell7/geo`.
+- **Aliases.** `REGION_ALIASES` gives the city of each region whose provider names an area, with the reason. For example, Vultr names New Jersey for `ewr`, and `ewr` is the IATA code of the airport of Newark.
+- **Offers.** The location of each offer of a region in the table has its point, as `{ lat, lon }`. `regionPoint(provider, region)` gives the point of one region.
+- **Update.** Download `cities15000.zip` from GeoNames and unzip it. Then start `node scripts/region-points.ts <path of cities15000.txt>` in the package folder. The script reads the Vultr and Linode lists through the polite send, and writes `src/region-points-data.ts`.
+- **Gaps.** 17 Azure regions name a state or a country, and get no point. GCP has no adapter in this package, thus it has no points.
+
 A reservation and a savings plan cover a fixed amount of use. The metered model has no limit of coverage. Thus give the usage of a committed offer only for the covered hours.
 
 ### Plan lists

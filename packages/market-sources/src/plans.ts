@@ -12,6 +12,7 @@ import {
   sourceSchema,
   sourceTermsSchema,
   textSchema,
+  type Location,
   type Meter,
   type MeteredObservation,
   type PriceTerm,
@@ -20,6 +21,7 @@ import {
 } from "@mark1russell7/market";
 import { canonicalUnit, rationals } from "@mark1russell7/quantity";
 import { z } from "zod";
+import { regionPoint } from "./region-points.ts";
 import {
   checkAt,
   decimal,
@@ -393,6 +395,12 @@ function specsOf(item: unknown, provider: PlanProvider, key: string): Spec[] {
   return specs;
 }
 
+/** This function gives the location of an offer: the provider, the region, and its country and its point when they are known. */
+function locationOf(provider: string, region: string, country: string | undefined): Location {
+  const point = regionPoint(provider, region);
+  return { provider, region, ...(country === undefined ? {} : { country }), ...(point === undefined ? {} : { point }) };
+}
+
 /** This function reads one price term of one plan in one region. */
 function observationOf(
   provider: PlanProvider,
@@ -432,7 +440,7 @@ function observationOf(
       source: provider.source,
       sourceId,
       title: plan.title,
-      location: { provider: provider.provider, region, ...(country === undefined ? {} : { country }) },
+      location: locationOf(provider.provider, region, country),
       term: term.term,
       specs: specsOf(item, provider, term.key),
     },
