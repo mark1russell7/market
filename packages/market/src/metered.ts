@@ -38,7 +38,7 @@ export type FreeScope = (typeof FREE_SCOPES)[number];
 
 /**
  * The location of a metered offer: the provider, and its region and zone, as the provider names them. The country
- * is the country of the region, when the source tells it.
+ * is the country of the region, and the point is the place of the region, when the source tells them.
  */
 export interface Location {
   readonly provider: string;
@@ -46,6 +46,11 @@ export interface Location {
   readonly zone?: string | undefined;
   /** The country of the region, as a code of ISO 3166-1 alpha-2 with two capital letters, for example `NL`. */
   readonly country?: string | undefined;
+  /**
+   * The point of the place of the region on WGS84, in degrees. The latitude `lat` is from -90 to 90. The longitude
+   * `lon` is from -180 to 180. The place is the city of the region. The source or a table of the source gives it.
+   */
+  readonly point?: { readonly lat: number; readonly lon: number } | undefined;
 }
 
 /**
@@ -216,7 +221,7 @@ export function meteredKindOf(unit: string): MeteredKind {
 /**
  * This schema accepts the location of a metered offer. The name of the provider has small letters, digits and
  * hyphens, as the name of a source. The region and the zone are the ids of the provider. The country has two
- * capital letters.
+ * capital letters. The point has a latitude from -90 to 90 and a longitude from -180 to 180.
  */
 export const locationSchema: z.ZodType<Location> = z.strictObject({
   provider: sourceSchema,
@@ -226,6 +231,7 @@ export const locationSchema: z.ZodType<Location> = z.strictObject({
     .string()
     .regex(/^[A-Z]{2}$/, "The country is a code of ISO 3166-1 alpha-2 with two capital letters.")
     .optional(),
+  point: z.strictObject({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) }).optional(),
 });
 
 /**

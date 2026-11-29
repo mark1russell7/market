@@ -91,6 +91,9 @@ describe("the schemas", () => {
     expect(locationSchema.parse({ provider: "example-cloud", region: "region-1" })).toEqual({ provider: "example-cloud", region: "region-1" });
     const placed = { provider: "example-cloud", region: "region-1", country: "NL" };
     expect(locationSchema.parse(placed)).toEqual(placed);
+    const pointed = { provider: "example-cloud", region: "region-1", country: "NL", point: { lat: 52.37, lon: 4.9 } };
+    expect(locationSchema.parse(pointed)).toEqual(pointed);
+    for (const point of [{ lat: -90, lon: -180 }, { lat: 90, lon: 180 }]) expect(locationSchema.parse({ provider: "example-cloud", region: "region-1", point }).point).toEqual(point);
     const terms: PriceTerm[] = [
       { kind: "on-demand" },
       { kind: "spot" },
@@ -106,6 +109,9 @@ describe("the schemas", () => {
     expect(locationSchema.safeParse({ provider: "example-cloud", region: " " }).success).toBe(false);
     for (const country of ["nl", "NLD", "", "N1"]) {
       expect(locationSchema.safeParse({ provider: "example-cloud", region: "region-1", country }).success).toBe(false);
+    }
+    for (const point of [{ lat: 91, lon: 0 }, { lat: 0, lon: 181 }, { lat: Number.NaN, lon: 0 }, { lat: 0 }, { lat: 0, lon: 0, height: 1 }]) {
+      expect(locationSchema.safeParse({ provider: "example-cloud", region: "region-1", point }).success).toBe(false);
     }
     expect(priceTermSchema.safeParse({ kind: "committed", length: q(0, "yr") }).success).toBe(false);
     expect(priceTermSchema.safeParse({ kind: "committed" }).success).toBe(false);

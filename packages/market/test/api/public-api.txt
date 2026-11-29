@@ -314,6 +314,10 @@ interface Location {
   readonly region: string;
   readonly zone?: string | undefined;
   readonly country?: string | undefined;
+  readonly point?: {
+    readonly lat: number;
+    readonly lon: number;
+  } | undefined;
 }
 
 ### build/index.d.ts#METERED_KINDS
