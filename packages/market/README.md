@@ -146,7 +146,8 @@ order.stages.map((stage) => stage.spent); // [10, 5]
 
 The entry `@mark1russell7/market/supplies` has the format and the gate of a catalog of supplies: the products that a household keeps for an emergency. It is an add-on: the core of the package names no supply.
 
-- A product has a kind (`water`, `food`, `power`, `light`, `heat`, `first-aid` or `communication`), the resources that one unit gives, its shelf life and, as an option, a part for the offers.
+- A product has a kind (`water`, `food`, `power`, `light`, `heat`, `first-aid`, `communication` or `protection`), the resources that one unit gives, its shelf life and, as an option, a part for the offers.
+- Since 0.12.0, the kind `protection` holds the respirators, their filters and cartridges, and the materials to seal a room. A caller with an exhaustive switch over `SupplyKind` adds this case.
 - A product can give no stored resource, for example a radio. Its `basis` is the id of a fact that tells why a kit has it, and the gate examines that fact. A product that gives no resource and has no basis is an error.
 - Since 0.9.1, a product with no cited basis can have the field `noBasis`: a no read with its reason. The gate then gives a warning, not the error `supplies-basis`. A basis and a `noBasis` on one product is an error.
 - Since 0.9.1, a product can have the field `notes`: the ids of more cited facts, for example a license rule or a radio band. The gate examines each id, and a note is a use of its fact.
@@ -227,6 +228,11 @@ The entry `@mark1russell7/market/supplies` has the format and the gate of a cata
 - `communication.mesh-text-node` is a LoRa node of Meshtastic. Its notes come from the Meshtastic docs and from 47 CFR Part 15. The node sends text over a mesh of nodes with no phone network, in the US band 902-928 MHz, and links to a phone over Bluetooth.
 - The mesh text node has a no read of its basis. No kit list of a public agency that the catalog read names a mesh text node.
 - Neither product has the field `device`. No read source gives the cells or the run time of a generic radio or node.
+- Since 0.12.0, the catalog has ten products of the kind `protection`. The preparedness steps of `@mark1russell7/guidebook-preparedness` use their ids.
+- Each respirator, filter and cartridge gives one count of a resource for its NIOSH class, for example `respirator.n95` or `cartridge.acid-gas` in `{each}`.
+- A half mask or a full facepiece gives the facepiece only. Its filters and its cartridges are separate products.
+- The duct tape gives `tape.duct` in `m`, from a roll of 60 yd by definition. The plastic sheet gives `sheet.plastic` in `m^2`, from a roll of 10 ft by 25 ft.
+- The tape and the sheet have no size, because a size is a mass, a volume or a count. Their shelf life is no read.
 - The shelf life of commercially bottled water is no read. The source gives no time, so the date on the label applies.
 - Since 0.9.0, the jug of commercially bottled water gives the resource `water.bottled` in `L`. Before 0.9.0, it gave `water.stored`. The water container, filled from the tap, gives `water.stored`.
 - The reason is a rule of the WIC guide "Infant Nutrition and Feeding" of the USDA (`us-public-domain`). The rule comes from the CDC.
