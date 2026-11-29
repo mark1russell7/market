@@ -214,6 +214,7 @@ averageSupplyPrices: build/supplies-entry.d.ts#averageSupplyPrices
 buyListEnergy: build/supplies-entry.d.ts#buyListEnergy
 checkSupplies: build/supplies-entry.d.ts#checkSupplies
 cookWater: build/supplies-entry.d.ts#cookWater
+foodEnergyPerMass: build/supplies-entry.d.ts#foodEnergyPerMass
 foodPlanCheck: build/supplies-entry.d.ts#foodPlanCheck
 foodPlanCost: build/supplies-entry.d.ts#foodPlanCost
 fuelEnergyPerMass: build/supplies-entry.d.ts#fuelEnergyPerMass
@@ -1221,7 +1222,7 @@ type RateBound = (typeof RATE_BOUNDS)[number];
 export declare const SUPPLY_CATALOG: SupplyCatalog;
 
 ### build/supplies-entry.d.ts#SUPPLY_CODES
-export declare const SUPPLY_CODES: readonly ["supplies-format", "supplies-twice", "supplies-kind", "supplies-resource", "supplies-fact", "supplies-basis", "supplies-amount", "supplies-unit", "supplies-shelf", "supplies-unused", "supplies-no-read", "supplies-no-reason", "supplies-energy", "supplies-cook-profile"];
+export declare const SUPPLY_CODES: readonly ["supplies-format", "supplies-twice", "supplies-kind", "supplies-resource", "supplies-fact", "supplies-basis", "supplies-amount", "supplies-unit", "supplies-shelf", "supplies-unused", "supplies-no-read", "supplies-no-reason", "supplies-energy", "supplies-cook-profile", "supplies-food-energy"];
 
 ### build/supplies-entry.d.ts#SUPPLY_FORMAT
 export declare const SUPPLY_FORMAT = "supply-catalog/1";
@@ -1388,6 +1389,7 @@ interface SupplyResource {
   readonly title: string;
   readonly kind: SupplyKind;
   readonly fuelEnergy?: FuelEnergy | undefined;
+  readonly foodEnergy?: CitedRate | undefined;
 }
 
 ### build/supplies-entry.d.ts#averageSupplyPrices
@@ -1403,6 +1405,9 @@ export declare function checkSupplies(catalog: SupplyCatalog, options?: SupplyGa
 
 ### build/supplies-entry.d.ts#cookWater
 export declare function cookWater(product: SupplyProduct): Quantity | undefined;
+
+### build/supplies-entry.d.ts#foodEnergyPerMass
+export declare function foodEnergyPerMass(resource: SupplyResource): Quantity | undefined;
 
 ### build/supplies-entry.d.ts#foodPlanCheck
 export declare function foodPlanCheck(cost: Quantity, plan: FoodPlan, members: readonly FoodPlanMember[], days: number): FoodPlanCheck;

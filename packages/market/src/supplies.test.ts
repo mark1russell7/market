@@ -242,7 +242,8 @@ describe("the gate of the catalog", () => {
 
   it("refuses a cited amount with an unknown fact, an amount of 0 and a unit that does not convert", () => {
     const unknownFact = codes(withProduct({ ...rice, energy: { read: true, amount: 3650, unit: "kcal", fact: "unknown" } }));
-    expect(unknownFact.filter((code) => code !== "supplies-no-read")).toEqual(["supplies-fact", "supplies-unused"]);
+    // The fact of the rice stays in use: the food energy of its resource cites it.
+    expect(unknownFact.filter((code) => code !== "supplies-no-read")).toEqual(["supplies-fact"]);
     expect(errors(withProduct({ ...rice, energy: { read: true, amount: 0, unit: "kcal", fact: "fdc.rice-white" } }))).toEqual(["supplies-amount"]);
     expect(errors(withProduct({ ...rice, energy: { read: true, amount: 3650, unit: "kg", fact: "fdc.rice-white" } }))).toEqual(["supplies-unit"]);
     expect(errors(withProduct({ ...rice, gives: [{ resource: "food.rice-white-dry", amount: { read: true, amount: 1, unit: "L", definition: "A litre." } }] }))).toEqual(["supplies-unit"]);
@@ -418,7 +419,7 @@ describe("the gate of the catalog", () => {
   it("refuses a resource with a kind that is not a supply kind", () => {
     const resources = SUPPLY_CATALOG.resources.map((resource) => (resource.code === "food.no-cook" ? { ...resource, kind: "snacks" as never } : resource));
     expect(errors({ ...SUPPLY_CATALOG, resources })).toEqual(["supplies-kind"]);
-    expect(SUPPLY_CATALOG.resources.map((resource) => resource.kind)).toEqual(["water", "water", "food", "food", "food", "food", "food", "food", "food", "food", "power", "power", "heat", "heat", "heat"]);
+    expect(SUPPLY_CATALOG.resources.map((resource) => resource.kind)).toEqual(["water", "water", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "food", "power", "power", "heat", "heat", "heat"]);
   });
 
   it("refuses a unit from JSON that is not a known unit, in an amount and in a resource, and does not throw", () => {
@@ -648,7 +649,8 @@ describe("the cook profile of a dry food", () => {
   });
 
   it("refuses two dry foods of one resource with a different cook water, cook time or food energy", () => {
-    expect(errors(shared)).toEqual(["supplies-cook-profile"]);
+    // The energy of the oats is also not the food energy of the rice resource.
+    expect(errors(shared)).toEqual(["supplies-cook-profile", "supplies-food-energy"]);
     const finding = checkSupplies(shared).find((each) => each.code === "supplies-cook-profile")!;
     expect(finding.id).toBe(oats.id);
     expect(finding.message).toContain(`gives the dry food food.rice-white-dry, as ${rice.id} does`);
