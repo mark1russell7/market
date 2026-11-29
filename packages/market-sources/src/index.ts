@@ -24,6 +24,24 @@ export {
   type AzureRegionsSource,
 } from "./azure-regions.ts";
 export {
+  divisionsOf,
+  linodePlace,
+  parseGeoNamesCities,
+  placeKey,
+  placeRegions,
+  REGION_ALIASES,
+  REGION_POINT_TABLE,
+  REGION_POINTS_SOURCES,
+  regionPoint,
+  regionPointsDataText,
+  type GeoNamesCity,
+  type PlacedRegion,
+  type PlaceResult,
+  type RegionAlias,
+  type RegionPlace,
+  type RegionPointsSource,
+} from "./region-points.ts";
+export {
   AZURE_VM_SIZE_TABLE,
   AZURE_VM_SIZES_SOURCE,
   azureVmSize,

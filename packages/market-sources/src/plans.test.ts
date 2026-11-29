@@ -14,6 +14,7 @@ import {
   type PlanProvider,
 } from "./plans.ts";
 import { LINODE_PLANS, PLAN_PROVIDERS, VULTR_PLANS } from "./providers.ts";
+import { regionPoint } from "./region-points.ts";
 
 const vultr = (): MeteredParseResult => parsePlanLists(VULTR_PLANS, { places: [vultrRegions], plans: [vultrPlans] }, AT);
 const linode = (): MeteredParseResult => parsePlanLists(LINODE_PLANS, { places: [linodeRegions], plans: [linodeTypes], regions: linodeAvailability }, AT);
@@ -75,7 +76,7 @@ describe("parsePlanLists with the Vultr record", () => {
       source: "vultr",
       sourceId: "vc2-1c-1gb/ewr/on-demand",
       title: "Vultr vc2-1c-1gb",
-      location: { provider: "vultr", region: "ewr", country: "US" },
+      location: { provider: "vultr", region: "ewr", country: "US", point: regionPoint("vultr", "ewr") },
       term: { kind: "on-demand" },
       specs: [
         { name: "type", value: "vc2" },
@@ -213,8 +214,8 @@ describe("parsePlanLists with the Linode record", () => {
 
 describe("the country of each offer", () => {
   it("puts the country of the region into the location of each offer, in capital letters", () => {
-    expect(offer(vultr(), "vultr:vc2-1c-1gb/ams/on-demand").offer.location).toEqual({ provider: "vultr", region: "ams", country: "NL" });
-    expect(offer(linode(), "linode:g6-nanode-1/us-east/on-demand").offer.location).toEqual({ provider: "linode", region: "us-east", country: "US" });
+    expect(offer(vultr(), "vultr:vc2-1c-1gb/ams/on-demand").offer.location).toEqual({ provider: "vultr", region: "ams", country: "NL", point: { lat: 52.37403, lon: 4.88969 } });
+    expect(offer(linode(), "linode:g6-nanode-1/us-east/on-demand").offer.location).toEqual({ provider: "linode", region: "us-east", country: "US", point: { lat: 40.73566, lon: -74.17237 } });
     expect(offer(linode(), "linode:g6-nanode-1/id-cgk/on-demand").offer.location.country).toBe("ID");
   });
 

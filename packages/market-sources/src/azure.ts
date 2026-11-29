@@ -23,14 +23,16 @@ import {
 } from "./parse.ts";
 import { azureRegion } from "./azure-regions.ts";
 import { azureVmSize } from "./azure-sizes.ts";
+import { regionPoint } from "./region-points.ts";
 
 /** The name of the Azure Retail Prices API as a source of metered offers. */
 export const AZURE_SOURCE = "azure";
 
 // The location of an offer in a region. A region of `AZURE_REGION_TABLE` also gives its country.
-function locationOf(region: string): { provider: string; region: string; country?: string } {
+function locationOf(region: string): { provider: string; region: string; country?: string; point?: { lat: number; lon: number } } {
   const country = azureRegion(region)?.country;
-  return country === undefined ? { provider: AZURE_PROVIDER, region } : { provider: AZURE_PROVIDER, region, country };
+  const point = regionPoint(AZURE_PROVIDER, region);
+  return { provider: AZURE_PROVIDER, region, ...(country === undefined ? {} : { country }), ...(point === undefined ? {} : { point }) };
 }
 
 /** The provider of the location of each offer of the Azure Retail Prices API. */
