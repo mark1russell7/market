@@ -23,6 +23,7 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
   sources: [
     { id: "ready.water", title: "Water", url: "https://www.ready.gov/water", license: "us-public-domain", checked: CHECKED, by: "FEMA (Ready.gov)" },
     { id: "ready.kit", title: "Build A Kit", url: "https://www.ready.gov/kit", license: "us-public-domain", checked: CHECKED, by: "FEMA (Ready.gov)" },
+    { id: "ready.power-outages", title: "Power Outages", url: "https://www.ready.gov/power-outages", license: "us-public-domain", checked: "2026-11-30", by: "FEMA (Ready.gov)" },
     {
       id: "wic.infant-guide",
       title: "Infant Nutrition and Feeding: A Guide for Use in the WIC and CSF Programs",
@@ -513,6 +514,13 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       text: "The basic kit of the page has a flashlight and extra batteries.",
       source: "ready.kit",
       locator: "Basic Disaster Supplies Kit",
+    },
+    {
+      id: "ready.power-co-alarms",
+      use: "fact",
+      text: "The page tells to install carbon monoxide detectors with battery backup in central locations on every level of the home.",
+      source: "ready.power-outages",
+      locator: "Using Appliances During Power Outages",
     },
     {
       id: "ready.kit-first-aid",
@@ -1080,6 +1088,14 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       kind: "protection",
       gives: [{ resource: "sheet.plastic", amount: { read: true, amount: 250, unit: "ft^2", definition: "The catalog item is defined as a roll of 10 ft by 25 ft, an area of 250 ft^2." } }],
       shelf: { read: false, why: "No source is read yet." },
+    },
+    {
+      id: "protection.co-alarm",
+      title: "A carbon monoxide alarm with battery backup",
+      kind: "protection",
+      basis: "ready.power-co-alarms",
+      gives: [],
+      shelf: { read: false, why: "No source is read yet. The alarm has the end of its service life on its label." },
     },
   ],
 };
