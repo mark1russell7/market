@@ -218,6 +218,7 @@ describe("the reference catalog of supplies", () => {
       "power.anker-737",
       "protection.duct-tape",
       "protection.plastic-sheet",
+      "protection.co-alarm",
     ]);
     for (const product of sized) {
       const size = product.size!;
