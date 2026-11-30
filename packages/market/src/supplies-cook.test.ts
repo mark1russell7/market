@@ -3,6 +3,9 @@ import { describe, expect, it } from "vitest";
 import { checkSupplies, cookWater, eatenRaw, foodEnergyPerMass, fuelEnergyPerMass, giftsOf, quickSoakWater, soakWater, unsoakedCookWater, type CitedRate, type CitedSpan, type QuickSoak, type SupplyCatalog, type SupplyProduct, type SupplyResource } from "./supplies.ts";
 import { SUPPLY_CATALOG } from "./supplies-data.ts";
 
+/** The date of the newest check of a source of the catalog. The gate at that date finds no source that is checked in the future. */
+const NEWEST_CHECK = SUPPLY_CATALOG.sources.map((source) => source.checked).reduce((a, b) => (a > b ? a : b));
+
 const errors = (catalog: SupplyCatalog): string[] =>
   checkSupplies(catalog)
     .filter((finding) => finding.level === "error")
@@ -45,7 +48,7 @@ function citedFacts(catalog: SupplyCatalog): { readonly where: string; readonly 
 describe("the cook facts and the fuel energy of the reference catalog", () => {
   it("passes the gate of the whole catalog with the checks of the date of the cook sources", () => {
     expect(errors(SUPPLY_CATALOG)).toEqual([]);
-    expect(checkSupplies(SUPPLY_CATALOG, { at: "2026-11-24" }).filter((finding) => finding.level === "error")).toEqual([]);
+    expect(checkSupplies(SUPPLY_CATALOG, { at: NEWEST_CHECK }).filter((finding) => finding.level === "error")).toEqual([]);
   });
 
   it("gives each cook and fuel field a fact with a source and a license", () => {

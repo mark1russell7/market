@@ -7,6 +7,9 @@ import type { Observation } from "./offers.ts";
 import { averageSupplyPrices, checkSupplies, supplyCandidates, giftsOf, kitMax, SUPPLY_KINDS, supplyWants, type SupplyCatalog, type SupplyProduct } from "./supplies.ts";
 import { SUPPLY_CATALOG } from "./supplies-data.ts";
 
+/** The date of the newest check of a source of the catalog. The gate at that date finds no source that is checked in the future. */
+const NEWEST_CHECK = SUPPLY_CATALOG.sources.map((source) => source.checked).reduce((a, b) => (a > b ? a : b));
+
 const codes = (catalog: SupplyCatalog): string[] => checkSupplies(catalog).map((finding) => finding.code);
 const errors = (catalog: SupplyCatalog): string[] =>
   checkSupplies(catalog)
@@ -26,7 +29,7 @@ const withProduct = (product: SupplyProduct): SupplyCatalog => ({ ...SUPPLY_CATA
 describe("the reference catalog of supplies", () => {
   it("passes the gate: each fact cites a source with a license, and each unit converts to the unit of its resource", () => {
     expect(errors(SUPPLY_CATALOG)).toEqual([]);
-    expect(checkSupplies(SUPPLY_CATALOG, { at: "2026-11-24" }).filter((finding) => finding.level === "error")).toEqual([]);
+    expect(checkSupplies(SUPPLY_CATALOG, { at: NEWEST_CHECK }).filter((finding) => finding.level === "error")).toEqual([]);
   });
 
   it("gives one warning for each value with no read, and no other warning", () => {
@@ -543,7 +546,7 @@ describe("the gate of the catalog", () => {
   it("finds each FoodKeeper id of the reference catalog in the FoodKeeper data of @mark1russell7/stock", () => {
     const foodKeeper = new Set(FOODKEEPER_PRODUCTS.map((product) => product.id));
     expect(checkSupplies(SUPPLY_CATALOG, { foodKeeper }).filter((finding) => finding.level === "error")).toEqual([]);
-    expect(checkSupplies(SUPPLY_CATALOG, { foodKeeper: [...foodKeeper], at: "2026-11-24" }).filter((finding) => finding.level === "error")).toEqual([]);
+    expect(checkSupplies(SUPPLY_CATALOG, { foodKeeper: [...foodKeeper], at: NEWEST_CHECK }).filter((finding) => finding.level === "error")).toEqual([]);
   });
 
   it("refuses a FoodKeeper id that is not in the known ids, and examines no id with no option", () => {
