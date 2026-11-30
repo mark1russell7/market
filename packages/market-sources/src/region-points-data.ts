@@ -3,7 +3,7 @@
 // The city of each Vultr region comes from the list of the regions of the Vultr API, https://api.vultr.com/v2/regions?per_page=500, read on 2026-11-29.
 // The city of each Linode region comes from the list of the regions of the Linode API, https://api.linode.com/v4/regions?page_size=500, read on 2026-11-29.
 // The country and the physical location of each region come from the list of the regions of the Azure documentation, Microsoft, https://learn.microsoft.com/en-us/azure/reliability/regions-list, read on 2026-11-25.
-import type { RegionPointsSource } from "./region-points.ts";
+import type { RegionPointsSource } from "./region-points-types.ts";
 
 /** The sources of `REGION_POINT_TABLE`, with their terms and their attribution. */
 export const REGION_POINTS_SOURCES: readonly RegionPointsSource[] = [
