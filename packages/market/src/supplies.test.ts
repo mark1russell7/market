@@ -76,6 +76,7 @@ describe("the reference catalog of supplies", () => {
       "supplies-no-read protection.cartridge-combination",
       "supplies-no-read protection.duct-tape",
       "supplies-no-read protection.plastic-sheet",
+      "supplies-no-read protection.co-alarm",
     ]);
   });
 
@@ -177,6 +178,7 @@ describe("the reference catalog of supplies", () => {
       "protection.cartridge-combination",
       "protection.duct-tape",
       "protection.plastic-sheet",
+      "protection.co-alarm",
     ]);
     for (const product of protection.slice(0, 8)) {
       const gifts = giftsOf(SUPPLY_CATALOG, product.id, 3);
@@ -216,6 +218,7 @@ describe("the reference catalog of supplies", () => {
       "power.anker-737",
       "protection.duct-tape",
       "protection.plastic-sheet",
+      "protection.co-alarm",
     ]);
     for (const product of sized) {
       const size = product.size!;
