@@ -171,6 +171,8 @@ The entry `@mark1russell7/market/supplies` has the format and the gate of a cata
 - The gate does not examine a resource code against a layer of stores. The code that joins the catalog to a layer of stores gives that gate.
 - Since 0.8.1, a food product can have cook facts in the field `cook`. The field `water` is the water for each volume or mass of the dry food. The field `bulk` is the mass of a volume of the dry food. The field `time` is the cook time from low to high. Each cites a fact and keeps the two values of the source, for example 2 cup of water for 1 cup of rice.
 - A water rate for each volume needs a bulk mass, or the gate gives the error `supplies-fact`. Cook facts on a product that is not food give the error `supplies-kind`.
+- Since 0.12.4, a cook time can have the field `per`: the mass of the dry food that the time is for. A skillet bread cooks one piece after the other, so its time grows with the mass. `cookTimeMass` gives that mass in `kg`. A time with no `per` is the time of one pot.
+- The white flour has cook facts since 0.12.4: a flour tortilla in a skillet, with 3/4 cup of water and 8 min for 300 g of flour.
 - The field `soak` is the cold soak: the dry food stands in cold water, with no heat. The cook discards this water, and the soak needs no fuel.
 - Since 0.10.1, the field `quickSoak` is the quick soak (type `QuickSoak`). It is a water rate, as `soak`, with the boil time `boil` and an optional stand time `stand`.
 - The water of a quick soak boils for the time `boil`. The food then stands in it off the heat for the time `stand`. This soak needs heat and fuel, and the cook discards its water.

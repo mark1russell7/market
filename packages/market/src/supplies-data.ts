@@ -12,6 +12,8 @@ const COOK_CHECKED = "2026-11-24";
 const OPENED_CHECKED = "2026-11-24";
 /** The date of the check of the sources of the cook facts and the raw use of the fresh foods of a garden. */
 const FRESH_CHECKED = "2026-11-29";
+/** The date of the check of the source of the cook facts of flour. */
+const FLOUR_CHECKED = "2026-11-30";
 /** The date of the check of the sources of the two-way radios and the text mesh. */
 const RADIO_CHECKED = "2026-11-24";
 /** The note of each eCFR source: the read used the versioner API, because the page sends a bot check. */
@@ -39,6 +41,7 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
     { id: "usu.carrots", title: "Fruit and Vegetable Guide Series: Carrots", url: "https://extension.usu.edu/nutrition/research/carrots", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
     { id: "usu.sweet-potato-wraps", title: "Sweet Potato Sandwich Wraps", url: "https://extension.usu.edu/nutrition/recipes/sweet-potato-wraps", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
     { id: "umn.cabbage", title: "Growing cabbage in home gardens", url: "https://extension.umn.edu/vegetables/growing-cabbage", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "University of Minnesota Extension" },
+    { id: "kingarthur.flour-tortillas", title: "Flour Tortillas", url: "https://www.kingarthurbaking.com/recipes/flour-tortillas-recipe", license: "all-rights-reserved", checked: FLOUR_CHECKED, by: "King Arthur Baking Company" },
     { id: "usarice.cook", title: "How to Cook Rice", url: "https://usarice.com/thinkrice/how-to/how-to-cook-rice", license: "all-rights-reserved", checked: COOK_CHECKED, by: "USA Rice" },
     {
       id: "quaker.oats",
@@ -388,6 +391,13 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       text: "The item 168877 (white long-grain rice, raw, enriched) has a portion of 1 cup of 185 g.",
       source: "fdc.sr-legacy",
       locator: "FDC ID 168877, portion 1 cup (185 g)",
+    },
+    {
+      id: "kingarthur.flour-tortillas-cook",
+      use: "fact",
+      text: "The recipe makes eight 8-inch tortillas from 2 1/2 cups (300 g) of unbleached bread flour and 3/4 cup of warm water. Each tortilla cooks in a skillet on medium heat for about 30 seconds on each side.",
+      source: "kingarthur.flour-tortillas",
+      locator: "Ingredients, and the instructions to cook each tortilla",
     },
     {
       id: "fdc.oats-cup",
@@ -868,6 +878,13 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       size: { read: true, amount: 1, unit: "kg", definition: "The catalog item is defined as a package of 1 kg of white flour." },
       energy: { read: true, amount: 3640, unit: "kcal", scaled: { rate: { amount: 364, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.flour-white" }, of: { amount: 1, unit: "kg", size: true } } },
       shelf: { read: true, foodKeeper: 222 },
+      // A skillet bread cooks one piece after the other, so its time is for a mass of flour, not for one pot.
+      // Eight tortillas at 30 s on each of two sides give 8 min for 300 g of flour. The catalog applies the facts of the
+      // bread flour of the recipe to white all-purpose flour. The recipe also uses lard and salt, which the model does not count.
+      cook: {
+        water: { amount: 0.75, unit: "cup", per: { amount: 300, unit: "g" }, fact: "kingarthur.flour-tortillas-cook" },
+        time: { low: 8, high: 8, unit: "min", per: { amount: 300, unit: "g" }, fact: "kingarthur.flour-tortillas-cook" },
+      },
       average: {
         read: true,
         source: "bls-ap",

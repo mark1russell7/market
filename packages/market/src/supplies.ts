@@ -113,6 +113,11 @@ export interface CitedSpan {
   readonly unit: string;
   /** The `id` of the fact that gives the time. */
   readonly fact: string;
+  /**
+   * The mass of the dry food that the time is for, since 0.12.4. Only a cook time has it. A time with no `per` is the time of one pot.
+   * A time with `per` grows with the mass of the food. For example, a skillet bread cooks one piece after the other.
+   */
+  readonly per?: { readonly amount: number; readonly unit: string } | undefined;
 }
 
 /** The raw use of a food: if people eat it raw, with the `id` of the fact that tells it. Since 0.12.2. */
@@ -149,7 +154,7 @@ export interface FuelEnergy extends CitedRate {
  *   The soak water boils, so it needs heat and fuel. The cook discards this water, as for `soak`.
  * - `bulk`: the mass of a volume of the dry food. It converts a water rate for each volume to a rate for each mass.
  * - `time`: the time on the heat after the water boils, for a cook after a soak. The heat to boil the water is not in
- *   this time.
+ *   this time. A time with the field `per` is for that mass of the dry food, not for one pot. `cookTimeMass` gives that mass.
  * - `unsoakedTime`: the time on the heat after the water boils, for a cook with no soak, since 0.10.1.
  * - `unsoakedWater`: the water to cook the food with no soak, in a volume, for each volume or mass of the dry food, since 0.10.3.
  *   The field `water` stays the cook water after a soak. An unsoaked food takes up more water in the pot, so the two are different facts.
@@ -639,10 +644,18 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
   };
 
   /** This function examines a cited time from low to high: its fact, its two values and its unit. */
-  const span = (record: "resource" | "product", id: string, what: string, value: unknown, to: string): void => {
+  const span = (record: "resource" | "product", id: string, what: string, value: unknown, to: string, perMass = false): void => {
     if (!isRecord(value)) {
       error("supplies-amount", record, id, `The ${what} of the ${record} ${id} is ${shown(value)}. It must be a time from low to high with its fact.`);
       return;
+    }
+    const per = value["per"];
+    if (per !== undefined) {
+      if (!perMass) error("supplies-amount", record, id, `The ${what} of the ${record} ${id} has a mass (\`per\`). Only a cook time is for a mass of the dry food.`);
+      else if (!isRecord(per) || !positive(per["amount"]))
+        error("supplies-amount", record, id, `The mass of the ${what} of the ${record} ${id} is ${shown(per)}. It must be an amount more than 0 in a unit of mass.`);
+      else if (!known(per["unit"]) || !convertible(per["unit"] as string, MASS_UNIT))
+        error("supplies-unit", record, id, `The mass of the ${what} of the ${record} ${id} is in ${String(per["unit"])}. It must convert to ${MASS_UNIT}.`);
     }
     const fact = value["fact"];
     const found = typeof fact === "string" ? facts.get(fact) : undefined;
@@ -671,8 +684,8 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
     noBound(record, id, "soak water", soak);
     noBound(record, id, "quick soak water", quickSoak);
     noBound(record, id, "bulk mass", bulk);
-    if (time !== undefined) span(record, id, "cook time", time, COOK_TIME_UNIT);
-    if (unsoakedTime !== undefined) span(record, id, "unsoaked cook time", unsoakedTime, COOK_TIME_UNIT);
+    if (time !== undefined) span(record, id, "cook time", time, COOK_TIME_UNIT, true);
+    if (unsoakedTime !== undefined) span(record, id, "unsoaked cook time", unsoakedTime, COOK_TIME_UNIT, true);
     // A quick soak that is not a record has the error of `rate` above.
     if (isRecord(quickSoak)) {
       const boil: unknown = quickSoak["boil"];
@@ -1203,6 +1216,20 @@ export function giftsOf(catalog: SupplyCatalog, id: string, units: number): Gift
 }
 
 /**
+ * This function gives the mass of the dry food that a cook time is for, in `kg`, since 0.12.4. A time with no field `per`
+ * is the time of one pot, and gives `undefined`. A time with `per` grows with the mass. The time of a batch is the time
+ * times the mass of the batch, divided by this mass.
+ *
+ * @param time - The cook time
+ * @returns The mass in `kg`, or `undefined` for the time of one pot
+ * @throws The error of `@mark1russell7/quantity` when the unit is not known or does not convert to `kg`
+ */
+export function cookTimeMass(time: CitedSpan): Quantity | undefined {
+  if (time.per === undefined) return undefined;
+  return quantity(valueIn(amountIn(time.per.amount, time.per.unit), MASS_UNIT), MASS_UNIT);
+}
+
+/**
  * This function gives the cook water of a dry food in `L/kg`, from its cited facts. A water rate for each mass converts
  * directly. A water rate for each volume divides by the bulk mass of the food. A product with no water rate, or with a
  * water rate for each volume and no bulk mass, gives `undefined`. It is not 0.
@@ -1282,10 +1309,15 @@ function cookProfile(product: SupplyProduct, gift: SupplyGift, unit: string, foo
       return got === undefined ? undefined : valueIn(got, COOK_WATER_UNIT);
     }),
   ];
-  const span = (name: string, value: CitedSpan | undefined): (readonly [string, number | undefined])[] => [
-    [`${name} (low)`, tried(() => (value === undefined ? undefined : valueIn(amountIn(value.low, value.unit), COOK_TIME_UNIT)))],
-    [`${name} (high)`, tried(() => (value === undefined ? undefined : valueIn(amountIn(value.high, value.unit), COOK_TIME_UNIT)))],
-  ];
+  // A time for a mass of the food is in min for each kg. The basis tells it apart from a pot time of the same value.
+  const span = (name: string, value: CitedSpan | undefined): (readonly [string, number | undefined])[] => {
+    const mass = (): number => (value?.per === undefined ? 1 : valueIn(cookTimeMass(value)!, MASS_UNIT));
+    return [
+      [`${name} (low)`, tried(() => (value === undefined ? undefined : valueIn(amountIn(value.low, value.unit), COOK_TIME_UNIT) / mass()))],
+      [`${name} (high)`, tried(() => (value === undefined ? undefined : valueIn(amountIn(value.high, value.unit), COOK_TIME_UNIT) / mass()))],
+      [`${name} (for each kg)`, value?.per === undefined ? undefined : 1],
+    ];
+  };
   const cook = product.cook;
   const energy = tried(() => {
     const food = product.energy;

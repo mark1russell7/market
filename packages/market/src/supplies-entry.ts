@@ -13,6 +13,7 @@ export {
   averageSupplyPrices,
   supplyCandidates,
   checkSupplies,
+  cookTimeMass,
   cookWater,
   unsoakedCookWater,
   soakWater,

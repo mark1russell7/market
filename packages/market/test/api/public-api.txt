@@ -214,6 +214,7 @@ type SupplyResource: build/supplies-entry.d.ts#SupplyResource
 averageSupplyPrices: build/supplies-entry.d.ts#averageSupplyPrices
 buyListEnergy: build/supplies-entry.d.ts#buyListEnergy
 checkSupplies: build/supplies-entry.d.ts#checkSupplies
+cookTimeMass: build/supplies-entry.d.ts#cookTimeMass
 cookWater: build/supplies-entry.d.ts#cookWater
 eatenRaw: build/supplies-entry.d.ts#eatenRaw
 foodEnergyPerMass: build/supplies-entry.d.ts#foodEnergyPerMass
@@ -1105,6 +1106,10 @@ interface CitedSpan {
   readonly high: number;
   readonly unit: string;
   readonly fact: string;
+  readonly per?: {
+    readonly amount: number;
+    readonly unit: string;
+  } | undefined;
 }
 
 ### build/supplies-entry.d.ts#CookFacts
@@ -1413,6 +1418,9 @@ export declare function buyListEnergy(catalog: SupplyCatalog, units: Readonly<Re
 
 ### build/supplies-entry.d.ts#checkSupplies
 export declare function checkSupplies(catalog: SupplyCatalog, options?: SupplyGateOptions): SupplyFinding[];
+
+### build/supplies-entry.d.ts#cookTimeMass
+export declare function cookTimeMass(time: CitedSpan): Quantity | undefined;
 
 ### build/supplies-entry.d.ts#cookWater
 export declare function cookWater(product: SupplyProduct): Quantity | undefined;
