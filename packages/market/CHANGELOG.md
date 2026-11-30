@@ -1,5 +1,11 @@
 # @mark1russell7/market
 
+## 0.12.3
+
+### Patch Changes
+
+- c9fb327: The supply catalog has the product `protection.co-alarm`, a carbon monoxide alarm with battery backup, from the Ready.gov page on power outages.
+
 ## 0.12.2
 
 ### Patch Changes
