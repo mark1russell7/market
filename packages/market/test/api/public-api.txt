@@ -188,6 +188,7 @@ type OpenedFacts: build/supplies-entry.d.ts#OpenedFacts
 type QuickSoak: build/supplies-entry.d.ts#QuickSoak
 RATE_BOUNDS: build/supplies-entry.d.ts#RATE_BOUNDS
 type RateBound: build/supplies-entry.d.ts#RateBound
+type RawUse: build/supplies-entry.d.ts#RawUse
 SUPPLY_CATALOG: build/supplies-entry.d.ts#SUPPLY_CATALOG
 SUPPLY_CODES: build/supplies-entry.d.ts#SUPPLY_CODES
 SUPPLY_FORMAT: build/supplies-entry.d.ts#SUPPLY_FORMAT
@@ -214,6 +215,7 @@ averageSupplyPrices: build/supplies-entry.d.ts#averageSupplyPrices
 buyListEnergy: build/supplies-entry.d.ts#buyListEnergy
 checkSupplies: build/supplies-entry.d.ts#checkSupplies
 cookWater: build/supplies-entry.d.ts#cookWater
+eatenRaw: build/supplies-entry.d.ts#eatenRaw
 foodEnergyPerMass: build/supplies-entry.d.ts#foodEnergyPerMass
 foodPlanCheck: build/supplies-entry.d.ts#foodPlanCheck
 foodPlanCost: build/supplies-entry.d.ts#foodPlanCost
@@ -1218,6 +1220,13 @@ export declare const RATE_BOUNDS: readonly ["least", "most"];
 ### build/supplies-entry.d.ts#RateBound
 type RateBound = (typeof RATE_BOUNDS)[number];
 
+### build/supplies-entry.d.ts#RawUse
+interface RawUse {
+  readonly read: true;
+  readonly eaten: boolean;
+  readonly fact: string;
+}
+
 ### build/supplies-entry.d.ts#SUPPLY_CATALOG
 export declare const SUPPLY_CATALOG: SupplyCatalog;
 
@@ -1390,6 +1399,8 @@ interface SupplyResource {
   readonly kind: SupplyKind;
   readonly fuelEnergy?: FuelEnergy | undefined;
   readonly foodEnergy?: CitedRate | undefined;
+  readonly cook?: CookFacts | undefined;
+  readonly raw?: RawUse | NoRead | undefined;
 }
 
 ### build/supplies-entry.d.ts#averageSupplyPrices
@@ -1405,6 +1416,9 @@ export declare function checkSupplies(catalog: SupplyCatalog, options?: SupplyGa
 
 ### build/supplies-entry.d.ts#cookWater
 export declare function cookWater(product: SupplyProduct): Quantity | undefined;
+
+### build/supplies-entry.d.ts#eatenRaw
+export declare function eatenRaw(resource: SupplyResource): boolean | undefined;
 
 ### build/supplies-entry.d.ts#foodEnergyPerMass
 export declare function foodEnergyPerMass(resource: SupplyResource): Quantity | undefined;

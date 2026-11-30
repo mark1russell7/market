@@ -10,6 +10,8 @@ const CHECKED = "2026-11-22";
 /** The date of the check of the sources of the cook facts, the fuel energy and the stoves. */
 const COOK_CHECKED = "2026-11-24";
 const OPENED_CHECKED = "2026-11-24";
+/** The date of the check of the sources of the cook facts and the raw use of the fresh foods of a garden. */
+const FRESH_CHECKED = "2026-11-29";
 /** The date of the check of the sources of the two-way radios and the text mesh. */
 const RADIO_CHECKED = "2026-11-24";
 /** The note of each eCFR source: the read used the versioner API, because the page sends a bot check. */
@@ -31,6 +33,11 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
     },
     { id: "fdc.sr-legacy", title: "FoodData Central, SR Legacy", url: "https://fdc.nal.usda.gov/", license: "cc0", checked: CHECKED, by: "USDA Agricultural Research Service" },
     { id: "fdc.branded", title: "FoodData Central, Branded Foods (April 2026)", url: "https://fdc.nal.usda.gov/download-datasets", license: "cc0", checked: OPENED_CHECKED, by: "USDA Agricultural Research Service" },
+    { id: "psu.potatoes", title: "Potatoes in the Garden and the Kitchen", url: "https://extension.psu.edu/potatoes-in-the-garden-and-the-kitchen", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Penn State Extension" },
+    { id: "usu.potatoes", title: "Fruit and Vegetable Guide Series: Potatoes", url: "https://extension.usu.edu/nutrition/research/potatoes", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
+    { id: "usu.carrots", title: "Fruit and Vegetable Guide Series: Carrots", url: "https://extension.usu.edu/nutrition/research/carrots", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
+    { id: "usu.sweet-potato-wraps", title: "Sweet Potato Sandwich Wraps", url: "https://extension.usu.edu/nutrition/recipes/sweet-potato-wraps", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
+    { id: "umn.cabbage", title: "Growing cabbage in home gardens", url: "https://extension.umn.edu/vegetables/growing-cabbage", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "University of Minnesota Extension" },
     { id: "usarice.cook", title: "How to Cook Rice", url: "https://usarice.com/thinkrice/how-to/how-to-cook-rice", license: "all-rights-reserved", checked: COOK_CHECKED, by: "USA Rice" },
     {
       id: "quaker.oats",
@@ -233,6 +240,41 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       text: "The item 175199 (pinto beans, mature seeds, raw) gives 347 kcal in 100 g. It is the same bean as the USDA sheet of the cook time.",
       source: "fdc.sr-legacy",
       locator: "FDC ID 175199",
+    },
+    {
+      id: "psu.potato-boil",
+      use: "fact",
+      text: "The recipe cuts 2 to 2 1/2 lb of potatoes into pieces of 1 1/2 inch. It covers them with cold water by at least 1 inch and boils them until they are fork tender, 15 to 20 minutes. It gives no volume of water.",
+      source: "psu.potatoes",
+      locator: "Colcannon (Irish Mashed Potatoes), instructions",
+    },
+    {
+      id: "usu.potato-raw",
+      use: "fact",
+      text: "The guide recommends that people eat potatoes cooked, because raw potatoes are very bitter. It tells people to avoid raw potatoes.",
+      source: "usu.potatoes",
+      locator: "Eating",
+    },
+    {
+      id: "usu.carrot-raw",
+      use: "fact",
+      text: "The guide tells that people eat carrots fresh, in salads, or cooked.",
+      source: "usu.carrots",
+      locator: "Eating",
+    },
+    {
+      id: "usu.sweet-potato-boil",
+      use: "fact",
+      text: "The recipe covers pieces of sweet potato with at least 1 inch of water and boils them until a fork pierces them easily, approximately 20 minutes. It gives no volume of water.",
+      source: "usu.sweet-potato-wraps",
+      locator: "Directions",
+    },
+    {
+      id: "umn.cabbage-raw",
+      use: "fact",
+      text: "The page tells that raw cabbage gives crunch to salads and slaw.",
+      source: "umn.cabbage",
+      locator: "Quick facts",
     },
     {
       id: "fdc.potato",
@@ -598,10 +640,20 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
     { code: "food.pasta-dry", unit: "kg", title: "Dry pasta, to boil in water that the cook drains", kind: "food", foodEnergy: { amount: 371, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.pasta" } },
     { code: "food.flour", unit: "kg", title: "Flour, to bake or cook with water and fuel", kind: "food", foodEnergy: { amount: 364, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.flour-white" } },
     // Fresh foods of a garden harvest (M2-grow). No product gives them yet. The fuel and the time to cook them are no read.
-    { code: "food.potato", unit: "kg", title: "Fresh potatoes, flesh and skin", kind: "food", foodEnergy: { amount: 77, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.potato" } },
-    { code: "food.sweet-potato", unit: "kg", title: "Fresh sweet potatoes", kind: "food", foodEnergy: { amount: 86, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.sweet-potato" } },
-    { code: "food.cabbage", unit: "kg", title: "Fresh cabbage", kind: "food", foodEnergy: { amount: 25, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.cabbage" } },
-    { code: "food.carrot", unit: "kg", title: "Fresh carrots", kind: "food", foodEnergy: { amount: 41, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.carrot" } },
+    { code: "food.potato", unit: "kg", title: "Fresh potatoes, flesh and skin", kind: "food", foodEnergy: { amount: 77, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.potato" },
+      cook: { time: { low: 15, high: 20, unit: "min", fact: "psu.potato-boil" } },
+      raw: { read: true, eaten: false, fact: "usu.potato-raw" },
+    },
+    { code: "food.sweet-potato", unit: "kg", title: "Fresh sweet potatoes", kind: "food", foodEnergy: { amount: 86, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.sweet-potato" },
+      cook: { time: { low: 20, high: 20, unit: "min", fact: "usu.sweet-potato-boil" } },
+      raw: { read: false, why: "The sources that the catalog read tell how to cook sweet potatoes. None of them tells if people eat them raw." },
+    },
+    { code: "food.cabbage", unit: "kg", title: "Fresh cabbage", kind: "food", foodEnergy: { amount: 25, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.cabbage" },
+      raw: { read: true, eaten: true, fact: "umn.cabbage-raw" },
+    },
+    { code: "food.carrot", unit: "kg", title: "Fresh carrots", kind: "food", foodEnergy: { amount: 41, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.carrot" },
+      raw: { read: true, eaten: true, fact: "usu.carrot-raw" },
+    },
     { code: "food.no-cook", unit: "kcal", title: "Food energy to eat with no water and no fuel", kind: "food" },
     { code: "food.infant-formula-ready", unit: "kcal", title: "Infant formula, ready to feed, with no water and no fuel", kind: "food" },
     { code: "food.infant-formula-powder", unit: "kg", title: "Infant formula, powder, to mix with safe water and no fuel", kind: "food", foodEnergy: { amount: 524, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.infant-formula-powder" } },

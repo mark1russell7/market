@@ -1,6 +1,6 @@
 import { canonicalUnit, divide, quantity, valueIn } from "@mark1russell7/quantity";
 import { describe, expect, it } from "vitest";
-import { checkSupplies, cookWater, foodEnergyPerMass, fuelEnergyPerMass, giftsOf, quickSoakWater, soakWater, unsoakedCookWater, type CitedRate, type CitedSpan, type QuickSoak, type SupplyCatalog, type SupplyProduct, type SupplyResource } from "./supplies.ts";
+import { checkSupplies, cookWater, eatenRaw, foodEnergyPerMass, fuelEnergyPerMass, giftsOf, quickSoakWater, soakWater, unsoakedCookWater, type CitedRate, type CitedSpan, type QuickSoak, type SupplyCatalog, type SupplyProduct, type SupplyResource } from "./supplies.ts";
 import { SUPPLY_CATALOG } from "./supplies-data.ts";
 
 const errors = (catalog: SupplyCatalog): string[] =>
@@ -17,7 +17,12 @@ const radio = product("communication.noaa-radio");
 /** This function gives the facts that the cook facts, the stoves and the fuel energy of a catalog cite. */
 function citedFacts(catalog: SupplyCatalog): { readonly where: string; readonly fact: string }[] {
   const out: { where: string; fact: string }[] = [];
-  for (const each of catalog.resources) if (each.fuelEnergy !== undefined) out.push({ where: `${each.code} fuelEnergy`, fact: each.fuelEnergy.fact });
+  for (const each of catalog.resources) {
+    if (each.fuelEnergy !== undefined) out.push({ where: `${each.code} fuelEnergy`, fact: each.fuelEnergy.fact });
+    if (each.cook !== undefined)
+      for (const [name, value] of Object.entries(each.cook) as [string, CitedRate | CitedSpan | undefined][]) if (value !== undefined) out.push({ where: `${each.code} cook.${name}`, fact: value.fact });
+    if (each.raw?.read === true) out.push({ where: `${each.code} raw`, fact: each.raw.fact });
+  }
   for (const each of catalog.products) {
     const cook = each.cook;
     if (cook !== undefined)
@@ -45,7 +50,7 @@ describe("the cook facts and the fuel energy of the reference catalog", () => {
 
   it("gives each cook and fuel field a fact with a source and a license", () => {
     const cited = citedFacts(SUPPLY_CATALOG);
-    expect(cited.length).toBe(23);
+    expect(cited.length).toBe(28);
     for (const { where, fact } of cited) {
       const unit = SUPPLY_CATALOG.facts.find((each) => each.id === fact);
       expect(unit?.use, where).toBe("fact");
@@ -488,5 +493,55 @@ describe("the gate of the cook facts, the stoves and the fuel energy", () => {
     expect(checkSupplies(raw({ stove: "a stove" })).find((finding) => finding.code === "supplies-amount")?.message).toContain("It must be a record of facts");
     expect(errors(raw({ cook: { ...rice.cook, water: { amount: 2, unit: "cup", fact: "usarice.long-grain-white" } } }))).toEqual(["supplies-amount"]);
     expect(errors(raw({ cook: { ...rice.cook, time: 15 } }))).toEqual(["supplies-amount"]);
+  });
+});
+
+describe("the cook facts and the raw use of a fresh food (M2-grow-cook)", () => {
+  const potato = resource("food.potato");
+  const recordsOf = (catalog: SupplyCatalog, code: string): string[] =>
+    checkSupplies(catalog)
+      .filter((finding) => finding.level === "error")
+      .map((finding) => `${finding.code} ${finding.record} ${finding.id}`)
+      .filter((line) => line.endsWith(` ${code}`));
+
+  it("tells which fresh foods of a garden people eat raw, each from a cited fact or a no read", () => {
+    expect(eatenRaw(potato)).toBe(false);
+    expect(eatenRaw(resource("food.carrot"))).toBe(true);
+    expect(eatenRaw(resource("food.cabbage"))).toBe(true);
+    expect(eatenRaw(resource("food.sweet-potato"))).toBeUndefined();
+    expect(resource("food.sweet-potato").raw).toMatchObject({ read: false });
+    expect(eatenRaw(resource("food.legume-dry"))).toBeUndefined();
+  });
+
+  it("gives the boil time of fresh potatoes and sweet potatoes, and no cook water, because no source gives a volume for a mass", () => {
+    expect(potato.cook?.time).toEqual({ low: 15, high: 20, unit: "min", fact: "psu.potato-boil" });
+    expect(resource("food.sweet-potato").cook?.time).toEqual({ low: 20, high: 20, unit: "min", fact: "usu.sweet-potato-boil" });
+    for (const code of ["food.potato", "food.sweet-potato"]) expect(resource(code).cook?.water).toBeUndefined();
+  });
+
+  it("examines the cook facts of a resource with the rules of a product, and names the resource", () => {
+    expect(recordsOf(withResource({ ...potato, cook: { time: { low: 20, high: 15, unit: "min", fact: "psu.potato-boil" } } }), "food.potato")).toEqual(["supplies-amount resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, cook: { time: { low: 15, high: 20, unit: "kg", fact: "psu.potato-boil" } } }), "food.potato")).toEqual(["supplies-unit resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, cook: { time: { low: 15, high: 20, unit: "min", fact: "no.such-fact" } } }), "food.potato")).toEqual(["supplies-fact resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, cook: { water: { amount: 1, unit: "L", per: { amount: 1, unit: "cup" }, fact: "psu.potato-boil" } } }), "food.potato")).toEqual(["supplies-fact resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, cook: { water: { amount: 1, unit: "L", per: { amount: 1, unit: "kg" }, fact: "psu.potato-boil" } } }), "food.potato")).toEqual([]);
+    const stored = resource("water.stored");
+    expect(recordsOf(withResource({ ...stored, cook: potato.cook }), "water.stored")).toEqual(["supplies-kind resource water.stored"]);
+    expect(recordsOf(withResource({ ...potato, cook: 3 as never }), "food.potato")).toEqual(["supplies-amount resource food.potato"]);
+  });
+
+  it("refuses a raw use with no fact, a bad value, no reason, or on a resource that is not a food", () => {
+    expect(recordsOf(withResource({ ...potato, raw: { read: true, eaten: false, fact: "no.such-fact" } }), "food.potato")).toEqual(["supplies-fact resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, raw: { read: true, eaten: "no" as never, fact: "usu.potato-raw" } }), "food.potato")).toEqual(["supplies-amount resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, raw: { read: false, why: " " } }), "food.potato")).toEqual(["supplies-no-reason resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, raw: "raw" as never }), "food.potato")).toEqual(["supplies-amount resource food.potato"]);
+    const stored = resource("water.stored");
+    expect(recordsOf(withResource({ ...stored, raw: { read: true, eaten: true, fact: "usu.carrot-raw" } }), "water.stored")).toEqual(["supplies-kind resource water.stored"]);
+  });
+
+  it("keeps the record product in the findings of the cook facts of a product", () => {
+    const found = checkSupplies(withProduct({ ...rice, cook: { ...rice.cook, time: { low: 18, high: 15, unit: "min", fact: "usarice.long-grain-white" } } })).filter((finding) => finding.level === "error");
+    expect(found.map((finding) => `${finding.code} ${finding.record} ${finding.id}`)).toEqual(["supplies-amount product food.rice-white-1kg"]);
+    expect(found[0]?.message).toContain("of the product food.rice-white-1kg");
   });
 });
