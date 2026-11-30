@@ -80,6 +80,18 @@ export interface SupplyResource {
    * `foodEnergyPerMass` gives the value in `kcal/kg`. Since 0.11.10.
    */
   readonly foodEnergy?: CitedRate | undefined;
+  /**
+   * The cook facts of a fresh food, for example the boil time of fresh potatoes. A garden harvest is a resource, not a
+   * product, so its cook facts are on the resource. Only a resource of the kind `food` with a unit of mass has them.
+   * Since 0.12.2.
+   */
+  readonly cook?: CookFacts | undefined;
+  /**
+   * The raw use of the food: if people eat it raw, with its fact, or a no read. Only a resource of the kind `food` has it. A food
+   * that people do not eat raw needs a cook before a layer counts its food energy. `eatenRaw` gives the value.
+   * Since 0.12.2.
+   */
+  readonly raw?: RawUse | NoRead | undefined;
 }
 
 /**
@@ -100,6 +112,15 @@ export interface CitedSpan {
   readonly high: number;
   readonly unit: string;
   /** The `id` of the fact that gives the time. */
+  readonly fact: string;
+}
+
+/** The raw use of a food: if people eat it raw, with the `id` of the fact that tells it. Since 0.12.2. */
+export interface RawUse {
+  readonly read: true;
+  /** `true` when people eat the food raw. `false` when the source tells to eat it cooked. */
+  readonly eaten: boolean;
+  /** The `id` of the fact that gives the use. */
   readonly fact: string;
 }
 
@@ -618,25 +639,60 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
   };
 
   /** This function examines a cited time from low to high: its fact, its two values and its unit. */
-  const span = (id: string, what: string, value: unknown, to: string): void => {
+  const span = (record: "resource" | "product", id: string, what: string, value: unknown, to: string): void => {
     if (!isRecord(value)) {
-      error("supplies-amount", "product", id, `The ${what} of the product ${id} is ${shown(value)}. It must be a time from low to high with its fact.`);
+      error("supplies-amount", record, id, `The ${what} of the ${record} ${id} is ${shown(value)}. It must be a time from low to high with its fact.`);
       return;
     }
     const fact = value["fact"];
     const found = typeof fact === "string" ? facts.get(fact) : undefined;
-    if (found === undefined || found.use !== "fact") error("supplies-fact", "product", id, `The ${what} of the product ${id} cites ${String(fact)}, and the catalog has no fact with that id.`);
+    if (found === undefined || found.use !== "fact") error("supplies-fact", record, id, `The ${what} of the ${record} ${id} cites ${String(fact)}, and the catalog has no fact with that id.`);
     if (typeof fact === "string") used.add(fact);
     const { low, high, unit } = value;
     for (const [name, amount] of [
       ["low", low],
       ["high", high],
     ] as const)
-      if (!positive(amount)) error("supplies-amount", "product", id, `The ${name} value of the ${what} of the product ${id} is ${String(amount)}. It must be a finite number more than 0.`);
-    if (positive(low) && positive(high) && low > high) error("supplies-amount", "product", id, `The ${what} of the product ${id} is from ${String(low)} to ${String(high)}. The low value must not be more than the high value.`);
-    if (!known(unit)) error("supplies-unit", "product", id, `The unit ${String(unit)} of the ${what} of the product ${id} is not a known unit.`);
-    else if (!convertible(unit as string, to)) error("supplies-unit", "product", id, `The ${what} of the product ${id} is in ${String(unit)}, and ${String(unit)} does not convert to ${to}.`);
+      if (!positive(amount)) error("supplies-amount", record, id, `The ${name} value of the ${what} of the ${record} ${id} is ${String(amount)}. It must be a finite number more than 0.`);
+    if (positive(low) && positive(high) && low > high) error("supplies-amount", record, id, `The ${what} of the ${record} ${id} is from ${String(low)} to ${String(high)}. The low value must not be more than the high value.`);
+    if (!known(unit)) error("supplies-unit", record, id, `The unit ${String(unit)} of the ${what} of the ${record} ${id} is not a known unit.`);
+    else if (!convertible(unit as string, to)) error("supplies-unit", record, id, `The ${what} of the ${record} ${id} is in ${String(unit)}, and ${String(unit)} does not convert to ${to}.`);
   };
+  /** This function examines the cook facts of a product or of a resource: each rate, each time and the bulk mass. */
+  const cookCheck = (record: "resource" | "product", id: string, cook: CookFacts): void => {
+    const { water, soak, quickSoak, bulk, time, unsoakedTime, unsoakedWater } = cook;
+    const goodWater = water !== undefined && rate(record, id, "cook water", water, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
+    const goodUnsoaked = unsoakedWater !== undefined && rate(record, id, "unsoaked cook water", unsoakedWater, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
+    const goodSoak = soak !== undefined && rate(record, id, "soak water", soak, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
+    const goodQuick = quickSoak !== undefined && rate(record, id, "quick soak water", quickSoak, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
+    if (bulk !== undefined) rate(record, id, "bulk mass", bulk, [MASS_UNIT], [VOLUME_UNIT]);
+    noBound(record, id, "cook water", water);
+    noBound(record, id, "unsoaked cook water", unsoakedWater);
+    noBound(record, id, "soak water", soak);
+    noBound(record, id, "quick soak water", quickSoak);
+    noBound(record, id, "bulk mass", bulk);
+    if (time !== undefined) span(record, id, "cook time", time, COOK_TIME_UNIT);
+    if (unsoakedTime !== undefined) span(record, id, "unsoaked cook time", unsoakedTime, COOK_TIME_UNIT);
+    // A quick soak that is not a record has the error of `rate` above.
+    if (isRecord(quickSoak)) {
+      const boil: unknown = quickSoak["boil"];
+      const stand: unknown = quickSoak["stand"];
+      if (boil === undefined)
+        error("supplies-amount", record, id, `The quick soak of the ${record} ${id} has no boil time. A quick soak has the time that its water stays at a boil.`);
+      else span(record, id, "boil time of the quick soak", boil, COOK_TIME_UNIT);
+      if (stand !== undefined) span(record, id, "stand time of the quick soak", stand, COOK_TIME_UNIT);
+    }
+    // A water rate for each volume of dry food needs the mass of that volume.
+    if (goodWater && convertible(water.per.unit, VOLUME_UNIT) && bulk === undefined)
+      error("supplies-fact", record, id, `The cook water of the ${record} ${id} is for a volume of dry food, and the ${record} has no bulk mass. The bulk mass converts the volume to a mass.`);
+    if (goodUnsoaked && convertible(unsoakedWater.per.unit, VOLUME_UNIT) && bulk === undefined)
+      error("supplies-fact", record, id, `The unsoaked cook water of the ${record} ${id} is for a volume of dry food, and the ${record} has no bulk mass. The bulk mass converts the volume to a mass.`);
+    if (goodSoak && convertible(soak.per.unit, VOLUME_UNIT) && bulk === undefined)
+      error("supplies-fact", record, id, `The soak water of the ${record} ${id} is for a volume of dry food, and the ${record} has no bulk mass. The bulk mass converts the volume to a mass.`);
+    if (goodQuick && convertible(quickSoak.per.unit, VOLUME_UNIT) && bulk === undefined)
+      error("supplies-fact", record, id, `The quick soak water of the ${record} ${id} is for a volume of dry food, and the ${record} has no bulk mass. The bulk mass converts the volume to a mass.`);
+  };
+
 
   const resources = new Map<string, SupplyResource>();
   // The resources of the kind food in a unit of mass with a food energy. A product of one of them cites the same rate.
@@ -659,6 +715,28 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
       if (resource.kind !== "food" || (known(resource.unit) && !convertible(resource.unit, MASS_UNIT)))
         error("supplies-food-energy", "resource", resource.code, `The resource ${resource.code} has a food energy. Only a resource of the kind food with a unit of mass has one.`);
       else if (isRecord(resource.foodEnergy)) foodRates.set(resource.code, resource.foodEnergy);
+    }
+    if (resource.cook !== undefined) {
+      if (resource.kind !== "food" || (known(resource.unit) && !convertible(resource.unit, MASS_UNIT)))
+        error("supplies-kind", "resource", resource.code, `The resource ${resource.code} has cook facts. Only a resource of the kind food with a unit of mass has them.`);
+      if (isRecord(resource.cook)) cookCheck("resource", resource.code, resource.cook);
+      else error("supplies-amount", "resource", resource.code, `The cook facts of the resource ${resource.code} are ${shown(resource.cook)}. They must be a record.`);
+    }
+    const raw: unknown = resource.raw;
+    if (raw !== undefined) {
+      if (resource.kind !== "food") error("supplies-kind", "resource", resource.code, `The resource ${resource.code} has a raw use. Only a resource of the kind food has one.`);
+      if (!isRecord(raw) || (raw["read"] !== true && raw["read"] !== false))
+        error("supplies-amount", "resource", resource.code, `The raw use of the resource ${resource.code} is ${shown(raw)}. It must be a read with its fact, or a no read.`);
+      else if (raw["read"] === false) {
+        const why = raw["why"];
+        if (typeof why !== "string" || why.trim() === "") error("supplies-no-reason", "resource", resource.code, `The raw use of the resource ${resource.code} is a no read with no reason.`);
+      } else {
+        if (typeof raw["eaten"] !== "boolean") error("supplies-amount", "resource", resource.code, `The raw use of the resource ${resource.code} has eaten ${shown(raw["eaten"])}. It must be true or false.`);
+        const fact = raw["fact"];
+        const found = typeof fact === "string" ? facts.get(fact) : undefined;
+        if (found === undefined || found.use !== "fact") error("supplies-fact", "resource", resource.code, `The raw use of the resource ${resource.code} cites ${String(fact)}, and the catalog has no fact with that id.`);
+        if (typeof fact === "string") used.add(fact);
+      }
     }
     resources.set(resource.code, resource);
   }
@@ -896,37 +974,7 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
     if (product.cook !== undefined) {
       // An unknown kind has its own error above, so this rule examines only a known kind that is not food.
       if (product.kind !== "food" && (SUPPLY_KINDS as readonly string[]).includes(product.kind)) error("supplies-kind", "product", product.id, `The product ${product.id} has cook facts, and its kind is ${String(product.kind)}. Only a product of the kind food has cook facts.`);
-      const { water, soak, quickSoak, bulk, time, unsoakedTime, unsoakedWater } = product.cook;
-      const goodWater = water !== undefined && rate("product", product.id, "cook water", water, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
-      const goodUnsoaked = unsoakedWater !== undefined && rate("product", product.id, "unsoaked cook water", unsoakedWater, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
-      const goodSoak = soak !== undefined && rate("product", product.id, "soak water", soak, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
-      const goodQuick = quickSoak !== undefined && rate("product", product.id, "quick soak water", quickSoak, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
-      if (bulk !== undefined) rate("product", product.id, "bulk mass", bulk, [MASS_UNIT], [VOLUME_UNIT]);
-      noBound("product", product.id, "cook water", water);
-      noBound("product", product.id, "unsoaked cook water", unsoakedWater);
-      noBound("product", product.id, "soak water", soak);
-      noBound("product", product.id, "quick soak water", quickSoak);
-      noBound("product", product.id, "bulk mass", bulk);
-      if (time !== undefined) span(product.id, "cook time", time, COOK_TIME_UNIT);
-      if (unsoakedTime !== undefined) span(product.id, "unsoaked cook time", unsoakedTime, COOK_TIME_UNIT);
-      // A quick soak that is not a record has the error of `rate` above.
-      if (isRecord(quickSoak)) {
-        const boil: unknown = quickSoak["boil"];
-        const stand: unknown = quickSoak["stand"];
-        if (boil === undefined)
-          error("supplies-amount", "product", product.id, `The quick soak of the product ${product.id} has no boil time. A quick soak has the time that its water stays at a boil.`);
-        else span(product.id, "boil time of the quick soak", boil, COOK_TIME_UNIT);
-        if (stand !== undefined) span(product.id, "stand time of the quick soak", stand, COOK_TIME_UNIT);
-      }
-      // A water rate for each volume of dry food needs the mass of that volume.
-      if (goodWater && convertible(water.per.unit, VOLUME_UNIT) && bulk === undefined)
-        error("supplies-fact", "product", product.id, `The cook water of the product ${product.id} is for a volume of dry food, and the product has no bulk mass. The bulk mass converts the volume to a mass.`);
-      if (goodUnsoaked && convertible(unsoakedWater.per.unit, VOLUME_UNIT) && bulk === undefined)
-        error("supplies-fact", "product", product.id, `The unsoaked cook water of the product ${product.id} is for a volume of dry food, and the product has no bulk mass. The bulk mass converts the volume to a mass.`);
-      if (goodSoak && convertible(soak.per.unit, VOLUME_UNIT) && bulk === undefined)
-        error("supplies-fact", "product", product.id, `The soak water of the product ${product.id} is for a volume of dry food, and the product has no bulk mass. The bulk mass converts the volume to a mass.`);
-      if (goodQuick && convertible(quickSoak.per.unit, VOLUME_UNIT) && bulk === undefined)
-        error("supplies-fact", "product", product.id, `The quick soak water of the product ${product.id} is for a volume of dry food, and the product has no bulk mass. The bulk mass converts the volume to a mass.`);
+      cookCheck("product", product.id, product.cook);
     }
     if (product.stove !== undefined) {
       const { fuel, rate: fuelRate, boil, adverse, heating } = product.stove;
@@ -1309,6 +1357,18 @@ export function foodEnergyPerMass(resource: SupplyResource): Quantity | undefine
   if (energy === undefined) return undefined;
   const value = divide(amountIn(energy.amount, energy.unit), amountIn(energy.per.amount, energy.per.unit));
   return quantity(valueIn(value, FOOD_ENERGY_RATE_UNIT), FOOD_ENERGY_RATE_UNIT);
+}
+
+/**
+ * This function tells if people eat a food raw, from the raw use of its resource. A layer counts the food energy
+ * of a harvest as a direct use only for a food that people eat raw. Since 0.12.2.
+ *
+ * @param resource - The resource of the food
+ * @returns `true` or `false` from the cited raw use, or `undefined` for a no read or a resource with no raw use
+ */
+export function eatenRaw(resource: SupplyResource): boolean | undefined {
+  const raw = resource.raw;
+  return raw !== undefined && raw.read ? raw.eaten : undefined;
 }
 
 /** This function tells if a rate of a record gives the same value as a cited rate. It gives undefined for a rate with a bad amount or unit. */
