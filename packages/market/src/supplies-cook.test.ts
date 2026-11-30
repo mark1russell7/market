@@ -1,6 +1,6 @@
 import { canonicalUnit, divide, quantity, valueIn } from "@mark1russell7/quantity";
 import { describe, expect, it } from "vitest";
-import { checkSupplies, cookWater, eatenRaw, foodEnergyPerMass, fuelEnergyPerMass, giftsOf, quickSoakWater, soakWater, unsoakedCookWater, type CitedRate, type CitedSpan, type QuickSoak, type SupplyCatalog, type SupplyProduct, type SupplyResource } from "./supplies.ts";
+import { checkSupplies, cookTimeMass, cookWater, eatenRaw, foodEnergyPerMass, fuelEnergyPerMass, giftsOf, quickSoakWater, soakWater, unsoakedCookWater, type CitedRate, type CitedSpan, type QuickSoak, type SupplyCatalog, type SupplyProduct, type SupplyResource } from "./supplies.ts";
 import { SUPPLY_CATALOG } from "./supplies-data.ts";
 
 /** The date of the newest check of a source of the catalog. The gate at that date finds no source that is checked in the future. */
@@ -53,7 +53,7 @@ describe("the cook facts and the fuel energy of the reference catalog", () => {
 
   it("gives each cook and fuel field a fact with a source and a license", () => {
     const cited = citedFacts(SUPPLY_CATALOG);
-    expect(cited.length).toBe(28);
+    expect(cited.length).toBe(30);
     for (const { where, fact } of cited) {
       const unit = SUPPLY_CATALOG.facts.find((each) => each.id === fact);
       expect(unit?.use, where).toBe("fact");
@@ -108,10 +108,14 @@ describe("the cook facts and the fuel energy of the reference catalog", () => {
     });
   });
 
-  it("has no cook field with no cited fact: the rice and the pasta have no soak, and the flour has no cook facts", () => {
+  it("has no cook field with no cited fact: the rice and the pasta have no soak, and the flour time is for a mass", () => {
     expect(product("food.rice-white-1kg").cook?.soak).toBeUndefined();
     expect(product("food.pasta-dry-1kg").cook?.soak).toBeUndefined();
-    expect("cook" in product("food.flour-white-1kg")).toBe(false);
+    const flour = product("food.flour-white-1kg").cook!;
+    expect(flour.soak).toBeUndefined();
+    expect(valueIn(cookWater(product("food.flour-white-1kg"))!, "L/kg")).toBeCloseTo((0.75 * 0.2365882365) / 0.3, 6);
+    expect(valueIn(cookTimeMass(flour.time!)!, "kg")).toBeCloseTo(0.3, 9);
+    expect(cookTimeMass(product("food.rice-white-1kg").cook!.time!)).toBeUndefined();
     for (const each of SUPPLY_CATALOG.products.filter((item) => item.kind !== "food")) expect("cook" in each, each.id).toBe(false);
   });
 
@@ -338,6 +342,35 @@ describe("the gate of the cook facts, the stoves and the fuel energy", () => {
     expect(errors(withProduct({ ...rice, cook: { ...rice.cook, unsoakedWater: { ...unsoakedWater, fact: "no.such-fact" } } }))).toEqual(["supplies-fact"]);
     expect(errors(withProduct({ ...rice, cook: { ...rice.cook, unsoakedWater: { ...unsoakedWater, bound: "least" } as never } }))).toEqual(["supplies-amount"]);
     expect(errors(withProduct({ ...rice, cook: { ...rice.cook, unsoakedWater: 3 } } as unknown as SupplyProduct))).toEqual(["supplies-amount"]);
+  });
+
+  it("examines the mass of a cook time: an amount more than 0 in a unit of mass, and only on a cook time", () => {
+    const time = rice.cook!.time!;
+    const per = { amount: 300, unit: "g" };
+    expect(errors(withProduct({ ...rice, cook: { ...rice.cook, time: { ...time, per } } }))).toEqual([]);
+    expect(errors(withProduct({ ...rice, cook: { ...rice.cook, unsoakedTime: { ...time, per } } }))).toEqual([]);
+    expect(errors(withProduct({ ...rice, cook: { ...rice.cook, time: { ...time, per: { amount: 0, unit: "g" } } } }))).toEqual(["supplies-amount"]);
+    expect(errors(withProduct({ ...rice, cook: { ...rice.cook, time: { ...time, per: { amount: 1, unit: "cup" } } } }))).toEqual(["supplies-unit"]);
+    expect(errors(withProduct({ ...rice, cook: { ...rice.cook, time: { ...time, per: { amount: 1, unit: "no-such-unit" } } } }))).toEqual(["supplies-unit"]);
+    expect(errors(withProduct({ ...rice, cook: { ...rice.cook, time: { ...time, per: 300 } } } as unknown as SupplyProduct))).toEqual(["supplies-amount"]);
+    const quick = { amount: 2, unit: "cup", per: { amount: 1, unit: "cup" }, fact: time.fact, boil: { ...time, per } };
+    expect(errors(withProduct({ ...rice, cook: { ...rice.cook, quickSoak: quick } }))).toEqual(["supplies-amount"]);
+  });
+
+  it("gives a cook profile error for a pot time and a time for a mass of the same value", () => {
+    const time = rice.cook!.time!;
+    const plain: SupplyProduct = {
+      ...rice,
+      id: "food.rice-white-2kg",
+      gives: [{ resource: "food.rice-white-dry", amount: { read: true, amount: 2, unit: "kg", definition: "The product is 2 kg of dry rice." } }],
+      energy: { read: true, amount: 7300, unit: "kcal", fact: "fdc.rice-white" },
+      average: { read: false, why: "A test product has no series." },
+    };
+    const add = (next: SupplyProduct): SupplyCatalog => ({ ...SUPPLY_CATALOG, products: [...SUPPLY_CATALOG.products, next] });
+    expect(errors(add(plain))).not.toContain("supplies-cook-profile");
+    const perKg = { ...plain, cook: { ...rice.cook, time: { ...time, per: { amount: 1, unit: "kg" } } } };
+    const finding = checkSupplies(add(perKg)).find((each) => each.code === "supplies-cook-profile");
+    expect(finding?.message).toContain("cook time (for each kg)");
   });
 
   it("examines an unsoaked cook time as a cook time", () => {
