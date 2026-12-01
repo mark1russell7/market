@@ -153,6 +153,8 @@ export interface FuelEnergy extends CitedRate {
  * - `quickSoak`: the quick soak, since 0.10.1. Its water boils for a time, and then the food stands in it off the heat.
  *   The soak water boils, so it needs heat and fuel. The cook discards this water, as for `soak`.
  * - `bulk`: the mass of a volume of the dry food. It converts a water rate for each volume to a rate for each mass.
+ * - `piece`: the mass of one piece of the food, since 0.12.5. It converts a water rate for each count of pieces to a rate for
+ *   each mass. For example, a recipe boils 4 potatoes in 2 cups of water, and one potato is 170 g.
  * - `time`: the time on the heat after the water boils, for a cook after a soak. The heat to boil the water is not in
  *   this time. A time with the field `per` is for that mass of the dry food, not for one pot. `cookTimeMass` gives that mass.
  * - `unsoakedTime`: the time on the heat after the water boils, for a cook with no soak, since 0.10.1.
@@ -166,6 +168,7 @@ export interface CookFacts {
   readonly soak?: CitedRate | undefined;
   readonly quickSoak?: QuickSoak | undefined;
   readonly bulk?: CitedRate | undefined;
+  readonly piece?: CitedRate | undefined;
   readonly time?: CitedSpan | undefined;
   readonly unsoakedTime?: CitedSpan | undefined;
   readonly unsoakedWater?: CitedRate | undefined;
@@ -472,6 +475,8 @@ const FUEL_ENERGY_UNIT = "kJ";
 const MASS_UNIT = "kg";
 /** The unit of a volume, for the cook water and the bulk of a dry food. */
 const VOLUME_UNIT = "L";
+/** The unit of a count of pieces of a food, for the cook water for each piece and the piece mass. */
+const PIECE_UNIT = "{each}";
 /** The unit that a cook time converts to. */
 const COOK_TIME_UNIT = "min";
 /** The unit of the time of the fuel rate of a stove. */
@@ -673,17 +678,20 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
   };
   /** This function examines the cook facts of a product or of a resource: each rate, each time and the bulk mass. */
   const cookCheck = (record: "resource" | "product", id: string, cook: CookFacts): void => {
-    const { water, soak, quickSoak, bulk, time, unsoakedTime, unsoakedWater } = cook;
-    const goodWater = water !== undefined && rate(record, id, "cook water", water, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
-    const goodUnsoaked = unsoakedWater !== undefined && rate(record, id, "unsoaked cook water", unsoakedWater, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
-    const goodSoak = soak !== undefined && rate(record, id, "soak water", soak, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
-    const goodQuick = quickSoak !== undefined && rate(record, id, "quick soak water", quickSoak, [VOLUME_UNIT], [VOLUME_UNIT, MASS_UNIT]);
+    const { water, soak, quickSoak, bulk, piece, time, unsoakedTime, unsoakedWater } = cook;
+    const per = [VOLUME_UNIT, MASS_UNIT, PIECE_UNIT];
+    const goodWater = water !== undefined && rate(record, id, "cook water", water, [VOLUME_UNIT], per);
+    const goodUnsoaked = unsoakedWater !== undefined && rate(record, id, "unsoaked cook water", unsoakedWater, [VOLUME_UNIT], per);
+    const goodSoak = soak !== undefined && rate(record, id, "soak water", soak, [VOLUME_UNIT], per);
+    const goodQuick = quickSoak !== undefined && rate(record, id, "quick soak water", quickSoak, [VOLUME_UNIT], per);
     if (bulk !== undefined) rate(record, id, "bulk mass", bulk, [MASS_UNIT], [VOLUME_UNIT]);
+    if (piece !== undefined) rate(record, id, "piece mass", piece, [MASS_UNIT], [PIECE_UNIT]);
     noBound(record, id, "cook water", water);
     noBound(record, id, "unsoaked cook water", unsoakedWater);
     noBound(record, id, "soak water", soak);
     noBound(record, id, "quick soak water", quickSoak);
     noBound(record, id, "bulk mass", bulk);
+    noBound(record, id, "piece mass", piece);
     if (time !== undefined) span(record, id, "cook time", time, COOK_TIME_UNIT, true);
     if (unsoakedTime !== undefined) span(record, id, "unsoaked cook time", unsoakedTime, COOK_TIME_UNIT, true);
     // A quick soak that is not a record has the error of `rate` above.
@@ -704,6 +712,16 @@ export function checkSupplies(catalog: SupplyCatalog, options: SupplyGateOptions
       error("supplies-fact", record, id, `The soak water of the ${record} ${id} is for a volume of dry food, and the ${record} has no bulk mass. The bulk mass converts the volume to a mass.`);
     if (goodQuick && convertible(quickSoak.per.unit, VOLUME_UNIT) && bulk === undefined)
       error("supplies-fact", record, id, `The quick soak water of the ${record} ${id} is for a volume of dry food, and the ${record} has no bulk mass. The bulk mass converts the volume to a mass.`);
+    // A water rate for each count of pieces needs the mass of one piece.
+    const counted: readonly [string, CitedRate | undefined, boolean][] = [
+      ["cook water", water, goodWater],
+      ["unsoaked cook water", unsoakedWater, goodUnsoaked],
+      ["soak water", soak, goodSoak],
+      ["quick soak water", quickSoak, goodQuick],
+    ];
+    for (const [what, value, good] of counted)
+      if (good && value !== undefined && convertible(value.per.unit, PIECE_UNIT) && piece === undefined)
+        error("supplies-fact", record, id, `The ${what} of the ${record} ${id} is for a count of pieces, and the ${record} has no piece mass. The piece mass converts the count to a mass.`);
   };
 
 
@@ -1230,15 +1248,16 @@ export function cookTimeMass(time: CitedSpan): Quantity | undefined {
 }
 
 /**
- * This function gives the cook water of a dry food in `L/kg`, from its cited facts. A water rate for each mass converts
- * directly. A water rate for each volume divides by the bulk mass of the food. A product with no water rate, or with a
- * water rate for each volume and no bulk mass, gives `undefined`. It is not 0.
+ * This function gives the cook water of a food in `L/kg`, from its cited facts. A water rate for each mass converts
+ * directly. A water rate for each volume divides by the bulk mass of the food. A rate for each count of pieces divides by
+ * the piece mass (since 0.12.5). A product with no water rate, or with no bulk mass or piece mass for its rate, gives `undefined`. It is not 0.
+ * A resource of the catalog with cook facts also takes this function, since 0.12.5. An example is a fresh food of a harvest.
  *
- * @param product - The product
+ * @param product - The product, or a resource with cook facts
  * @returns The litres of water for each kilogram of the dry food, or `undefined`
  * @throws The error of `@mark1russell7/quantity` when a unit is not known or does not convert
  */
-export function cookWater(product: SupplyProduct): Quantity | undefined {
+export function cookWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined {
   return waterPerMass(product, product.cook?.water);
 }
 
@@ -1251,7 +1270,7 @@ export function cookWater(product: SupplyProduct): Quantity | undefined {
  * @returns The litres of water for each kilogram of the dry food, or `undefined`
  * @throws The error of `@mark1russell7/quantity` when a unit is not known or does not convert
  */
-export function unsoakedCookWater(product: SupplyProduct): Quantity | undefined {
+export function unsoakedCookWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined {
   return waterPerMass(product, product.cook?.unsoakedWater);
 }
 
@@ -1263,7 +1282,7 @@ export function unsoakedCookWater(product: SupplyProduct): Quantity | undefined 
  * @returns The litres of soak water for each kilogram of the dry food, or `undefined`
  * @throws The error of `@mark1russell7/quantity` when a unit is not known or does not convert
  */
-export function soakWater(product: SupplyProduct): Quantity | undefined {
+export function soakWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined {
   return waterPerMass(product, product.cook?.soak);
 }
 
@@ -1276,7 +1295,7 @@ export function soakWater(product: SupplyProduct): Quantity | undefined {
  * @returns The litres of quick soak water for each kilogram of the dry food, or `undefined`
  * @throws The error of `@mark1russell7/quantity` when a unit is not known or does not convert
  */
-export function quickSoakWater(product: SupplyProduct): Quantity | undefined {
+export function quickSoakWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined {
   return waterPerMass(product, product.cook?.quickSoak);
 }
 
@@ -1350,10 +1369,16 @@ function profileDifference(a: CookProfile, b: CookProfile): string[] {
 }
 
 /** This function gives a water rate of a dry food in `L/kg`. A rate for each volume divides by the bulk mass of the food. */
-function waterPerMass(product: SupplyProduct, water: CitedRate | undefined): Quantity | undefined {
+function waterPerMass(product: Pick<SupplyProduct, "cook">, water: CitedRate | undefined): Quantity | undefined {
   if (water === undefined) return undefined;
   const ratio = divide(amountIn(water.amount, water.unit), amountIn(water.per.amount, water.per.unit));
   if (convertible(water.per.unit, MASS_UNIT)) return quantity(valueIn(ratio, COOK_WATER_UNIT), COOK_WATER_UNIT);
+  if (convertible(water.per.unit, PIECE_UNIT)) {
+    const piece = product.cook?.piece;
+    if (piece === undefined) return undefined;
+    const mass = divide(amountIn(piece.amount, piece.unit), amountIn(piece.per.amount, piece.per.unit));
+    return quantity(valueIn(divide(ratio, mass), COOK_WATER_UNIT), COOK_WATER_UNIT);
+  }
   const bulk = product.cook?.bulk;
   if (bulk === undefined) return undefined;
   const density = divide(amountIn(bulk.amount, bulk.unit), amountIn(bulk.per.amount, bulk.per.unit));

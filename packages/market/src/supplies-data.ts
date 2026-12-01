@@ -14,6 +14,10 @@ const OPENED_CHECKED = "2026-11-24";
 const FRESH_CHECKED = "2026-11-29";
 /** The date of the check of the source of the cook facts of flour. */
 const FLOUR_CHECKED = "2026-11-30";
+/** The date of the check of the sources of the cook water of fresh potatoes and sweet potatoes. */
+const COOK_WATER_CHECKED = "2026-12-01";
+/** The note of each MyPlate source: the host does not resolve from the build computer, so the read used the copy of the Internet Archive. */
+const MYPLATE_NOTE = "The text was read in the copy of the Internet Archive of 2025-12-31, because the host does not resolve from the build computer.";
 /** The date of the check of the sources of the two-way radios and the text mesh. */
 const RADIO_CHECKED = "2026-11-24";
 /** The note of each eCFR source: the read used the versioner API, because the page sends a bot check. */
@@ -40,6 +44,24 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
     { id: "usu.potatoes", title: "Fruit and Vegetable Guide Series: Potatoes", url: "https://extension.usu.edu/nutrition/research/potatoes", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
     { id: "usu.carrots", title: "Fruit and Vegetable Guide Series: Carrots", url: "https://extension.usu.edu/nutrition/research/carrots", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
     { id: "usu.sweet-potato-wraps", title: "Sweet Potato Sandwich Wraps", url: "https://extension.usu.edu/nutrition/recipes/sweet-potato-wraps", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "Utah State University Extension" },
+    {
+      id: "myplate.pink-party-salad",
+      title: "Pink Party Salad (MyPlate Kitchen)",
+      url: "https://www.myplate.gov/recipes/pink-party-salad",
+      license: "all-rights-reserved",
+      checked: COOK_WATER_CHECKED,
+      by: "University of Connecticut Cooperative Extension and Hispanic Health Council, on MyPlate Kitchen (USDA)",
+      note: `${MYPLATE_NOTE} The recipe credits a source outside USDA, so the catalog keeps only the cited values.`,
+    },
+    {
+      id: "myplate.sweet-potato-hash",
+      title: "Sweet Potato Hash with Egg (MyPlate Kitchen)",
+      url: "https://www.myplate.gov/recipes/sweet-potato-hash-egg",
+      license: "us-public-domain",
+      checked: COOK_WATER_CHECKED,
+      by: "USDA Center for Nutrition Policy and Promotion",
+      note: MYPLATE_NOTE,
+    },
     { id: "umn.cabbage", title: "Growing cabbage in home gardens", url: "https://extension.umn.edu/vegetables/growing-cabbage", license: "all-rights-reserved", checked: FRESH_CHECKED, by: "University of Minnesota Extension" },
     { id: "kingarthur.flour-tortillas", title: "Flour Tortillas", url: "https://www.kingarthurbaking.com/recipes/flour-tortillas-recipe", license: "all-rights-reserved", checked: FLOUR_CHECKED, by: "King Arthur Baking Company" },
     { id: "usarice.cook", title: "How to Cook Rice", url: "https://usarice.com/thinkrice/how-to/how-to-cook-rice", license: "all-rights-reserved", checked: COOK_CHECKED, by: "USA Rice" },
@@ -274,6 +296,20 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       locator: "Directions",
     },
     {
+      id: "myplate.potato-boil-water",
+      use: "fact",
+      text: "The recipe boils 4 potatoes, washed and cut in half, in 2 cups of water in a deep kettle with a lid, for approximately 20 minutes, until they are tender. It gives no size or mass of the potatoes.",
+      source: "myplate.pink-party-salad",
+      locator: "Ingredients, and Directions step 2",
+    },
+    {
+      id: "myplate.sweet-potato-water",
+      use: "fact",
+      text: "The recipe boils 2 large sweet potatoes, cut into cubes of approximately 4 cups, with 1 cup of water in a skillet. Then it cooks them on low heat for approximately 20 minutes, until they absorb the water.",
+      source: "myplate.sweet-potato-hash",
+      locator: "Ingredients, and Directions steps 1 and 2",
+    },
+    {
       id: "umn.cabbage-raw",
       use: "fact",
       text: "The page tells that raw cabbage gives crunch to salads and slaw.",
@@ -293,6 +329,20 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
       text: "The item 168482 (sweet potato, raw, unprepared) gives 86 kcal in 100 g.",
       source: "fdc.sr-legacy",
       locator: "FDC ID 168482",
+    },
+    {
+      id: "fdc.potato-small",
+      use: "fact",
+      text: "The item 170026 (potatoes, flesh and skin, raw) gives 170 g for 1 small potato (1 3/4 to 2 1/2 inch across), 213 g for 1 medium potato and 369 g for 1 large potato.",
+      source: "fdc.sr-legacy",
+      locator: "FDC ID 170026, portions",
+    },
+    {
+      id: "fdc.sweet-potato-cup",
+      use: "fact",
+      text: "The item 168482 (sweet potato, raw, unprepared) has a portion of 1 cup of cubes of 133 g.",
+      source: "fdc.sr-legacy",
+      locator: "FDC ID 168482, portion 1 cup, cubes (133 g)",
     },
     {
       id: "fdc.cabbage",
@@ -659,11 +709,21 @@ export const SUPPLY_CATALOG: SupplyCatalog = {
     { code: "food.flour", unit: "kg", title: "Flour, to bake or cook with water and fuel", kind: "food", foodEnergy: { amount: 364, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.flour-white" } },
     // Fresh foods of a garden harvest (M2-grow). No product gives them yet. The fuel and the time to cook them are no read.
     { code: "food.potato", unit: "kg", title: "Fresh potatoes, flesh and skin", kind: "food", foodEnergy: { amount: 77, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.potato" },
-      cook: { time: { low: 15, high: 20, unit: "min", fact: "psu.potato-boil" } },
+      // The recipe gives no size of its 4 potatoes. The small potato of FDC gives the most water for each kg, the safe side for the water
+      // and the fuel: 2 cups for 4 × 170 g is 0.70 L/kg. 4 medium potatoes of 213 g give 0.56 L/kg.
+      cook: {
+        water: { amount: 2, unit: "cup", per: { amount: 4, unit: "{each}" }, fact: "myplate.potato-boil-water" },
+        piece: { amount: 170, unit: "g", per: { amount: 1, unit: "{each}" }, fact: "fdc.potato-small" },
+        time: { low: 15, high: 20, unit: "min", fact: "psu.potato-boil" },
+      },
       raw: { read: true, eaten: false, fact: "usu.potato-raw" },
     },
     { code: "food.sweet-potato", unit: "kg", title: "Fresh sweet potatoes", kind: "food", foodEnergy: { amount: 86, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.sweet-potato" },
-      cook: { time: { low: 20, high: 20, unit: "min", fact: "usu.sweet-potato-boil" } },
+      cook: {
+        water: { amount: 1, unit: "cup", per: { amount: 4, unit: "cup" }, fact: "myplate.sweet-potato-water" },
+        bulk: { amount: 133, unit: "g", per: { amount: 1, unit: "cup" }, fact: "fdc.sweet-potato-cup" },
+        time: { low: 20, high: 20, unit: "min", fact: "usu.sweet-potato-boil" },
+      },
       raw: { read: false, why: "The sources that the catalog read tell how to cook sweet potatoes. None of them tells if people eat them raw." },
     },
     { code: "food.cabbage", unit: "kg", title: "Fresh cabbage", kind: "food", foodEnergy: { amount: 25, unit: "kcal", per: { amount: 100, unit: "g" }, fact: "fdc.cabbage" },
