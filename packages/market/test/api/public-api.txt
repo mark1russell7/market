@@ -1118,6 +1118,7 @@ interface CookFacts {
   readonly soak?: CitedRate | undefined;
   readonly quickSoak?: QuickSoak | undefined;
   readonly bulk?: CitedRate | undefined;
+  readonly piece?: CitedRate | undefined;
   readonly time?: CitedSpan | undefined;
   readonly unsoakedTime?: CitedSpan | undefined;
   readonly unsoakedWater?: CitedRate | undefined;
@@ -1423,7 +1424,7 @@ export declare function checkSupplies(catalog: SupplyCatalog, options?: SupplyGa
 export declare function cookTimeMass(time: CitedSpan): Quantity | undefined;
 
 ### build/supplies-entry.d.ts#cookWater
-export declare function cookWater(product: SupplyProduct): Quantity | undefined;
+export declare function cookWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;
 
 ### build/supplies-entry.d.ts#eatenRaw
 export declare function eatenRaw(resource: SupplyResource): boolean | undefined;
@@ -1447,10 +1448,10 @@ export declare function giftsOf(catalog: SupplyCatalog, id: string, units: numbe
 export declare function kitMax(people: number): (product: SupplyProduct) => number;
 
 ### build/supplies-entry.d.ts#quickSoakWater
-export declare function quickSoakWater(product: SupplyProduct): Quantity | undefined;
+export declare function quickSoakWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;
 
 ### build/supplies-entry.d.ts#soakWater
-export declare function soakWater(product: SupplyProduct): Quantity | undefined;
+export declare function soakWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;
 
 ### build/supplies-entry.d.ts#supplyCandidates
 export declare function supplyCandidates(catalog: SupplyCatalog, observations: readonly Observation[], options: SupplyCandidateOptions): SupplyCandidates;
@@ -1459,4 +1460,4 @@ export declare function supplyCandidates(catalog: SupplyCatalog, observations: r
 export declare function supplyWants(catalog: SupplyCatalog, max?: (product: SupplyProduct) => number): ProductWant[];
 
 ### build/supplies-entry.d.ts#unsoakedCookWater
-export declare function unsoakedCookWater(product: SupplyProduct): Quantity | undefined;
+export declare function unsoakedCookWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;

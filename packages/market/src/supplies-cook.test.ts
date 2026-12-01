@@ -53,7 +53,7 @@ describe("the cook facts and the fuel energy of the reference catalog", () => {
 
   it("gives each cook and fuel field a fact with a source and a license", () => {
     const cited = citedFacts(SUPPLY_CATALOG);
-    expect(cited.length).toBe(30);
+    expect(cited.length).toBe(34);
     for (const { where, fact } of cited) {
       const unit = SUPPLY_CATALOG.facts.find((each) => each.id === fact);
       expect(unit?.use, where).toBe("fact");
@@ -549,10 +549,25 @@ describe("the cook facts and the raw use of a fresh food (M2-grow-cook)", () => 
     expect(eatenRaw(resource("food.legume-dry"))).toBeUndefined();
   });
 
-  it("gives the boil time of fresh potatoes and sweet potatoes, and no cook water, because no source gives a volume for a mass", () => {
+  it("gives the boil time and the cited cook water of fresh potatoes and sweet potatoes (M2-grow-cook-water)", () => {
     expect(potato.cook?.time).toEqual({ low: 15, high: 20, unit: "min", fact: "psu.potato-boil" });
     expect(resource("food.sweet-potato").cook?.time).toEqual({ low: 20, high: 20, unit: "min", fact: "usu.sweet-potato-boil" });
-    for (const code of ["food.potato", "food.sweet-potato"]) expect(resource(code).cook?.water).toBeUndefined();
+    // 2 cups for 4 small potatoes of 170 g, and 1 cup for 4 cups of cubes of sweet potato of 133 g each.
+    expect(cookWater(potato)!.unit).toBe("L/kg");
+    expect(cookWater(potato)!.value).toBeCloseTo((2 * 0.2365882365) / (4 * 0.17), 9);
+    expect(cookWater(resource("food.sweet-potato"))!.value).toBeCloseTo(0.2365882365 / (4 * 0.133), 9);
+    expect(SUPPLY_CATALOG.sources.find((each) => each.id === "myplate.sweet-potato-hash")?.license).toBe("us-public-domain");
+  });
+
+  it("converts a cook water for each count of pieces with the piece mass, and refuses it with no piece mass", () => {
+    const water = potato.cook!.water!;
+    expect(recordsOf(withResource({ ...potato, cook: { water } }), "food.potato")).toEqual(["supplies-fact resource food.potato"]);
+    expect(cookWater({ cook: { water } })).toBeUndefined();
+    // TEST VALUES: a made-up piece mass of 250 g, in a unit that is not a mass, and with a bound.
+    const piece = { amount: 250, unit: "g", per: { amount: 1, unit: "{each}" }, fact: "fdc.potato-small" };
+    expect(cookWater({ cook: { water, piece } })!.value).toBeCloseTo((2 * 0.2365882365) / (4 * 0.25), 9);
+    expect(recordsOf(withResource({ ...potato, cook: { water, piece: { ...piece, unit: "L" } } }), "food.potato")).toEqual(["supplies-unit resource food.potato"]);
+    expect(recordsOf(withResource({ ...potato, cook: { water, piece: { ...piece, per: { amount: 1, unit: "cup" } } } }), "food.potato")).toEqual(["supplies-unit resource food.potato"]);
   });
 
   it("examines the cook facts of a resource with the rules of a product, and names the resource", () => {
