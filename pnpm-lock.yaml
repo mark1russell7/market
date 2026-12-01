@@ -339,7 +339,7 @@ importers:
         version: 2.1.5
       '@mark1russell7/geo':
         specifier: ^0.5.24
-        version: 0.5.27(zod@4.6.7)
+        version: 0.5.28(zod@4.6.7)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.11
@@ -728,8 +728,8 @@ packages:
     resolution: {integrity: sha512-oW5FtKnNhK9DrpraHSkeFr2XQkGFOihc2smAkoyrFbee8gJUgObmv6DxYSvq1fn8HRjFrbBQl710PrUWLdyojQ==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/geo@0.5.27':
-    resolution: {integrity: sha512-rGf32PQ0MYOBeNEiz93aROGqx1eTa8jqGXPraKOQQeAT/b25KzFF5Lr8jXOM5BibkjikIhKcDttcfmBDxGt1vw==}
+  '@mark1russell7/geo@0.5.28':
+    resolution: {integrity: sha512-p0B9pmcGJU/JP9PAb4k1M7pib9WmkKObBqIKAjX+KiGJr00J9yGVuyHUx9R2/drQ32+Kegz7aGdF70MXjEFWqg==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/guidebook@0.5.2':
@@ -2347,7 +2347,7 @@ snapshots:
 
   '@mark1russell7/files@0.0.9': {}
 
-  '@mark1russell7/geo@0.5.27(zod@4.6.7)':
+  '@mark1russell7/geo@0.5.28(zod@4.6.7)':
     dependencies:
       '@mark1russell7/collections': 0.12.1(zod@4.6.7)
       '@mark1russell7/optional': 1.6.0
