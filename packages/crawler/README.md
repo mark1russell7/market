@@ -36,7 +36,8 @@ The command reads the place file `~/.market/home-place.json`, or the file of `--
 - stdout gets one line of JSON: the time, the radius, the count and the stores, with the location id of each store. A count of 0 is a valid result: no store is within the radius.
 - The place goes only to the API. No message has a value of the place: each message goes through `redact` with the keys and the place.
 - The place file is input data of the user. Keep it out of each repository.
-- The exit code is 0 for a result, 1 for a problem of the place file, the keys or the API, and 2 for a bad command.
+- The exit code is 0 for a result and 2 for a bad command.
+- The exit code is 1 for a problem of the place file, the keys or the API.
 
 ## The run of a plan
 
