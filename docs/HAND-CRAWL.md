@@ -60,6 +60,20 @@ Only Keepa sells a price history, for the offers of Amazon. The crawl did not fi
 
 Adafruit has a conflict: its API page invites use of `/api/`, but its `robots.txt` disallows `/api/`. An adapter waits for the consent of Adafruit.
 
+## Beauty sellers (2026-12-02)
+
+On 2026-12-02, a second crawl read three US sellers of beauty products, for a price watch of one hair tool. The crawl made no account and asked for no key. Two of the sites refused each automated fetch (HTTP 403). For those, the table shows the facts from search results only, and marks them so.
+
+| Seller | Official read API | Account | Product pages in `robots.txt` | Terms on automated access | History |
+| --- | --- | --- | --- | --- | --- |
+| Ulta Beauty | none found. An affiliate program on Impact. | Impact publisher approval | yes, `/p/<slug>-pimprod<id>`. The file has no `User-agent: *` group. | forbidden by the site terms | no |
+| Sephora US | none found. An affiliate program on Rakuten Advertising. | Rakuten publisher account | not read (HTTP 403) | not read (HTTP 403). Search summaries say that scraping and data mining are forbidden. | no |
+| Kohl's | none found. An affiliate program on Impact. | Impact publisher approval | yes, `/product/prd-<id>/<slug>.jsp`. `/search/` and `/*?searchTerm=` are disallowed. | not read (HTTP 403) | no |
+
+- **Ulta.** The terms of 2026-09-29 (`ulta.com/company/terms-and-conditions`) exclude "any use of data mining, robots, or similar data gathering and extraction tools". They also exclude the collection of "product listings, descriptions, or prices".
+- **Affiliate feeds.** Each affiliate network can give a product feed to an approved publisher. The crawl did not read if a feed has the price and the stock of each product.
+- **The result.** No seller of the three has a read path that needs no account. A watch of these sellers needs a publisher account on an affiliate network. Without it, a person reads the price and the stock by hand.
+
 ## The fields of an offer
 
 The table gives the union of the offer fields of the APIs that the crawl read. The names are the names of each API.
