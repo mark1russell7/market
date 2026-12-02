@@ -2,7 +2,7 @@
 
 The crawler of the market. It is the host of the clients of [`@mark1russell7/market-sources`](../market-sources/README.md): it gives the transport, the keys and the clock. This package is private, and it is not on npm.
 
-The crawler has four commands: a live read of one product or one search, a search of the Kroger stores near a place, a run of a plan of reads, and a watch. The watch reads each entry on a schedule, and keeps a board of current prices in one file.
+The crawler has four commands. A live read gets one product or one search. The command `stores` finds the Kroger stores near a place. A run reads a plan of reads, and the last command is a watch. The watch reads each entry on a schedule, and keeps a board of current prices in one file.
 
 ## The live read
 
@@ -31,7 +31,8 @@ node packages/crawler/src/bin.ts stores --radius 25 --limit 5 --chain Kroger
 
 The command reads the place file `~/.market/home-place.json`, or the file of `--place`. The file holds a ZIP code, `{"zipCode": "12345"}`, or a point in degrees, `{"lat": 39.1, "lon": -84.5}`. A ZIP code tells the API less than a point.
 
-- The command sends one Location search of the Kroger Locations API near the place. The radius is 1 to 100 miles (default 100), and the limit is 1 to 200 stores (default 10).
+- The command sends one Location search of the Kroger Locations API near the place.
+- The radius is 1 to 100 miles (default 100). The limit is 1 to 200 stores (default 10).
 - stdout gets one line of JSON: the time, the radius, the count and the stores, with the location id of each store. A count of 0 is a valid result: no store is within the radius.
 - The place goes only to the API. No message has a value of the place: each message goes through `redact` with the keys and the place.
 - The place file is input data of the user. Keep it out of each repository.
