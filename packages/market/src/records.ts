@@ -61,6 +61,8 @@ export interface Offer {
   readonly title: string;
   readonly url?: string | undefined;
   readonly seller: Seller;
+  /** The id of the store of the seller that has the offer, for a pickup or for a purchase in the store. */
+  readonly locationId?: string | undefined;
   readonly condition: Condition;
   readonly grade?: string | undefined;
   readonly format: Format;
@@ -214,6 +216,7 @@ export const offerSchema: z.ZodType<Offer> = z
     title: textSchema,
     url: z.url({ protocol: /^https$/ }).optional(),
     seller: sellerSchema,
+    locationId: textSchema.optional(),
     condition: z.enum(CONDITIONS),
     grade: textSchema.optional(),
     format: z.enum(FORMATS),

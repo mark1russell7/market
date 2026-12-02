@@ -16,6 +16,7 @@ type Board: build/index.d.ts#Board
 type BoardDrop: build/index.d.ts#BoardDrop
 type BoardRead: build/index.d.ts#BoardRead
 CONDITIONS: build/offers.chunk.d.ts#CONDITIONS
+type Cited: build/index.d.ts#Cited
 type Condition: build/offers.chunk.d.ts#Condition
 type Dropped: build/index.d.ts#Dropped
 EACH_UNIT: build/index.d.ts#EACH_UNIT
@@ -38,9 +39,11 @@ type MeteredObservation: build/index.d.ts#MeteredObservation
 type MeteredOffer: build/index.d.ts#MeteredOffer
 type MeteredReading: build/index.d.ts#MeteredReading
 type MeteredUsage: build/index.d.ts#MeteredUsage
+OSM_TYPES: build/index.d.ts#OSM_TYPES
 type Observation: build/offers.chunk.d.ts#Observation
 type Offer: build/offers.chunk.d.ts#Offer
 type OfferChoice: build/offers.chunk.d.ts#OfferChoice
+type OsmRef: build/index.d.ts#OsmRef
 type PartNumber: build/offers.chunk.d.ts#PartNumber
 type PartWant: build/offers.chunk.d.ts#PartWant
 type PriceBreak: build/offers.chunk.d.ts#PriceBreak
@@ -54,12 +57,15 @@ type ReadSize: build/index.d.ts#ReadSize
 type Retention: build/index.d.ts#Retention
 type ScheduleOptions: build/index.d.ts#ScheduleOptions
 type Seller: build/offers.chunk.d.ts#Seller
+type SellerLocation: build/index.d.ts#SellerLocation
 type SettleOptions: build/index.d.ts#SettleOptions
 type Settled: build/index.d.ts#Settled
 type Shipping: build/offers.chunk.d.ts#Shipping
 type Size: build/index.d.ts#Size
 type SourceTerms: build/index.d.ts#SourceTerms
 type Spec: build/offers.chunk.d.ts#Spec
+type StoreHours: build/index.d.ts#StoreHours
+type StorePlace: build/index.d.ts#StorePlace
 type Tier: build/index.d.ts#Tier
 type UnreadSize: build/index.d.ts#UnreadSize
 type WatchEntry: build/index.d.ts#WatchEntry
@@ -69,6 +75,7 @@ bestOffer: build/offers.chunk.d.ts#bestOffer
 boardObservations: build/index.d.ts#boardObservations
 boardReadSchema: build/index.d.ts#boardReadSchema
 boardSchema: build/index.d.ts#boardSchema
+citedSchema: build/index.d.ts#citedSchema
 costOf: build/index.d.ts#costOf
 foldCode: build/offers.chunk.d.ts#foldCode
 freeAmountSchema: build/index.d.ts#freeAmountSchema
@@ -81,6 +88,7 @@ keepUntil: build/index.d.ts#keepUntil
 lastReads: build/index.d.ts#lastReads
 latestAverages: build/average.chunk.d.ts#latestAverages
 latestObservations: build/offers.chunk.d.ts#latestObservations
+locationOpenAt: build/index.d.ts#locationOpenAt
 locationSchema: build/index.d.ts#locationSchema
 matchKeys: build/offers.chunk.d.ts#matchKeys
 meterSchema: build/index.d.ts#meterSchema
@@ -109,6 +117,7 @@ priceTermSchema: build/index.d.ts#priceTermSchema
 productSchema: build/offers.chunk.d.ts#productSchema
 readInterval: build/index.d.ts#readInterval
 retentionSchema: build/index.d.ts#retentionSchema
+sellerLocationSchema: build/index.d.ts#sellerLocationSchema
 sellerSchema: build/offers.chunk.d.ts#sellerSchema
 settleBoard: build/index.d.ts#settleBoard
 shippingSchema: build/offers.chunk.d.ts#shippingSchema
@@ -117,6 +126,8 @@ sourceOfOffer: build/offers.chunk.d.ts#sourceOfOffer
 sourceSchema: build/offers.chunk.d.ts#sourceSchema
 sourceTermsSchema: build/index.d.ts#sourceTermsSchema
 specSchema: build/offers.chunk.d.ts#specSchema
+storeHoursSchema: build/index.d.ts#storeHoursSchema
+storePlaceSchema: build/index.d.ts#storePlaceSchema
 textSchema: build/offers.chunk.d.ts#textSchema
 tierSchema: build/index.d.ts#tierSchema
 unitPriceFor: build/index.d.ts#unitPriceFor
@@ -278,6 +289,13 @@ interface BoardRead {
   readonly observations: readonly Observation[];
 }
 
+### build/index.d.ts#Cited
+interface Cited<T> {
+  readonly value: T;
+  readonly source: string;
+  readonly at: string;
+}
+
 ### build/index.d.ts#Dropped
 interface Dropped {
   readonly offerId: string;
@@ -386,6 +404,15 @@ interface MeteredReading {
 ### build/index.d.ts#MeteredUsage
 type MeteredUsage = Readonly<Record<string, Quantity>>;
 
+### build/index.d.ts#OSM_TYPES
+export declare const OSM_TYPES: readonly ["node", "way", "relation"];
+
+### build/index.d.ts#OsmRef
+interface OsmRef {
+  readonly type: (typeof OSM_TYPES)[number];
+  readonly id: number;
+}
+
 ### build/index.d.ts#PriceTerm
 type PriceTerm = {
   readonly kind: "on-demand";
@@ -437,6 +464,17 @@ interface ScheduleOptions {
   readonly slack: Quantity;
 }
 
+### build/index.d.ts#SellerLocation
+interface SellerLocation {
+  readonly id: string;
+  readonly seller: Seller;
+  readonly name: string;
+  readonly place: Cited<StorePlace>;
+  readonly brands?: Cited<readonly string[]> | undefined;
+  readonly kinds?: Cited<readonly string[]> | undefined;
+  readonly hours?: Cited<StoreHours> | undefined;
+}
+
 ### build/index.d.ts#SettleOptions
 interface SettleOptions extends KeepOptions {
   readonly names?: readonly string[] | undefined;
@@ -458,6 +496,20 @@ interface SourceTerms {
   readonly deleteWhenEnded: boolean;
   readonly priceModel: boolean;
   readonly clause: string;
+}
+
+### build/index.d.ts#StoreHours
+interface StoreHours {
+  readonly schedule: Schedule;
+  readonly text?: string | undefined;
+  readonly problems?: readonly string[] | undefined;
+}
+
+### build/index.d.ts#StorePlace
+interface StorePlace {
+  readonly point: LatLon;
+  readonly osm?: OsmRef | undefined;
+  readonly address?: string | undefined;
 }
 
 ### build/index.d.ts#Tier
@@ -488,6 +540,9 @@ export declare const boardReadSchema: z.ZodType<BoardRead>;
 ### build/index.d.ts#boardSchema
 export declare const boardSchema: z.ZodType<Board>;
 
+### build/index.d.ts#citedSchema
+export declare function citedSchema<T>(value: z.ZodType<T>): z.ZodType<Cited<T>>;
+
 ### build/index.d.ts#costOf
 export declare function costOf(reading: PriceReading, count: number): Quantity | null;
 
@@ -512,6 +567,9 @@ export declare function keepUntil(terms: SourceTerms, reading: {
 
 ### build/index.d.ts#lastReads
 export declare function lastReads(board: Board): Record<string, string>;
+
+### build/index.d.ts#locationOpenAt
+export declare function locationOpenAt(location: SellerLocation, instant: number, calendars?: Calendars): boolean | undefined;
 
 ### build/index.d.ts#locationSchema
 export declare const locationSchema: z.ZodType<Location>;
@@ -564,6 +622,9 @@ export declare function readInterval(entry: WatchEntry, options: ScheduleOptions
 ### build/index.d.ts#retentionSchema
 export declare const retentionSchema: z.ZodType<Retention>;
 
+### build/index.d.ts#sellerLocationSchema
+export declare const sellerLocationSchema: z.ZodType<SellerLocation>;
+
 ### build/index.d.ts#settleBoard
 export declare function settleBoard(board: Board, options: SettleOptions, read?: BoardRead): Settled;
 
@@ -572,6 +633,12 @@ export declare function sizePrice(price: Quantity, size: ReadSize): Quantity;
 
 ### build/index.d.ts#sourceTermsSchema
 export declare const sourceTermsSchema: z.ZodType<SourceTerms>;
+
+### build/index.d.ts#storeHoursSchema
+export declare const storeHoursSchema: z.ZodType<StoreHours>;
+
+### build/index.d.ts#storePlaceSchema
+export declare const storePlaceSchema: z.ZodType<StorePlace>;
 
 ### build/index.d.ts#tierSchema
 export declare const tierSchema: z.ZodType<Tier>;
@@ -641,6 +708,7 @@ interface Offer {
   readonly title: string;
   readonly url?: string | undefined;
   readonly seller: Seller;
+  readonly locationId?: string | undefined;
   readonly condition: Condition;
   readonly grade?: string | undefined;
   readonly format: Format;
