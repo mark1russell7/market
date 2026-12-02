@@ -17,6 +17,7 @@ Each record has a `zod` schema. A schema refuses an unknown field, an empty text
 | Product | `productSchema` | An id of the catalog, a title, a brand, a category path, GTINs, part numbers and specifications as text. |
 | Offer | `offerSchema` | One product at one seller: the source, the id at the source, the seller, the condition, the buying format and the identifiers that the source gives. |
 | Price reading | `priceReadingSchema` | The state of one offer at one instant: the unit price, the list price, the shipping, the availability, the minimum quantity and the price breaks. |
+| Store of a seller | `sellerLocationSchema` | A place where a person can buy: the seller, the name, the place (a WGS84 point, an optional OpenStreetMap element and an address), the brands, the kinds of items and the open hours. |
 | Terms of a source | `sourceTermsSchema` | The storage rule of the source, the deletion of ended offers, and the permission of a model of prices. |
 
 - **Money.** An amount of money is a quantity of [`@mark1russell7/quantity`](https://www.npmjs.com/package/@mark1russell7/quantity), for example `{ "value": 64.99, "unit": "USD" }`. A price is zero or more.
@@ -27,6 +28,7 @@ Each record has a `zod` schema. A schema refuses an unknown field, an empty text
 - **Price breaks.** `price` is the unit price for an order of `minimumQuantity` units, or of one unit. The quantities of the breaks increase, and each is more than the minimum.
 - **Amount prices.** `amountPrice` is the price for each unit of an amount, for example `USD/lb`. Its unit has one unit of money above and a unit of an amount below. With it, a buyer compares items of different sizes.
 - **Estimates.** `estimate: true` marks a price that is not final. For an item sold by weight, the final price depends on the weight of the item.
+- **Stores.** Each fact of a store has its source and the instant of its reading: `{ value, source, at }`. The source is an `https` URL or a source name, for example `openstreetmap`. The open hours are a schedule of [`@mark1russell7/algebra/clock`](https://www.npmjs.com/package/@mark1russell7/algebra), for example from `parseOpeningHours`. An offer names its store with `locationId`.
 - **Stock.** A count of `available` units agrees with the availability: `out-of-stock` has the count 0, and `in-stock` and `low-stock` have a count of 1 or more.
 
 ## The functions
@@ -36,6 +38,7 @@ Each record has a `zod` schema. A schema refuses an unknown field, an empty text
 - `parseSize(text)` reads the size text of a seller, for example `16.9 fl oz`, `24 ct`, `24 ct / 16.9 fl oz` or `6 x 8 oz`. It gives the whole amount in a unit of mass, volume or count (`{each}`), or the reason that it does not read the text. `oz` is a mass, and `fl oz` is a volume. `sizePrice(price, size)` gives the price for each unit of the amount, for example `USD/fl oz`.
 - `unitPriceFor(reading, count)` gives the unit price for an order of `count` units. `costOf(reading, count)` adds the shipping, or it gives null when the shipping cost is not known. The cost is exact and not rounded.
 - `keepUntil(terms, reading)` gives the last instant at which a store keeps a reading, or null with no limit. `isKept(terms, reading, now, ended)` tells if a store keeps it at `now`.
+- `locationOpenAt(location, instant, calendars)` tells if a store is open at an instant. The calendars give the dates of public holidays (`PH`) and school holidays (`SH`). It gives `undefined` when the store has no hours.
 - `permitsHistory(terms)` and `permitsTrend(terms)` tell if the terms of a source permit a stored history and a trend of its prices.
 
 ## The offers of a part

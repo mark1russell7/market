@@ -41,6 +41,19 @@ export {
   type WatchEntry,
 } from "./board.ts";
 export { gtinCheckDigit, parseGtin } from "./gtin.ts";
+export {
+  OSM_TYPES,
+  citedSchema,
+  locationOpenAt,
+  sellerLocationSchema,
+  storeHoursSchema,
+  storePlaceSchema,
+  type Cited,
+  type OsmRef,
+  type SellerLocation,
+  type StoreHours,
+  type StorePlace,
+} from "./location.ts";
 export { foldCode, matchKeys, type Identifiers, type PartNumber } from "./identifiers.ts";
 export {
   bestOffer,

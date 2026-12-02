@@ -45,6 +45,8 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
   },
   "dependencies": {
+    "@mark1russell7/algebra": "^0.9.14",
+    "@mark1russell7/geo": "^0.5.28",
     "@mark1russell7/guidebook": "^0.5.1",
     "@mark1russell7/optional": "^1.5.0",
     "@mark1russell7/quantity": "^0.5.1",
