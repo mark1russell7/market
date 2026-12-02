@@ -8,11 +8,16 @@ import {
   DIGIKEY_SANDBOX_HOST,
   EBAY_HOST,
   EBAY_SANDBOX_HOST,
+  KROGER_HOST,
+  KROGER_SANDBOX_HOST,
   ApiError,
   createBestBuyClient,
   createDigiKeyClient,
   createEbayClient,
+  createKrogerClient,
+  createKrogerLocationClient,
   redact,
+  type KrogerClient,
   type Pace,
   type ParseResult,
   type Transport,
@@ -22,11 +27,14 @@ import { errorMessage } from "@mark1russell7/text";
 import { writeFileAtomicSync } from "@procedures/fs/files";
 import { HostScheduler, realClock } from "polite-crawler/politeness";
 import { SOURCE_NAMES, loadKeys, type KeysResult, type SourceName } from "./keys.ts";
+import { parsePlace, placeFile } from "./place.ts";
 import { apiTransport } from "./transport.ts";
 
 /** The help text of the command. */
 export const USAGE: string = `Usage: market-crawler read <source> <id> [options]
        market-crawler read <source> --search <words> [--limit <n>]
+       market-crawler read kroger <product id> --location <location id>
+       market-crawler stores [--place <file>] [--radius <miles>] [--limit <n>] [--chain <name>]
        market-crawler run <plan file> [--out <file>] [--record <file>]
        market-crawler watch <watch file> [--board <file>] [--once]
 
@@ -34,17 +42,27 @@ Sources and ids:
   digikey <product number>   ProductDetails of the Digi-Key Product Information API v4
   ebay <item id>             getItem of the eBay Browse API, with an item id v1|#|#
   bestbuy <sku>              one product of the Best Buy Products API
+  kroger <product id>        Product details of the Kroger Products API at one store (--location)
 
 Options:
   --search          Search for the words: KeywordSearch, search, or a product search
   --limit <n>       The most results of a search (Digi-Key 50, eBay 200, Best Buy 100)
   --open-box        Best Buy: the open-box offers of the SKU
-  --sandbox         Digi-Key and eBay: the sandbox host of the API
+  --location <id>   Kroger: the location id of the store (8 characters), from stores
+  --sandbox         Digi-Key, eBay and Kroger: the sandbox host of the API
   -h, --help        This text
 
 Each observation goes to stdout as one line of JSON. Notes and problems go to stderr.
 The keys come from ~/.market/seller-keys.env. No output has a key.
 Exit codes: 0 read, 1 a problem of the source or of the keys, 2 a bad command.
+
+stores finds the Kroger stores near the place of ~/.market/home-place.json, with the Kroger Locations API:
+  {"zipCode": "12345"} or {"lat": 39.1, "lon": -84.5}. The place goes only to the API: no output has it.
+  --place <file>    The place file (default ~/.market/home-place.json)
+  --radius <miles>  The radius, a whole number from 1 to 100 (default 100)
+  --limit <n>       The most stores, from 1 to 200 (default 10)
+  --chain <name>    Only the stores of a chain, for example KROGER
+It writes one line of JSON to stdout: the time, the radius, the count and the stores. A count of 0 is a result.
 
 run reads each read of a plan file, in order, with one pace and one client for each source:
   {"reads": [{"source": "digikey", "search": "BE600M1", "limit": 5, "tag": "ups"}, {"source": "bestbuy", "id": "6534613"}]}
@@ -92,6 +110,8 @@ export interface PlanRead {
   readonly limit?: number;
   readonly openBox?: boolean;
   readonly sandbox?: boolean;
+  /** Kroger: the location id of the store. */
+  readonly location?: string;
   /** Free text for the record, for example the name of the thing that the read prices. */
   readonly tag?: string;
 }
@@ -120,6 +140,7 @@ export const READ_FIELDS: ReadFields = {
   limit: "number",
   openBox: "boolean",
   sandbox: "boolean",
+  location: "string",
 };
 
 const PLAN_FIELDS: ReadFields = { ...READ_FIELDS, tag: "string" };
@@ -135,6 +156,8 @@ export interface ReadCommand {
   readonly limit: number | undefined;
   readonly openBox: boolean;
   readonly sandbox: boolean;
+  /** Kroger: the location id of the store. The other sources have none. */
+  readonly location?: string | undefined;
 }
 
 /** The result of the parse of the arguments: a read, the help, or a usage problem. */
@@ -152,6 +175,7 @@ function parseFlags(argv: readonly string[]) {
       limit: { type: "string" },
       "open-box": { type: "boolean" },
       sandbox: { type: "boolean" },
+      location: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -177,13 +201,16 @@ export function parseCommand(argv: readonly string[]): Parsed {
   if (!search && rest.length > 1) return { kind: "usage", problem: "Give one id. Use --search for words." };
   if (openBox && (source !== "bestbuy" || search)) return { kind: "usage", problem: "--open-box is for one Best Buy SKU." };
   if (sandbox && source === "bestbuy") return { kind: "usage", problem: "Best Buy has no sandbox host." };
+  const location = values.location;
+  if (source === "kroger" && location === undefined) return { kind: "usage", problem: "Kroger: give --location <location id> of a store. The command stores gives the ids." };
+  if (source !== "kroger" && location !== undefined) return { kind: "usage", problem: "--location is for Kroger." };
   let limit: number | undefined;
   if (values.limit !== undefined) {
     if (!search) return { kind: "usage", problem: "--limit is for a search." };
     if (!/^\d{1,3}$/.test(values.limit)) return { kind: "usage", problem: "--limit is a whole number." };
     limit = Number(values.limit);
   }
-  return { kind: "read", command: { source, words: rest.join(" "), search, limit, openBox, sandbox } };
+  return { kind: "read", command: { source, words: rest.join(" "), search, limit, openBox, sandbox, ...(location === undefined ? {} : { location }) } };
 }
 
 /**
@@ -229,6 +256,7 @@ export function checkRead(value: unknown, name: string, fields: ReadFields = REA
     ...(plan.limit === undefined ? [] : ["--limit", String(plan.limit)]),
     ...(plan.openBox === true ? ["--open-box"] : []),
     ...(plan.sandbox === true ? ["--sandbox"] : []),
+    ...(plan.location === undefined ? [] : ["--location", plan.location]),
     "--",
     words,
   ];
@@ -282,6 +310,31 @@ export function readerFor(source: SourceName, sandbox: boolean, keys: Readonly<R
         return command.openBox ? client.openBox(command.words, signal) : client.product(command.words, signal);
       };
     }
+    case "kroger": {
+      // The Products API gives a price only at one store, so the reader keeps one client for each location id.
+      const host = sandbox ? KROGER_SANDBOX_HOST : KROGER_HOST;
+      const transport = io.transport([host]);
+      const clients = new Map<string, KrogerClient<AbortSignal>>();
+      const clientAt = (locationId: string): KrogerClient<AbortSignal> => {
+        const known = clients.get(locationId);
+        if (known !== undefined) return known;
+        const client = createKrogerClient({
+          clientId: keys["KROGER_CLIENT_ID"] ?? "",
+          clientSecret: keys["KROGER_CLIENT_SECRET"] ?? "",
+          base64,
+          transport,
+          pace,
+          locationId,
+          sandbox,
+        });
+        clients.set(locationId, client);
+        return client;
+      };
+      return async (command, signal = io.signal) => {
+        const client = clientAt(command.location ?? "");
+        return command.search ? client.search(command.words, command.limit, undefined, signal) : client.product(command.words, signal);
+      };
+    }
   }
 }
 
@@ -292,7 +345,7 @@ export async function read(command: ReadCommand, keys: Readonly<Record<string, s
 
 /** The text of a read of a plan, for a line of the progress. */
 function readText(plan: PlanRead): string {
-  return `${plan.source} ${plan.search === undefined ? (plan.id ?? "") : `--search "${plan.search}"`}`;
+  return `${plan.source} ${plan.search === undefined ? (plan.id ?? "") : `--search "${plan.search}"`}${plan.location === undefined ? "" : ` --location ${plan.location}`}`;
 }
 
 /** The time of a file name: an ISO time with no colons and no milliseconds, for example 2026-11-15T01-22-36Z. */
@@ -389,11 +442,101 @@ async function runPlan(argv: readonly string[], io: Io): Promise<number> {
 }
 
 /**
- * This function is the commands `read` and `run`. A read loads the keys of the source, sends the read, and writes
+ * This function is the command `stores`. It reads the place file and the Kroger keys, and sends one Location search
+ * near the place. It writes one line of JSON: the time, the radius, the count and the stores. The place goes only to
+ * the API: each message goes through `redact` with the keys and the values of the place.
+ */
+async function stores(argv: readonly string[], io: Io): Promise<number> {
+  let values: { place?: string | undefined; radius?: string | undefined; limit?: string | undefined; chain?: string | undefined; sandbox?: boolean | undefined; help?: boolean | undefined };
+  try {
+    const parsed = parseArgs({
+      args: [...argv],
+      allowPositionals: false,
+      strict: true,
+      options: {
+        place: { type: "string" },
+        radius: { type: "string" },
+        limit: { type: "string" },
+        chain: { type: "string" },
+        sandbox: { type: "boolean" },
+        help: { type: "boolean", short: "h" },
+      },
+    });
+    values = parsed.values;
+  } catch (error) {
+    io.err(`${errorMessage(error)}\n\n${USAGE}`);
+    return 2;
+  }
+  if (values.help === true) {
+    io.out(USAGE);
+    return 0;
+  }
+  const whole = (text: string | undefined, fallback: number, high: number): number | undefined => {
+    if (text === undefined) return fallback;
+    if (!/^\d{1,3}$/.test(text)) return undefined;
+    const value = Number(text);
+    return value >= 1 && value <= high ? value : undefined;
+  };
+  const radiusMiles = whole(values.radius, 100, 100);
+  const limit = whole(values.limit, 10, 200);
+  if (radiusMiles === undefined || limit === undefined) {
+    io.err(`--radius is a whole number from 1 to 100, and --limit from 1 to 200.\n\n${USAGE}`);
+    return 2;
+  }
+  const path = values.place ?? placeFile();
+  let text: string;
+  try {
+    text = io.files.read(path);
+  } catch (error) {
+    const code = error instanceof Error && "code" in error ? String(error.code) : "unknown";
+    io.err(`problem: The crawler cannot read the place file ${path} (${code}).`);
+    return 1;
+  }
+  const place = parsePlace(text);
+  if (!place.ok) {
+    for (const problem of place.problems) io.err(`problem: ${problem}`);
+    return 1;
+  }
+  const loaded = io.keys("kroger");
+  if (!loaded.ok) {
+    for (const problem of loaded.problems) io.err(`problem: ${problem}`);
+    return 1;
+  }
+  const secrets = [...Object.values(loaded.keys), ...place.words];
+  const sandbox = values.sandbox === true;
+  try {
+    const client = createKrogerLocationClient({
+      clientId: loaded.keys["KROGER_CLIENT_ID"] ?? "",
+      clientSecret: loaded.keys["KROGER_CLIENT_SECRET"] ?? "",
+      base64,
+      transport: io.transport([sandbox ? KROGER_SANDBOX_HOST : KROGER_HOST]),
+      pace: io.pace(),
+      sandbox,
+    });
+    const at = new Date(io.now()).toISOString();
+    const result = await client.near(place.place, { radiusMiles, limit, ...(values.chain === undefined ? {} : { chain: values.chain }) }, io.signal);
+    if (!result.ok) {
+      for (const problem of result.problems) io.err(`problem: ${redact(problem, secrets)}`);
+      return 1;
+    }
+    io.out(JSON.stringify({ at, radiusMiles, ...(values.chain === undefined ? {} : { chain: values.chain }), count: result.locations.length, locations: result.locations }));
+    for (const note of result.notes) io.err(`note: ${redact(note, secrets)}`);
+    io.err(`stores: ${String(result.locations.length)} within ${String(radiusMiles)} mi.`);
+    return 0;
+  } catch (error) {
+    const message = redact(errorMessage(error), secrets);
+    io.err(`problem: ${error instanceof ApiError ? message : `${error instanceof Error ? error.name : "Error"}: ${message}`}`);
+    return 1;
+  }
+}
+
+/**
+ * This function is the commands `read`, `stores` and `run`. A read loads the keys of the source, sends the read, and writes
  * each observation as one line of JSON. It gives the exit code. Each message goes through `redact` with the keys.
  */
 export async function readOrRun(argv: readonly string[], io: Io): Promise<number> {
   if (argv[0] === "run") return runPlan(argv.slice(1), io);
+  if (argv[0] === "stores") return stores(argv.slice(1), io);
   const parsed = parseCommand(argv);
   if (parsed.kind === "help") {
     io.out(USAGE);

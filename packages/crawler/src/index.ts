@@ -5,6 +5,8 @@
 export { EXCHANGE_TIMEOUT_MS, apiSettings, apiTransport, flatHeaders } from "./transport.ts";
 export { KEY_VARIABLES, SOURCE_NAMES, keyFile, loadKeys, readKeys } from "./keys.ts";
 export type { KeysResult, SourceName } from "./keys.ts";
+export { parsePlace, placeFile } from "./place.ts";
+export type { PlaceResult } from "./place.ts";
 export { READ_FIELDS, USAGE, checkRead, nodeIo, parseCommand, parsePlan, read, readOrRun, readerFor } from "./cli.ts";
 export type { Io, Parsed, PlanRead, PlanResult, ReadCheck, ReadCommand, ReadFields, ReadRecord, Reader } from "./cli.ts";
 export { main } from "./main.ts";

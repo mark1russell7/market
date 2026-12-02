@@ -2,7 +2,7 @@ import { readOrRun, type Io } from "./cli.ts";
 import { prepareWatch } from "./watch.ts";
 
 /**
- * This function is the entry of the crawler. It gives the exit code of the command `read`, `run` or `watch`. It starts
+ * This function is the entry of the crawler. It gives the exit code of the command `read`, `stores`, `run` or `watch`. It starts
  * the service of the watch, and its exit code is the code of the service at its shutdown.
  */
 export async function main(argv: readonly string[], io: Io): Promise<number> {
