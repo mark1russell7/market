@@ -42,13 +42,18 @@ export {
 } from "./board.ts";
 export { gtinCheckDigit, parseGtin } from "./gtin.ts";
 export {
+  OSM_SOURCE,
   OSM_TYPES,
   citedSchema,
+  locationFromOsm,
   locationOpenAt,
+  parseOsmRef,
   sellerLocationSchema,
   storeHoursSchema,
   storePlaceSchema,
   type Cited,
+  type LocationFromOsmOptions,
+  type OsmElement,
   type OsmRef,
   type SellerLocation,
   type StoreHours,

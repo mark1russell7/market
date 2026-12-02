@@ -29,6 +29,7 @@ type Identifiers: build/offers.chunk.d.ts#Identifiers
 type KeepOptions: build/index.d.ts#KeepOptions
 type Kept: build/index.d.ts#Kept
 type Location: build/index.d.ts#Location
+type LocationFromOsmOptions: build/index.d.ts#LocationFromOsmOptions
 METERED_KINDS: build/index.d.ts#METERED_KINDS
 type Meter: build/index.d.ts#Meter
 type MeterCost: build/index.d.ts#MeterCost
@@ -39,10 +40,12 @@ type MeteredObservation: build/index.d.ts#MeteredObservation
 type MeteredOffer: build/index.d.ts#MeteredOffer
 type MeteredReading: build/index.d.ts#MeteredReading
 type MeteredUsage: build/index.d.ts#MeteredUsage
+OSM_SOURCE: build/index.d.ts#OSM_SOURCE
 OSM_TYPES: build/index.d.ts#OSM_TYPES
 type Observation: build/offers.chunk.d.ts#Observation
 type Offer: build/offers.chunk.d.ts#Offer
 type OfferChoice: build/offers.chunk.d.ts#OfferChoice
+type OsmElement: build/index.d.ts#OsmElement
 type OsmRef: build/index.d.ts#OsmRef
 type PartNumber: build/offers.chunk.d.ts#PartNumber
 type PartWant: build/offers.chunk.d.ts#PartWant
@@ -88,6 +91,7 @@ keepUntil: build/index.d.ts#keepUntil
 lastReads: build/index.d.ts#lastReads
 latestAverages: build/average.chunk.d.ts#latestAverages
 latestObservations: build/offers.chunk.d.ts#latestObservations
+locationFromOsm: build/index.d.ts#locationFromOsm
 locationOpenAt: build/index.d.ts#locationOpenAt
 locationSchema: build/index.d.ts#locationSchema
 matchKeys: build/offers.chunk.d.ts#matchKeys
@@ -106,6 +110,7 @@ offerSchema: build/offers.chunk.d.ts#offerSchema
 offersOfPart: build/offers.chunk.d.ts#offersOfPart
 offersPart: build/offers.chunk.d.ts#offersPart
 parseGtin: build/index.d.ts#parseGtin
+parseOsmRef: build/index.d.ts#parseOsmRef
 parseSize: build/index.d.ts#parseSize
 partNumberSchema: build/offers.chunk.d.ts#partNumberSchema
 permitsHistory: build/index.d.ts#permitsHistory
@@ -342,6 +347,12 @@ interface Location {
   } | undefined;
 }
 
+### build/index.d.ts#LocationFromOsmOptions
+interface LocationFromOsmOptions {
+  readonly at: string;
+  readonly zone: string;
+}
+
 ### build/index.d.ts#METERED_KINDS
 export declare const METERED_KINDS: readonly ["time", "data-time", "data", "count"];
 
@@ -404,8 +415,18 @@ interface MeteredReading {
 ### build/index.d.ts#MeteredUsage
 type MeteredUsage = Readonly<Record<string, Quantity>>;
 
+### build/index.d.ts#OSM_SOURCE
+export declare const OSM_SOURCE = "openstreetmap";
+
 ### build/index.d.ts#OSM_TYPES
 export declare const OSM_TYPES: readonly ["node", "way", "relation"];
+
+### build/index.d.ts#OsmElement
+interface OsmElement {
+  readonly id: string;
+  readonly point: LatLon;
+  readonly tags: Readonly<Record<string, string>>;
+}
 
 ### build/index.d.ts#OsmRef
 interface OsmRef {
@@ -568,6 +589,9 @@ export declare function keepUntil(terms: SourceTerms, reading: {
 ### build/index.d.ts#lastReads
 export declare function lastReads(board: Board): Record<string, string>;
 
+### build/index.d.ts#locationFromOsm
+export declare function locationFromOsm(element: OsmElement, options: LocationFromOsmOptions): SellerLocation;
+
 ### build/index.d.ts#locationOpenAt
 export declare function locationOpenAt(location: SellerLocation, instant: number, calendars?: Calendars): boolean | undefined;
 
@@ -600,6 +624,9 @@ export declare const observationSchema: z.ZodType<Observation>;
 
 ### build/index.d.ts#parseGtin
 export declare function parseGtin(text: string): string | null;
+
+### build/index.d.ts#parseOsmRef
+export declare function parseOsmRef(text: string): OsmRef | undefined;
 
 ### build/index.d.ts#parseSize
 export declare function parseSize(text: string): Size;
