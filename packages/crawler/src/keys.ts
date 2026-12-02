@@ -4,16 +4,17 @@ import { join } from "node:path";
 import { parseEnv } from "node:util";
 
 /** The sources that the crawler reads. */
-export type SourceName = "digikey" | "ebay" | "bestbuy";
+export type SourceName = "digikey" | "ebay" | "bestbuy" | "kroger";
 
 /** The names of the sources, in the order of the help text. */
-export const SOURCE_NAMES: readonly SourceName[] = ["digikey", "ebay", "bestbuy"];
+export const SOURCE_NAMES: readonly SourceName[] = ["digikey", "ebay", "bestbuy", "kroger"];
 
 /** The variables of the key file for each source. */
 export const KEY_VARIABLES: { readonly [S in SourceName]: readonly string[] } = {
   digikey: ["DIGIKEY_CLIENT_ID", "DIGIKEY_CLIENT_SECRET"],
   ebay: ["EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET"],
   bestbuy: ["BESTBUY_API_KEY"],
+  kroger: ["KROGER_CLIENT_ID", "KROGER_CLIENT_SECRET"],
 };
 
 /** A key is printable ASCII with no space, from 8 to 4096 characters: the rule of the clients. */

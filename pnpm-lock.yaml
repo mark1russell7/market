@@ -227,6 +227,9 @@ importers:
 
   packages/crawler:
     dependencies:
+      '@mark1russell7/geo':
+        specifier: ^0.5.28
+        version: 0.5.28(zod@4.6.7)
       '@mark1russell7/market':
         specifier: workspace:*
         version: link:../market

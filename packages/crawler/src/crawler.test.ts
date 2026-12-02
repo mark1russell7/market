@@ -7,11 +7,17 @@ import { USAGE, parseCommand, parsePlan, type Io, type ReadRecord } from "./cli.
 import { main } from "./main.ts";
 import { KEY_VARIABLES, keyFile, loadKeys, readKeys, type KeysResult } from "./keys.ts";
 import { apiTransport, flatHeaders } from "./transport.ts";
+import { parsePlace, placeFile } from "./place.ts";
 import * as entry from "./index.ts";
 
 const API_KEY = "bestbuy-key-0001";
 const CLIENT_ID = "digikey-id-0001";
 const CLIENT_SECRET = "digikey-secret-0001";
+const KROGER_ID = "kroger-id-0001";
+const KROGER_SECRET = "kroger-secret-0001";
+const KROGER_KEYS = `KROGER_CLIENT_ID=${KROGER_ID}
+KROGER_CLIENT_SECRET=${KROGER_SECRET}
+`;
 
 /** A product of the Best Buy Products API, with the fields that the parser reads. */
 const product = {
@@ -112,13 +118,15 @@ describe("the keys", () => {
     expect(text).not.toContain("short.");
   });
 
-  it("names the five variables of the key file, and its path under the home folder", () => {
+  it("names the seven variables of the key file, and its path under the home folder", () => {
     expect(Object.values(KEY_VARIABLES).flat()).toEqual([
       "DIGIKEY_CLIENT_ID",
       "DIGIKEY_CLIENT_SECRET",
       "EBAY_CLIENT_ID",
       "EBAY_CLIENT_SECRET",
       "BESTBUY_API_KEY",
+      "KROGER_CLIENT_ID",
+      "KROGER_CLIENT_SECRET",
     ]);
     expect(keyFile("<home>")).toBe(join("<home>", ".market", "seller-keys.env"));
   });
@@ -330,6 +338,147 @@ describe("the run of a plan", () => {
   });
 });
 
+describe("Kroger", () => {
+  const LOCATION = "01234567";
+  const TOKEN = "/oauth2/token";
+  const krogerKeys = (): KeysResult => readKeys("kroger", KROGER_KEYS);
+  /** A product of the Kroger Products API at a location, with made-up values. */
+  const krogerProduct = {
+    productId: "0003600029145",
+    productPageURI: "/p/examplebrand-spring-water/0003600029145",
+    brand: "ExampleBrand",
+    categories: ["Beverages"],
+    description: "ExampleBrand Spring Water 24 Bottles",
+    upc: "0003600029145",
+    items: [
+      {
+        itemId: "0003600029145",
+        inventory: { stockLevel: "HIGH" },
+        fulfillment: { curbside: true, delivery: true, instore: true, shiptohome: false },
+        price: { regular: 4.99, promo: 3.99 },
+        size: "24 ct / 16.9 fl oz",
+        soldBy: "UNIT",
+      },
+    ],
+  };
+  /** A store of the Kroger Locations API, with made-up values. */
+  const store = {
+    address: { addressLine1: "100 Example Avenue", addressLine2: "", city: "Exampleton", county: "EXAMPLE COUNTY", state: "OH", zipCode: "45000" },
+    chain: "KROGER",
+    phone: "5550100000",
+    geolocation: { latLng: "39.1,-84.5", latitude: 39.1, longitude: -84.5 },
+    locationId: LOCATION,
+    name: "Kroger Example Riverside",
+  };
+  const token = json(200, { access_token: "token-0001", expires_in: 1800, token_type: "bearer" });
+
+  it("needs --location for Kroger, and refuses --location for the other sources", () => {
+    expect(parseCommand(["read", "kroger", "--search", "spring", "water", "--location", LOCATION])).toEqual({
+      kind: "read",
+      command: { source: "kroger", words: "spring water", search: true, limit: undefined, openBox: false, sandbox: false, location: LOCATION },
+    });
+    expect(parseCommand(["read", "kroger", "0003600029145"])).toEqual({
+      kind: "usage",
+      problem: "Kroger: give --location <location id> of a store. The command stores gives the ids.",
+    });
+    expect(parseCommand(["read", "bestbuy", "1234567", "--location", LOCATION])).toEqual({ kind: "usage", problem: "--location is for Kroger." });
+  });
+
+  it("reads Product details at the location with a client token, and no output has a key", async () => {
+    const result = await run(["read", "kroger", "0003600029145", "--location", LOCATION], (exchange) =>
+      exchange.url.endsWith(TOKEN) ? token : json(200, { data: krogerProduct, meta: {} }),
+      krogerKeys(),
+    );
+    expect(result.code).toBe(0);
+    expect(result.hosts).toEqual([["api.kroger.com"]]);
+    expect(result.sent.map(({ url }) => url)).toEqual([
+      "https://api.kroger.com/v1/connect/oauth2/token",
+      `https://api.kroger.com/v1/products/0003600029145?filter.locationId=${LOCATION}`,
+    ]);
+    expect(result.out.length).toBeGreaterThan(0);
+    const text = [...result.out, ...result.err].join("\n");
+    expect(text).toContain("ExampleBrand Spring Water");
+    expect(text).not.toContain(KROGER_SECRET);
+  });
+
+  it("reads Product search at the location, and gives 2 for a bad location id, before a request", async () => {
+    const search = await run(["read", "kroger", "--search", "spring", "water", "--limit", "5", "--location", LOCATION], (exchange) =>
+      exchange.url.endsWith(TOKEN) ? token : json(200, { data: [krogerProduct], meta: { pagination: { start: 0, limit: 5, total: 1 } } }),
+      krogerKeys(),
+    );
+    expect(search.code).toBe(0);
+    expect(search.sent[1]?.url).toBe(`https://api.kroger.com/v1/products?filter.term=spring%20water&filter.locationId=${LOCATION}&filter.limit=5`);
+    const bad = await run(["read", "kroger", "0003600029145", "--location", "0123"], () => token, krogerKeys());
+    expect(bad).toMatchObject({ code: 2, sent: [] });
+  });
+
+  it("reads a place file with a ZIP code or a point, and no problem shows a value", () => {
+    expect(placeFile("<home>")).toBe(join("<home>", ".market", "home-place.json"));
+    expect(parsePlace('{"zipCode":"45999"}')).toEqual({ ok: true, place: { zipCode: "45999" }, words: ["45999"] });
+    const point = parsePlace('{"lat":39.123,"lon":-84.456}');
+    expect(point.ok && point.place).toEqual({ point: { lat: 39.123, lon: -84.456 } });
+    expect(point.ok && point.words).toContain("39.123");
+    const problems = ['{"zipCode":"4599"}', '{"zipCode":45999}', '{"zipCode":"45999","name":"x"}', "{", "[]", "null", '{"lat":95.123,"lon":-84.456}'];
+    for (const text of problems) {
+      const result = parsePlace(text);
+      expect(result.ok, text).toBe(false);
+      const shown = JSON.stringify(result);
+      for (const value of ["4599", "95.123", "39.123", "84.456"]) expect(shown, text).not.toContain(value);
+    }
+  });
+
+  it("finds the stores near the place, and no output has the place or a key", async () => {
+    const files = new Map([["place.json", '{"zipCode":"45999"}']]);
+    const result = await run(["stores", "--place", "place.json", "--radius", "25", "--limit", "5"], (exchange) =>
+      exchange.url.endsWith(TOKEN) ? token : json(200, { data: [store], meta: { pagination: { start: 0, limit: 5, total: 1 } } }),
+      krogerKeys(),
+      files,
+    );
+    expect(result.code).toBe(0);
+    expect(result.sent.map(({ url }) => url)).toEqual([
+      "https://api.kroger.com/v1/connect/oauth2/token",
+      "https://api.kroger.com/v1/locations?filter.zipCode.near=45999&filter.radiusInMiles=25&filter.limit=5",
+    ]);
+    expect(result.out).toHaveLength(1);
+    const line = JSON.parse(result.out[0]!) as { at: string; radiusMiles: number; count: number; locations: { locationId: string }[] };
+    expect(line).toMatchObject({ at: "2026-11-12T18:00:00.000Z", radiusMiles: 25, count: 1 });
+    expect(line.locations.map(({ locationId }) => locationId)).toEqual([LOCATION]);
+    expect(result.err.at(-1)).toBe("stores: 1 within 25 mi.");
+    const text = [...result.out, ...result.err].join("\n");
+    expect(text).not.toContain("45999");
+    expect(text).not.toContain(KROGER_SECRET);
+  });
+
+  it("gives 0 and a count of 0 when no store is within the radius", async () => {
+    const files = new Map([["place.json", '{"lat":39.123,"lon":-84.456}']]);
+    const result = await run(["stores", "--place", "place.json"], (exchange) =>
+      exchange.url.endsWith(TOKEN) ? token : json(200, { data: [], meta: { pagination: { start: 0, limit: 10, total: 0 } } }),
+      krogerKeys(),
+      files,
+    );
+    expect(result.code).toBe(0);
+    expect(result.sent[1]?.url).toBe("https://api.kroger.com/v1/locations?filter.latLong.near=39.123%2C-84.456&filter.radiusInMiles=100&filter.limit=10");
+    expect(JSON.parse(result.out[0]!)).toMatchObject({ radiusMiles: 100, count: 0, locations: [] });
+    expect(result.err.at(-1)).toBe("stores: 0 within 100 mi.");
+  });
+
+  it("removes the place from a problem, and gives 1 for no place file and 2 for a bad radius, before a request", async () => {
+    const files = new Map([["place.json", '{"zipCode":"45999"}']]);
+    const cut = await run(["stores", "--place", "place.json"], (exchange) =>
+      exchange.url.endsWith(TOKEN) ? token : new Error(`connect failed: ${exchange.url}`),
+      krogerKeys(),
+      files,
+    );
+    expect(cut.code).toBe(1);
+    expect(cut.err.join("\n")).toContain("connect failed");
+    expect([...cut.out, ...cut.err].join("\n")).not.toContain("45999");
+    expect(await run(["stores", "--place", "none.json"], () => token, krogerKeys(), files)).toMatchObject({ code: 1, sent: [] });
+    expect(await run(["stores", "--place", "place.json", "--radius", "101"], () => token, krogerKeys(), files)).toMatchObject({ code: 2, sent: [] });
+    expect(await run(["stores", "--place", "place.json", "--limit", "0"], () => token, krogerKeys(), files)).toMatchObject({ code: 2, sent: [] });
+    expect(await run(["stores", "--place", "place.json", "stray"], () => token, krogerKeys(), files)).toMatchObject({ code: 2, sent: [] });
+  });
+});
+
 describe("the entry", () => {
   it("exports the transport, the keys, the commands and the watch", () => {
     expect(Object.keys(entry).sort()).toEqual([
@@ -354,9 +503,11 @@ describe("the entry", () => {
       "nodeIo",
       "parseBoard",
       "parseCommand",
+      "parsePlace",
       "parsePlan",
       "parseWatch",
       "passLines",
+      "placeFile",
       "prepareWatch",
       "read",
       "readKeys",
