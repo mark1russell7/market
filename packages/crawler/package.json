@@ -22,7 +22,7 @@
     "@mark1russell7/text": "^0.0.16",
     "@procedures/fs": "^0.58.1",
     "@procedures/http": "^0.58.1",
-    "polite-crawler": "^0.7.3"
+    "polite-crawler": "^0.8.0"
   },
   "devDependencies": {
     "@mark1russell7/cue": "^2.0.0",
