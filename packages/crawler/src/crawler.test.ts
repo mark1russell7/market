@@ -4,7 +4,7 @@ import { BEST_BUY_HOST, type Exchange, type Pace, type Reply, type Transport } f
 import { HostScheduler, type Clock } from "polite-crawler/politeness";
 import { describe, expect, it } from "vitest";
 import { USAGE, parseCommand, parsePlan, type Io, type ReadRecord } from "./cli.ts";
-import { main } from "./main.ts";
+import { main } from "./command.ts";
 import { KEY_VARIABLES, keyFile, loadKeys, readKeys, type KeysResult } from "./keys.ts";
 import { apiTransport, flatHeaders } from "./transport.ts";
 import { parsePlace, placeFile } from "./place.ts";
@@ -96,7 +96,7 @@ async function run(
     },
     now: clock.now,
   };
-  const code = await main(argv, io);
+  const code = await main(argv, io, async () => 1);
   return { code, out, err, sent, hosts };
 }
 

@@ -9,7 +9,8 @@ export { parsePlace, placeFile } from "./place.ts";
 export type { PlaceResult } from "./place.ts";
 export { READ_FIELDS, USAGE, checkRead, nodeIo, parseCommand, parsePlan, read, readOrRun, readerFor } from "./cli.ts";
 export type { Io, Parsed, PlanRead, PlanResult, ReadCheck, ReadCommand, ReadFields, ReadRecord, Reader } from "./cli.ts";
-export { main } from "./main.ts";
+export { main } from "./command.ts";
+export type { RunService } from "./command.ts";
 export {
   READ_BOUND_MS,
   WATCH_LOOP,

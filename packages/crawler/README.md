@@ -7,11 +7,11 @@ The crawler has four commands. A live read gets one product or one search. The c
 ## The live read
 
 ```sh
-node packages/crawler/src/bin.ts read digikey P5555-ND
-node packages/crawler/src/bin.ts read digikey --search "tantalum 10uF" --limit 5
-node packages/crawler/src/bin.ts read ebay "v1|110000000001|0"
-node packages/crawler/src/bin.ts read bestbuy 6534613 --open-box
-node packages/crawler/src/bin.ts read kroger --search "spring water" --location 01234567
+node packages/crawler/src/main.ts read digikey P5555-ND
+node packages/crawler/src/main.ts read digikey --search "tantalum 10uF" --limit 5
+node packages/crawler/src/main.ts read ebay "v1|110000000001|0"
+node packages/crawler/src/main.ts read bestbuy 6534613 --open-box
+node packages/crawler/src/main.ts read kroger --search "spring water" --location 01234567
 ```
 
 - Each observation goes to stdout as one line of JSON: an offer and its price reading.
@@ -25,8 +25,8 @@ A Ctrl+C stops the read in progress.
 ## The stores near a place
 
 ```sh
-node packages/crawler/src/bin.ts stores
-node packages/crawler/src/bin.ts stores --radius 25 --limit 5 --chain Kroger
+node packages/crawler/src/main.ts stores
+node packages/crawler/src/main.ts stores --radius 25 --limit 5 --chain Kroger
 ```
 
 The command reads the place file `~/.market/home-place.json`, or the file of `--place`. The file holds a ZIP code, `{"zipCode": "12345"}`, or a point in degrees, `{"lat": 39.1, "lon": -84.5}`. A ZIP code tells the API less than a point.
@@ -53,7 +53,7 @@ A plan file is JSON. It has a list of reads:
 ```
 
 ```sh
-node packages/crawler/src/bin.ts run plans/prep.json
+node packages/crawler/src/main.ts run plans/prep.json
 ```
 
 - Each read has one `id` or one `search`, and the options `limit`, `openBox` and `sandbox` of a read. A `tag` is free text for the record.
@@ -82,8 +82,8 @@ A watch file is JSON. It has the slack and the tick of the loop, and a list of e
 ```
 
 ```sh
-node packages/crawler/src/bin.ts watch watches/parts.json
-node packages/crawler/src/bin.ts watch watches/parts.json --once
+node packages/crawler/src/main.ts watch watches/parts.json
+node packages/crawler/src/main.ts watch watches/parts.json --once
 ```
 
 - Each entry has a name, a time `every`, and the fields of a read of a plan. The terms of its source must permit a store. Thus the watch refuses Digi-Key.
@@ -97,6 +97,20 @@ node packages/crawler/src/bin.ts watch watches/parts.json --once
 - Without `--once`, the watch is a service of `@mark1russell7/service`. A Ctrl+C stops the read in progress, and the board keeps each read before it.
 
 The parse checks the times of the loop. A due entry is on the board after one tick and one read of each entry, at most. Thus the slack must be more than the tick plus 90 s for each entry. The time `every` of each entry must be one tick or more. A bad watch or a corrupt board file gives an exit code before a request, and the watch does not change the board file.
+
+## The telemetry
+
+The service of the watch starts the OpenTelemetry context of `@mark1russell7/otel-ts`. It exports only when `OTEL_EXPORTER_OTLP_ENDPOINT` has the address of a collector. The other commands start no telemetry.
+
+| Signal | Name | Content |
+| --- | --- | --- |
+| Span | `market.read` | One read, with its source, its kind and the count of its observations. A failed read has the status ERROR and `error.type`. |
+| Span | `GET` or `POST` | One request, a child of the read. `polite-crawler` makes it. |
+| Metric | `market.read.duration` | The duration of each read in seconds, by its source and its `error.type`. |
+| Log record | `A read of a source failed.` | The source and the problem. |
+| Log record | `A step of the watch failed.` | The problem and the count of failures in sequence. |
+
+No record has a key. The URL of a request span has no query, but its path can have the id or the words of a search. No seller gets a trace header.
 
 ## The keys
 
@@ -124,5 +138,7 @@ The scheduler of `polite-crawler` keeps the pace of each host, and the clients k
 ## Tests
 
 The tests use a fake transport and a fake clock. They hold the parse of the command, the exit codes, the keys and the guard of the transport. A test also holds that no output has a key.
+
+The tests of the telemetry read each span, metric point and log record of a pass. The context gate holds that each context id goes to the records of a read, and to no seller.
 
 The tests of the watch run its service on the fake clock and the fake process of `@mark1russell7/service/testing`. A property test holds the time bound of the watch. Each due entry is on the board within the slack, for each length of the reads up to their bound.

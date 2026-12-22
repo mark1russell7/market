@@ -22,12 +22,13 @@ import {
   type ParseResult,
   type Transport,
 } from "@mark1russell7/market-sources";
-import type { Clock, ProcessPort } from "@mark1russell7/service";
+import type { Clock } from "@mark1russell7/service";
 import { errorMessage } from "@mark1russell7/text";
 import { writeFileAtomicSync } from "@procedures/fs/files";
 import { HostScheduler, realClock } from "polite-crawler/politeness";
 import { SOURCE_NAMES, loadKeys, type KeysResult, type SourceName } from "./keys.ts";
 import { parsePlace, placeFile } from "./place.ts";
+import { tracedRead } from "./telemetry.ts";
 import { apiTransport } from "./transport.ts";
 
 /** The help text of the command. */
@@ -98,8 +99,8 @@ export interface Io {
   /** The time in milliseconds since 1970. */
   readonly now: () => number;
   readonly signal?: AbortSignal | undefined;
-  /** The clock and the process of the service of `watch`. A test gives fakes. The defaults are the real ones. */
-  readonly service?: { readonly clock?: Clock | undefined; readonly process?: ProcessPort | undefined } | undefined;
+  /** The clock of the service of `watch`. A test gives a fake. The default is the real one. */
+  readonly service?: { readonly clock?: Clock | undefined } | undefined;
 }
 
 /** A read of a plan file: a source, an id or the words of a search, and the options of a read. */
@@ -276,8 +277,18 @@ function base64(text: string): string {
  */
 export type Reader = (command: ReadCommand, signal?: AbortSignal) => Promise<ParseResult>;
 
-/** This function makes the reader of one source with its keys. Each read of the reader uses the same client. */
+/**
+ * This function makes the reader of one source with its keys. Each read of the reader uses the same client. Each
+ * read has the span, the metric and the log record of `tracedRead`.
+ */
 export function readerFor(source: SourceName, sandbox: boolean, keys: Readonly<Record<string, string>>, io: Io, pace: Pace<AbortSignal>): Reader {
+  const reader = clientReader(source, sandbox, keys, io, pace);
+  const secrets = Object.values(keys);
+  return (command, signal) => tracedRead(command, secrets, () => reader(command, signal));
+}
+
+/** This function makes the reader of one source on its client, with no telemetry of its own. */
+function clientReader(source: SourceName, sandbox: boolean, keys: Readonly<Record<string, string>>, io: Io, pace: Pace<AbortSignal>): Reader {
   switch (source) {
     case "digikey": {
       const host = sandbox ? DIGIKEY_SANDBOX_HOST : DIGIKEY_HOST;

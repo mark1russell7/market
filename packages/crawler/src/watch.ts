@@ -36,6 +36,7 @@ import {
 import { errorMessage } from "@mark1russell7/text";
 import { USAGE, checkRead, readerFor, type Io, type PlanRead, type ReadCommand, type Reader } from "./cli.ts";
 import type { KeysResult, SourceName } from "./keys.ts";
+import { logStepFailure } from "./telemetry.ts";
 import { EXCHANGE_TIMEOUT_MS } from "./transport.ts";
 
 /**
@@ -562,7 +563,10 @@ export async function prepareWatch(argv: readonly string[], io: Io): Promise<Wat
     onReport: (report) => {
       for (const line of stepLines(report)) io.err(line);
     },
-    onError: (error, failures) => io.err(`problem: step failure ${String(failures)} in sequence: ${redact(errorMessage(error), secrets)}`),
+    onError: (error, failures) => {
+      logStepFailure(error, failures, secrets);
+      io.err(`problem: step failure ${String(failures)} in sequence: ${redact(errorMessage(error), secrets)}`);
+    },
     clock: io.service?.clock,
   });
   const violations = watchLint(builder);
