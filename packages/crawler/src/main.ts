@@ -1,17 +1,10 @@
-import { readOrRun, type Io } from "./cli.ts";
-import { prepareWatch } from "./watch.ts";
-
 /**
- * This function is the entry of the crawler. It gives the exit code of the command `read`, `stores`, `run` or `watch`. It starts
- * the service of the watch, and its exit code is the code of the service at its shutdown.
+ * The entry of the command `market-crawler`. An interrupt (Ctrl+C) stops the read in progress. The service of the
+ * watch starts here: its `run()` starts the telemetry of `@mark1russell7/otel-ts`.
  */
-export async function main(argv: readonly string[], io: Io): Promise<number> {
-  if (argv[0] !== "watch") return readOrRun(argv, io);
-  const start = await prepareWatch(argv.slice(1), io);
-  if (start.kind === "exit") return start.code;
-  const life = await start.builder.run({
-    ...(io.service?.clock === undefined ? {} : { clock: io.service.clock }),
-    ...(io.service?.process === undefined ? {} : { process: io.service.process }),
-  });
-  return life.done;
-}
+import { nodeIo } from "./cli.ts";
+import { main } from "./command.ts";
+
+const controller = new AbortController();
+process.once("SIGINT", () => controller.abort(new Error("The read stopped at an interrupt.")));
+process.exitCode = await main(process.argv.slice(2), nodeIo(controller.signal), async (builder) => (await builder.run()).done);

@@ -6,7 +6,7 @@ import { HostScheduler, type Clock } from "polite-crawler/politeness";
 import { describe, expect, it } from "vitest";
 import type { Io } from "./cli.ts";
 import { readKeys, type KeysResult } from "./keys.ts";
-import { main } from "./main.ts";
+import { main as command, type RunService } from "./command.ts";
 import {
   READ_BOUND_MS,
   WATCH_PROFILE,
@@ -301,6 +301,13 @@ describe("a step and a pass", () => {
   });
 });
 
+/** The run of a command that starts no service. */
+const noService: RunService = async () => {
+  throw new Error("The command starts a service.");
+};
+
+const main = (argv: readonly string[], io: Io, run: RunService = noService): Promise<number> => command(argv, io, run);
+
 /** A fake of the ports of the command, with files in a map and a Best Buy that answers each product. */
 function commandIo(files: Map<string, string>, options: { keys?: KeysResult; answer?: (exchange: Exchange) => Reply | Error; clock?: Clock } = {}) {
   const sent: Exchange[] = [];
@@ -395,9 +402,9 @@ describe("the command watch", () => {
     const files = new Map([["w.json", watchText()]]);
     const wall = { now: () => T0 + clock.now(), sleep: async () => {} };
     const run = commandIo(files, { clock: wall });
-    const io: Io = { ...run.io, service: { clock, process } };
+    const io: Io = { ...run.io, service: { clock } };
     let code: number | undefined;
-    const done = main(["watch", "w.json"], io).then((value) => {
+    const done = main(["watch", "w.json"], io, async (builder) => (await builder.run({ clock, process })).done).then((value) => {
       code = value;
     });
     const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
