@@ -248,7 +248,7 @@ unsoakedCookWater: build/supplies-entry.d.ts#unsoakedCookWater
 ## Declarations
 
 ### build/average.chunk.d.ts#AveragePrice
-interface AveragePrice {
+export interface AveragePrice {
   readonly id: string;
   readonly source: string;
   readonly series: string;
@@ -261,16 +261,16 @@ interface AveragePrice {
 }
 
 ### build/average.chunk.d.ts#averagePriceId
-declare function averagePriceId(source: string, series: string, period: string): string;
+export declare function averagePriceId(source: string, series: string, period: string): string;
 
 ### build/average.chunk.d.ts#averagePriceSchema
-declare const averagePriceSchema: z.ZodType<AveragePrice>;
+export declare const averagePriceSchema: z.ZodType<AveragePrice>;
 
 ### build/average.chunk.d.ts#latestAverages
-declare function latestAverages(prices: readonly AveragePrice[]): readonly AveragePrice[];
+export declare function latestAverages(prices: readonly AveragePrice[]): readonly AveragePrice[];
 
 ### build/average.chunk.d.ts#monthSchema
-declare const monthSchema: z.ZodType<string>;
+export declare const monthSchema: z.ZodType<string>;
 
 ### build/index.d.ts#BOARD_FORMAT
 export declare const BOARD_FORMAT = "price-board/1";
@@ -680,13 +680,13 @@ export declare const watchEntrySchema: z.ZodType<WatchEntry>;
 export declare function watchProblems(entries: readonly WatchEntry[], options: ScheduleOptions): string[];
 
 ### build/offers.chunk.d.ts#AVAILABILITIES
-declare const AVAILABILITIES: readonly ["in-stock", "low-stock", "out-of-stock", "preorder", "unknown"];
+export declare const AVAILABILITIES: readonly ["in-stock", "low-stock", "out-of-stock", "preorder", "unknown"];
 
 ### build/offers.chunk.d.ts#Availability
-type Availability = (typeof AVAILABILITIES)[number];
+export type Availability = (typeof AVAILABILITIES)[number];
 
 ### build/offers.chunk.d.ts#BestOffer
-interface BestOffer {
+export interface BestOffer {
   readonly best: OfferChoice | null;
   readonly offers: readonly OfferChoice[];
   readonly skipped: readonly {
@@ -696,38 +696,38 @@ interface BestOffer {
 }
 
 ### build/offers.chunk.d.ts#BestOfferOptions
-interface BestOfferOptions {
+export interface BestOfferOptions {
   readonly currency: string;
   readonly count?: number;
   readonly conditions?: readonly Condition[];
 }
 
 ### build/offers.chunk.d.ts#CONDITIONS
-declare const CONDITIONS: readonly ["new", "open-box", "refurbished", "used", "for-parts", "unknown"];
+export declare const CONDITIONS: readonly ["new", "open-box", "refurbished", "used", "for-parts", "unknown"];
 
 ### build/offers.chunk.d.ts#Condition
-type Condition = (typeof CONDITIONS)[number];
+export type Condition = (typeof CONDITIONS)[number];
 
 ### build/offers.chunk.d.ts#FORMATS
-declare const FORMATS: readonly ["fixed-price", "auction"];
+export declare const FORMATS: readonly ["fixed-price", "auction"];
 
 ### build/offers.chunk.d.ts#Format
-type Format = (typeof FORMATS)[number];
+export type Format = (typeof FORMATS)[number];
 
 ### build/offers.chunk.d.ts#Identifiers
-interface Identifiers {
+export interface Identifiers {
   readonly gtins: readonly string[];
   readonly partNumbers: readonly PartNumber[];
 }
 
 ### build/offers.chunk.d.ts#Observation
-interface Observation {
+export interface Observation {
   readonly offer: Offer;
   readonly reading: PriceReading;
 }
 
 ### build/offers.chunk.d.ts#Offer
-interface Offer {
+export interface Offer {
   readonly id: string;
   readonly source: string;
   readonly sourceId: string;
@@ -746,7 +746,7 @@ interface Offer {
 }
 
 ### build/offers.chunk.d.ts#OfferChoice
-interface OfferChoice {
+export interface OfferChoice {
   readonly observation: Observation;
   readonly goods: Quantity;
   readonly cost: Quantity | null;
@@ -754,25 +754,25 @@ interface OfferChoice {
 }
 
 ### build/offers.chunk.d.ts#PartNumber
-interface PartNumber {
+export interface PartNumber {
   readonly brand: string;
   readonly partNumber: string;
 }
 
 ### build/offers.chunk.d.ts#PartWant
-interface PartWant {
+export interface PartWant {
   readonly brands: readonly string[];
   readonly partNumbers: readonly string[];
 }
 
 ### build/offers.chunk.d.ts#PriceBreak
-interface PriceBreak {
+export interface PriceBreak {
   readonly quantity: number;
   readonly unitPrice: Quantity;
 }
 
 ### build/offers.chunk.d.ts#PriceReading
-interface PriceReading {
+export interface PriceReading {
   readonly offerId: string;
   readonly at: string;
   readonly price: Quantity;
@@ -787,7 +787,7 @@ interface PriceReading {
 }
 
 ### build/offers.chunk.d.ts#Product
-interface Product {
+export interface Product {
   readonly id: string;
   readonly title: string;
   readonly brand?: string | undefined;
@@ -798,20 +798,20 @@ interface Product {
 }
 
 ### build/offers.chunk.d.ts#Rating
-interface Rating {
+export interface Rating {
   readonly percent: number;
   readonly count: number;
 }
 
 ### build/offers.chunk.d.ts#Seller
-interface Seller {
+export interface Seller {
   readonly id?: string | undefined;
   readonly name?: string | undefined;
   readonly rating?: Rating | undefined;
 }
 
 ### build/offers.chunk.d.ts#Shipping
-type Shipping = {
+export type Shipping = {
   readonly kind: "free";
 } | {
   readonly kind: "fixed";
@@ -823,79 +823,79 @@ type Shipping = {
 };
 
 ### build/offers.chunk.d.ts#Spec
-interface Spec {
+export interface Spec {
   readonly name: string;
   readonly value: string;
 }
 
 ### build/offers.chunk.d.ts#bestOffer
-declare function bestOffer(observations: readonly Observation[], options: BestOfferOptions): BestOffer;
+export declare function bestOffer(observations: readonly Observation[], options: BestOfferOptions): BestOffer;
 
 ### build/offers.chunk.d.ts#foldCode
-declare function foldCode(text: string): string;
+export declare function foldCode(text: string): string;
 
 ### build/offers.chunk.d.ts#gtinSchema
-declare const gtinSchema: z.ZodType<string>;
+export declare const gtinSchema: z.ZodType<string>;
 
 ### build/offers.chunk.d.ts#instantSchema
-declare const instantSchema: z.ZodType<string>;
+export declare const instantSchema: z.ZodType<string>;
 
 ### build/offers.chunk.d.ts#latestObservations
-declare function latestObservations(observations: readonly Observation[]): Observation[];
+export declare function latestObservations(observations: readonly Observation[]): Observation[];
 
 ### build/offers.chunk.d.ts#matchKeys
-declare function matchKeys(identifiers: Identifiers): string[];
+export declare function matchKeys(identifiers: Identifiers): string[];
 
 ### build/offers.chunk.d.ts#moneySchema
-declare const moneySchema: z.ZodType<Quantity, Quantity>;
+export declare const moneySchema: z.ZodType<Quantity, Quantity>;
 
 ### build/offers.chunk.d.ts#offerId
-declare function offerId(source: string, sourceId: string): string;
+export declare function offerId(source: string, sourceId: string): string;
 
 ### build/offers.chunk.d.ts#offerSchema
-declare const offerSchema: z.ZodType<Offer>;
+export declare const offerSchema: z.ZodType<Offer>;
 
 ### build/offers.chunk.d.ts#offersOfPart
-declare function offersOfPart(observations: readonly Observation[], want: PartWant): Observation[];
+export declare function offersOfPart(observations: readonly Observation[], want: PartWant): Observation[];
 
 ### build/offers.chunk.d.ts#offersPart
-declare function offersPart(offer: Pick<Offer, "partNumbers">, want: PartWant): boolean;
+export declare function offersPart(offer: Pick<Offer, "partNumbers">, want: PartWant): boolean;
 
 ### build/offers.chunk.d.ts#partNumberSchema
-declare const partNumberSchema: z.ZodType<PartNumber>;
+export declare const partNumberSchema: z.ZodType<PartNumber>;
 
 ### build/offers.chunk.d.ts#priceBreakSchema
-declare const priceBreakSchema: z.ZodType<PriceBreak>;
+export declare const priceBreakSchema: z.ZodType<PriceBreak>;
 
 ### build/offers.chunk.d.ts#priceReadingSchema
-declare const priceReadingSchema: z.ZodType<PriceReading>;
+export declare const priceReadingSchema: z.ZodType<PriceReading>;
 
 ### build/offers.chunk.d.ts#productSchema
-declare const productSchema: z.ZodType<Product>;
+export declare const productSchema: z.ZodType<Product>;
 
 ### build/offers.chunk.d.ts#sellerSchema
-declare const sellerSchema: z.ZodType<Seller>;
+export declare const sellerSchema: z.ZodType<Seller>;
 
 ### build/offers.chunk.d.ts#shippingSchema
-declare const shippingSchema: z.ZodType<Shipping>;
+export declare const shippingSchema: z.ZodType<Shipping>;
 
 ### build/offers.chunk.d.ts#sourceOfOffer
-declare function sourceOfOffer(id: string): string;
+export declare function sourceOfOffer(id: string): string;
 
 ### build/offers.chunk.d.ts#sourceSchema
-declare const sourceSchema: z.ZodType<string>;
+export declare const sourceSchema: z.ZodType<string>;
 
 ### build/offers.chunk.d.ts#specSchema
-declare const specSchema: z.ZodType<Spec>;
+export declare const specSchema: z.ZodType<Spec>;
 
 ### build/offers.chunk.d.ts#textSchema
-declare const textSchema: z.ZodType<string>;
+export declare const textSchema: z.ZodType<string>;
 
 ### build/offers.chunk.d.ts#unitPriceSchema
-declare const unitPriceSchema: z.ZodType<Quantity, Quantity>;
+export declare const unitPriceSchema: z.ZodType<Quantity, Quantity>;
 
 ### build/order.chunk.d.ts#BuyCandidate
-interface BuyCandidate {
+export interface BuyCandidate {
   readonly product: string;
   readonly price: number;
   readonly max: number;
@@ -903,7 +903,7 @@ interface BuyCandidate {
 }
 
 ### build/order.chunk.d.ts#BuyCandidates
-interface BuyCandidates {
+export interface BuyCandidates {
   readonly currency: string;
   readonly candidates: readonly BuyCandidate[];
   readonly unpriced: readonly {
@@ -913,14 +913,14 @@ interface BuyCandidates {
 }
 
 ### build/order.chunk.d.ts#BuyKit
-interface BuyKit {
+export interface BuyKit {
   readonly id: string;
   readonly parts: Readonly<Record<string, number>>;
   readonly max?: number | undefined;
 }
 
 ### build/order.chunk.d.ts#BuyOrder
-interface BuyOrder {
+export interface BuyOrder {
   readonly budget: number;
   readonly spent: number;
   readonly buys: readonly OrderBuy[];
@@ -930,13 +930,13 @@ interface BuyOrder {
 }
 
 ### build/order.chunk.d.ts#CandidateOptions
-interface CandidateOptions {
+export interface CandidateOptions {
   readonly currency: string;
   readonly conditions?: readonly Condition[] | undefined;
 }
 
 ### build/order.chunk.d.ts#OrderBuy
-interface OrderBuy {
+export interface OrderBuy {
   readonly stage: string;
   readonly product: string;
   readonly quote: string;
@@ -946,7 +946,7 @@ interface OrderBuy {
 }
 
 ### build/order.chunk.d.ts#OrderOptions
-interface OrderOptions {
+export interface OrderOptions {
   readonly budget: number;
   readonly stages: readonly OrderStage[];
   readonly goal?: Goal | undefined;
@@ -956,13 +956,13 @@ interface OrderOptions {
 }
 
 ### build/order.chunk.d.ts#OrderStage
-interface OrderStage {
+export interface OrderStage {
   readonly name: string;
   readonly value: (units: Selection) => readonly number[];
 }
 
 ### build/order.chunk.d.ts#OrderStageResult
-interface OrderStageResult {
+export interface OrderStageResult {
   readonly name: string;
   readonly method: "greedy" | "single";
   readonly before: readonly number[];
@@ -973,17 +973,17 @@ interface OrderStageResult {
 }
 
 ### build/order.chunk.d.ts#ProductWant
-interface ProductWant {
+export interface ProductWant {
   readonly product: string;
   readonly want: PartWant;
   readonly max?: number | undefined;
 }
 
 ### build/order.chunk.d.ts#buyCandidates
-declare function buyCandidates(wants: readonly ProductWant[], observations: readonly Observation[], options: CandidateOptions): BuyCandidates;
+export declare function buyCandidates(wants: readonly ProductWant[], observations: readonly Observation[], options: CandidateOptions): BuyCandidates;
 
 ### build/order.chunk.d.ts#orderBuys
-declare function orderBuys(candidates: readonly BuyCandidate[], options: OrderOptions): BuyOrder;
+export declare function orderBuys(candidates: readonly BuyCandidate[], options: OrderOptions): BuyOrder;
 
 ### build/plan.d.ts#BuyBreak
 export interface BuyBreak {
