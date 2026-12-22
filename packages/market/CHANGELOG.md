@@ -1,5 +1,11 @@
 # @mark1russell7/market
 
+## 0.12.8
+
+### Patch Changes
+
+- c7f14f7: The declarations of the build mark each exported name with `export`, because the new version of the build tool prints them so. The API is the same.
+
 ## 0.12.7
 
 ### Patch Changes
