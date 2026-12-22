@@ -1,5 +1,12 @@
 # @mark1russell7/market-sources
 
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies [c7f14f7]
+  - @mark1russell7/market@0.12.8
+
 ## 0.7.0
 
 ### Minor Changes
