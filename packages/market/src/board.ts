@@ -131,7 +131,9 @@ export interface BoardDrop extends Dropped {
 
 /** This record is the result of a settle: the new board, and each offer that it dropped. */
 export interface Settled {
+  /** The new board. Write it in place of the old board. */
   readonly board: Board;
+  /** The offers that the settle dropped, each with its reason. */
   readonly dropped: readonly BoardDrop[];
 }
 
