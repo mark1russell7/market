@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/@mark1russell7/conventions/schema/generated-files.schema.json",
+  "files": [
+    {
+      "kind": "record",
+      "path": "packages/market-sources/src/azure-regions-data.ts",
+      "writer": "node scripts/azure-regions.ts (in packages/market-sources)",
+      "scope": "package",
+      "reason": "The source comes from a page of the web, and a person reviews each change of a region in the diff."
+    },
+    {
+      "kind": "record",
+      "path": "packages/market-sources/src/azure-sizes-data.ts",
+      "writer": "node scripts/azure-sizes.ts [commit] (in packages/market-sources)",
+      "scope": "package",
+      "reason": "The source comes from the documentation at one commit, and a person reviews each change of a size in the diff."
+    },
+    {
+      "kind": "record",
+      "path": "packages/market-sources/src/region-points-data.ts",
+      "writer": "node scripts/region-points.ts <path of cities15000.txt> (in packages/market-sources)",
+      "scope": "package",
+      "reason": "The points come from a file that a person downloads, and a person reviews each new point in the diff."
+    }
+  ]
+}

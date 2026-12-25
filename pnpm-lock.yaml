@@ -386,7 +386,7 @@ importers:
   packages/market-sources:
     dependencies:
       '@mark1russell7/market':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../market
       '@mark1russell7/quantity':
         specifier: ^0.5.1
