@@ -1,5 +1,11 @@
 # @mark1russell7/market-sources
 
+## 0.7.3
+
+### Patch Changes
+
+- 512f373: The range of each package of this repository in `dependencies` is a caret range (`^`), and not one exact version. An app that installs two packages of this repository can then get one copy of a shared package.
+
 ## 0.7.2
 
 ### Patch Changes
