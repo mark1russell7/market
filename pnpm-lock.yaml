@@ -344,7 +344,7 @@ importers:
         version: 0.5.4(zod@4.6.7)
       '@mark1russell7/strategy-search':
         specifier: ^0.1.2
-        version: 0.1.6
+        version: 0.1.7
       '@mark1russell7/strategy-space':
         specifier: ^0.1.0
         version: 0.1.3
@@ -1069,8 +1069,8 @@ packages:
     resolution: {integrity: sha512-H2XHJb0xM72koBb6iNycxNvyvRZcGEQ2yIXR+GYKLkVBI7i3UEexVJw0SX2u/L+Gxg1BcnQHrn4hV1SYKsysZw==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/strategy-search@0.1.6':
-    resolution: {integrity: sha512-93njuAuiWl8FrAmnMDwSb8xlrtH+Y4lN3kIjcjOS1QKY5m8PJcHizoDOwQ/U/MXIaBQ00m61FhqQFLjk77aFxA==}
+  '@mark1russell7/strategy-search@0.1.7':
+    resolution: {integrity: sha512-/0N2xfnNZPpdKRPajjWxLo+9z6wuzYLc1FsMIvKsJnbIGkQCihGXzl10U2/ys68JmqpK7tXjplKYPsDuMN0Opg==}
     engines: {node: '>=22'}
 
   '@mark1russell7/strategy-space@0.1.3':
@@ -2888,7 +2888,7 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@mark1russell7/strategy-search@0.1.6':
+  '@mark1russell7/strategy-search@0.1.7':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
       '@mark1russell7/strategy-space': 0.1.3
