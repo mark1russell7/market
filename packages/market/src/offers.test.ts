@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { bestOffer, latestObservations, offersOfPart, offersPart, type Observation, type PartWant } from "./offers.ts";
 import type { Availability, Condition, Offer, PriceReading, Shipping } from "./records.ts";
@@ -163,7 +163,7 @@ describe("bestOffer", () => {
     expect(chosen.skipped).toEqual([{ offerId: "e:2", why: "The price is in USD, not in EUR." }]);
   });
 
-  it("gives one choice for each order of the observations, and the best has the lowest price of the offers in stock", () => {
+  it("gives one choice for each order of the observations, and the best has the lowest price of the offers in stock", async () => {
     const make = fc.record({
       offer: fc.integer({ min: 0, max: 5 }),
       minute: fc.integer({ min: 0, max: 10_000 }),
@@ -172,7 +172,7 @@ describe("bestOffer", () => {
     });
     // Each reading has its own instant, so the latest reading of each offer does not depend on the order.
     const lists = fc.uniqueArray(make, { maxLength: 12, selector: (each) => each.minute }).chain((rows) => fc.tuple(fc.constant(rows), fc.shuffledSubarray(rows, { minLength: rows.length })));
-    fc.assert(
+    await fc.assert(
       fc.property(lists, ([rows, shuffled]) => {
         const toList = (each: typeof rows): Observation[] =>
           each.map((row) =>

@@ -1,5 +1,5 @@
 import { offerSchema, priceReadingSchema } from "@mark1russell7/market";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   AT,
@@ -60,8 +60,8 @@ describe.each(parsers)("$name", ({ parse, fixture }) => {
     }
   });
 
-  it("never throws on a mutated answer, and gives only valid records", () => {
-    fc.assert(
+  it("never throws on a mutated answer, and gives only valid records", async () => {
+    await fc.assert(
       fc.property(mutated(fixture), (answer) => {
         expectValid(parse(answer, AT), AT);
       }),
@@ -69,8 +69,8 @@ describe.each(parsers)("$name", ({ parse, fixture }) => {
     );
   });
 
-  it("never throws on a random JSON value, and gives only valid records", () => {
-    fc.assert(
+  it("never throws on a random JSON value, and gives only valid records", async () => {
+    await fc.assert(
       fc.property(fc.jsonValue(), (answer) => {
         expectValid(parse(answer, AT), AT);
       }),
@@ -78,8 +78,8 @@ describe.each(parsers)("$name", ({ parse, fixture }) => {
     );
   });
 
-  it("throws a RangeError on an instant that is not UTC ISO 8601", () => {
-    fc.assert(
+  it("throws a RangeError on an instant that is not UTC ISO 8601", async () => {
+    await fc.assert(
       fc.property(fc.string().filter((text) => Number.isNaN(Date.parse(text))), (at) => {
         expect(() => parse(fixture, at)).toThrow(RangeError);
       }),
@@ -89,8 +89,8 @@ describe.each(parsers)("$name", ({ parse, fixture }) => {
 });
 
 describe("the strict decimal", () => {
-  it("reads each decimal text of eBay as its number", () => {
-    fc.assert(
+  it("reads each decimal text of eBay as its number", async () => {
+    await fc.assert(
       fc.property(fc.nat({ max: 99_999 }), fc.nat({ max: 99 }), (whole, cents) => {
         const value = `${whole}.${String(cents).padStart(2, "0")}`;
         const result = parseEbayItem({ ...ebayItem, price: { value, currency: "USD" }, marketingPrice: null }, AT);

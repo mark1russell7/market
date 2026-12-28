@@ -1,5 +1,5 @@
 import type { Offer, PriceReading } from "@mark1russell7/market";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AT, ebayItem, observations, usd } from "../test/fixtures.ts";
 import { parseEbayItem } from "./ebay.ts";
@@ -46,8 +46,8 @@ describe("decimal", () => {
     },
   );
 
-  it("gives zero or more for each value that it reads", () => {
-    fc.assert(
+  it("gives zero or more for each value that it reads", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.double(), fc.string(), fc.stringMatching(/^-?\d{1,4}(\.\d{1,3})?$/)), (value) => {
         const result = decimal(value);
         if (result !== undefined) expect(result).toBeGreaterThanOrEqual(0);

@@ -1,6 +1,6 @@
 import { averagePriceSchema } from "@mark1russell7/market";
 import { valueIn } from "@mark1russell7/quantity";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { isQuotaError, memoryQuotaStore, quotaGate, type QuotaError } from "polite-crawler/api";
 import { BLS_PACE_MS, BLS_QUOTA, BLS_QUOTA_KEY, createBlsClient } from "./bls-client.ts";
@@ -81,10 +81,10 @@ describe("the parser of the BLS average prices", () => {
     expect(() => parseBlsSeries(answer, "2026-11-22")).toThrow(RangeError);
   });
 
-  it("never throws on a random JSON value or a mutated answer, and gives only valid prices", () => {
+  it("never throws on a random JSON value or a mutated answer, and gives only valid prices", async () => {
     const series = fc.record({ seriesID: fc.constantFrom(RICE, SUGAR, "X"), data: fc.array(fc.record({ year: fc.jsonValue(), period: fc.jsonValue(), value: fc.jsonValue(), footnotes: fc.jsonValue() })) });
     const answers = fc.oneof(fc.jsonValue(), fc.record({ status: fc.constant("REQUEST_SUCCEEDED"), message: fc.jsonValue(), Results: fc.record({ series: fc.array(series) }) }));
-    fc.assert(
+    await fc.assert(
       fc.property(answers, (json) => {
         const result = parseBlsSeries(json, AT);
         if (result.ok) for (const price of result.prices) expect(averagePriceSchema.safeParse(price).success).toBe(true);

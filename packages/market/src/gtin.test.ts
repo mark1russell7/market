@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { gtinCheckDigit, parseGtin } from "./gtin.ts";
 
@@ -50,16 +50,16 @@ describe("parseGtin", () => {
     expect(parseGtin("+36000291452")).toBeNull();
   });
 
-  it("accepts each code with its check digit, and pads it to 14 digits", () => {
-    fc.assert(
+  it("accepts each code with its check digit, and pads it to 14 digits", async () => {
+    await fc.assert(
       fc.property(valid, (code) => {
         expect(parseGtin(code)).toBe(code.padStart(14, "0"));
       }),
     );
   });
 
-  it("refuses each change of one digit", () => {
-    fc.assert(
+  it("refuses each change of one digit", async () => {
+    await fc.assert(
       fc.property(valid, fc.nat(), fc.integer({ min: 1, max: 9 }), (code, at, delta) => {
         const index = at % code.length;
         const digit = (Number(code[index]) + delta) % 10;

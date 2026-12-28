@@ -1,7 +1,7 @@
 import { boardObservations, boardSchema, type Board } from "@mark1russell7/market";
 import { BEST_BUY_TERMS, parseBestBuyProduct, type Exchange, type Pace, type Reply, type Transport } from "@mark1russell7/market-sources";
 import { fakeClock, fakeProcess } from "@mark1russell7/service/testing";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { HostScheduler, type Clock } from "polite-crawler/politeness";
 import { describe, expect, it } from "vitest";
 import type { Io } from "./cli.ts";
@@ -259,7 +259,7 @@ describe("a step and a pass", () => {
 
   it("puts each due entry on the board within the slack, for each length of the reads up to their bound", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: 1, max: 10 }),
         fc.integer({ min: 0, max: 60 }),
         fc.array(fc.integer({ min: 0, max: 300 }), { minLength: 1, maxLength: 3 }),

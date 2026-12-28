@@ -1,5 +1,5 @@
 import type { Quantity } from "@mark1russell7/quantity";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   freeAmountSchema,
@@ -297,7 +297,7 @@ describe("meteredCost", () => {
     expect(() => meteredCost(value, { requests: q(1, "{request}") }, { freeUsed: { requests: q(-1, "{request}") } })).toThrow(RangeError);
   });
 
-  it("does not decrease when the usage increases, and a free amount does not increase the cost", () => {
+  it("does not decrease when the usage increases, and a free amount does not increase the cost", async () => {
     const tiersOf = fc
       .array(fc.tuple(fc.integer({ min: 1, max: 1000 }), fc.integer({ min: 0, max: 10_000 })), { minLength: 0, maxLength: 4 })
       .map((steps) => {
@@ -309,7 +309,7 @@ describe("meteredCost", () => {
         }
         return tiers;
       });
-    fc.assert(
+    await fc.assert(
       fc.property(tiersOf, fc.integer({ min: 0, max: 5000 }), fc.integer({ min: 0, max: 500 }), fc.integer({ min: 1, max: 500 }), (tiers, usage, more, free) => {
         const plain: Meter = { name: "egress", tiers };
         expect(meterSchema.safeParse(plain).success).toBe(true);

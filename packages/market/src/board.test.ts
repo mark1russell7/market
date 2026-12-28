@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   BOARD_FORMAT,
@@ -111,8 +111,8 @@ describe("keepObservations", () => {
   ).map((list) => list.map((each) => observation(`${each.source}:${each.n}`, each.at, each.ends === undefined ? {} : { endsAt: each.ends })));
   const ended = fc.array(fc.constantFrom<string>("bids:1", "shop:2", "keep:3"), { maxLength: 3 });
 
-  it("gives each offer one time, as kept or as dropped, and keeps only readings that the terms permit", () => {
-    fc.assert(
+  it("gives each offer one time, as kept or as dropped, and keeps only readings that the terms permit", async () => {
+    await fc.assert(
       fc.property(observations, instant, ended, (list, now, gone) => {
         const { kept, dropped } = keepObservations(list, { terms: TERMS, now, ended: gone });
         const ids = [...kept.map((each) => each.offer.id), ...dropped.map((each) => each.offerId)].sort();
@@ -127,8 +127,8 @@ describe("keepObservations", () => {
     );
   });
 
-  it("is stable: the kept observations keep each one, and a later instant keeps no more of them", () => {
-    fc.assert(
+  it("is stable: the kept observations keep each one, and a later instant keeps no more of them", async () => {
+    await fc.assert(
       fc.property(observations, instant, fc.integer({ min: 0, max: 3 * 86_400_000 }), (list, now, wait) => {
         const first = keepObservations(list, { terms: TERMS, now });
         const again = keepObservations(first.kept, { terms: TERMS, now });
@@ -196,8 +196,8 @@ describe("settleBoard", () => {
     }),
   }).map((each) => ({ name: each.name, at: each.at, observations: each.observations.map((o) => observation(`${o.source}:${String(o.n)}`, o.at)) }));
 
-  it("keeps only the readings that the terms permit, and a second settle at the same instant changes nothing", () => {
-    fc.assert(
+  it("keeps only the readings that the terms permit, and a second settle at the same instant changes nothing", async () => {
+    await fc.assert(
       fc.property(fc.array(read, { maxLength: 6 }), instant, (reads, now) => {
         let current = settleBoard(board(), { terms: TERMS, now }).board;
         for (const each of reads) current = settleBoard(current, { terms: TERMS, now }, each).board;
@@ -280,8 +280,8 @@ describe("planReads", () => {
     expect(() => planReads(entries, { a: "yesterday" }, NOW, SCHEDULE)).toThrow(/entry a/);
   });
 
-  it("keeps a current reading of each entry on the board, for each pace of the loop that the slack covers", () => {
-    fc.assert(
+  it("keeps a current reading of each entry on the board, for each pace of the loop that the slack covers", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           limit: fc.integer({ min: 1, max: 12 }),

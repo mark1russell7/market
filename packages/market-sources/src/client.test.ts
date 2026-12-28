@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   ApiError,
@@ -66,8 +66,8 @@ describe("redact", () => {
     expect(redact("x".repeat(MESSAGE_LIMIT + 50), [])).toHaveLength(MESSAGE_LIMIT + 1);
   });
 
-  it("leaves no secret in a text, for each secret and each text around it", () => {
-    fc.assert(
+  it("leaves no secret in a text, for each secret and each text around it", async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[!-~]{8,40}$/), fc.string(), fc.string(), (secret, before, after) => {
         const out = redact(`${before}${secret}${after}${encodeURIComponent(secret)}`, [secret]);
         const cut = out.endsWith("…") ? out.slice(0, -1) : out;
