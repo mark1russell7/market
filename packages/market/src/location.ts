@@ -45,14 +45,19 @@ export interface StoreHours {
 
 /** A store of a seller. An offer for a pickup or for a purchase in the store names it with `locationId`. */
 export interface SellerLocation {
+  /** The id of the store. An offer names it with `locationId`. */
   readonly id: string;
+  /** The seller that has the store. */
   readonly seller: Seller;
+  /** The name of the store. */
   readonly name: string;
+  /** The place of the store, with its source. */
   readonly place: Cited<StorePlace>;
   /** The brands that the store carries. */
   readonly brands?: Cited<readonly string[]> | undefined;
   /** The kinds of items that the store carries, for example `jewelry` or `water.bottled`. */
   readonly kinds?: Cited<readonly string[]> | undefined;
+  /** The opening hours of the store, with their source. */
   readonly hours?: Cited<StoreHours> | undefined;
 }
 
