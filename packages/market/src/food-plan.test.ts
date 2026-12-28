@@ -1,5 +1,5 @@
 import { checkSources } from "@mark1russell7/guidebook";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { FOOD_PLAN_GROUPS, foodPlanCheck, foodPlanCost, type FoodPlanMember } from "./food-plan.ts";
 import { FOOD_PLANS } from "./food-plan-data.ts";
@@ -46,8 +46,8 @@ describe("the cost of a food plan", () => {
     expect(foodPlanCost(thrifty, one(9), 7).value).toBeCloseTo(9 * 58.7 * 0.9, 10);
   });
 
-  it("is in proportion to the count of days", () => {
-    fc.assert(
+  it("is in proportion to the count of days", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 400 }), fc.integer({ min: 0, max: 400 }), (a, b) => {
         const sum = foodPlanCost(thrifty, family, a).value + foodPlanCost(thrifty, family, b).value;
         expect(foodPlanCost(thrifty, family, a + b).value).toBeCloseTo(sum, 6);

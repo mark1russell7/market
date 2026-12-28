@@ -3,7 +3,7 @@
  * each seller. All values are fake, and each link goes to `example.com`. The GTIN-12 `036000291452` has a valid
  * check digit. The page of the Azure Retail Prices API is the exception: it has real public rows.
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { MeteredObservation, MeteredParseResult, Observation, ParseResult } from "../src/parse.ts";
 
 /** This function gives the observations of a result, and it throws when the parser refused the answer. */

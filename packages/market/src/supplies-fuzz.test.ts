@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { checkSupplies, SUPPLY_CATALOG } from "./supplies-entry.ts";
 
@@ -62,8 +62,8 @@ describe("the supplies gate with a bad value at any place of the catalog", () =>
     expect(throws.slice(0, 20)).toEqual([]);
   });
 
-  it("does not throw, for a bad value at a random place of any depth (property)", () => {
-    fc.assert(
+  it("does not throw, for a bad value at a random place of any depth (property)", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: PATHS.length - 1 }), fc.constantFrom(...BAD), (index, bad) => {
         const catalog = withValueAt(SUPPLY_CATALOG, PATHS[index] ?? [], bad.value, bad.absent === true);
         expect(() => checkSupplies(catalog as never)).not.toThrow();
@@ -72,8 +72,8 @@ describe("the supplies gate with a bad value at any place of the catalog", () =>
     );
   });
 
-  it("does not throw, for two bad values at two random places (property)", () => {
-    fc.assert(
+  it("does not throw, for two bad values at two random places (property)", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 1, max: PATHS.length - 1 }), fc.integer({ min: 1, max: PATHS.length - 1 }), fc.constantFrom(...BAD), fc.constantFrom(...BAD), (i, j, a, b) => {
         const once = withValueAt(SUPPLY_CATALOG, PATHS[i] ?? [], a.value, a.absent === true);
         const twice = withValueAt(once, PATHS[j] ?? [], b.value, b.absent === true);

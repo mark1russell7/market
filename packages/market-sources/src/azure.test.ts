@@ -1,5 +1,5 @@
 import { meteredCost, meteredObservationSchema, type MeteredObservation } from "@mark1russell7/market";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { AT, azurePage, meteredNotes, meteredObservations, mutated } from "../test/fixtures.ts";
 import {
@@ -372,8 +372,8 @@ describe("the notes of parseAzureRetailPrices", () => {
 });
 
 describe("the properties of parseAzureRetailPrices", () => {
-  it("never throws on a mutated page, and gives only valid metered records", () => {
-    fc.assert(
+  it("never throws on a mutated page, and gives only valid metered records", async () => {
+    await fc.assert(
       fc.property(mutated(azurePage), (answer) => {
         expectValid(parseAzureRetailPrices(answer, AT));
       }),
@@ -381,8 +381,8 @@ describe("the properties of parseAzureRetailPrices", () => {
     );
   });
 
-  it("never throws on any JSON value", () => {
-    fc.assert(
+  it("never throws on any JSON value", async () => {
+    await fc.assert(
       fc.property(fc.jsonValue({ maxDepth: 4 }), (answer) => {
         expectValid(parseAzureRetailPrices(answer, AT));
         expectValid(parseAzureRetailPrices({ Items: [answer] }, AT));

@@ -1,5 +1,5 @@
 import { meteredCost, meteredObservationSchema, type MeteredObservation } from "@mark1russell7/market";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { linodeAvailability, linodeRegions, linodeTypes, vultrPlans, vultrRegions } from "../test/plan-fixtures.ts";
 import { AT, meteredNotes, meteredObservations, mutated } from "../test/fixtures.ts";
@@ -329,8 +329,8 @@ describe("the properties of the plan parser", () => {
   ];
 
   for (const { name, record, answers, fixture } of cases) {
-    it(`gives valid records with unique ids for each mutated answer (${name})`, () => {
-      fc.assert(
+    it(`gives valid records with unique ids for each mutated answer (${name})`, async () => {
+      await fc.assert(
         fc.property(mutated(fixture), (page) => {
           expectValid(parsePlanLists(record, answers(page), AT));
         }),
@@ -339,9 +339,9 @@ describe("the properties of the plan parser", () => {
     });
   }
 
-  it("costs each offer the smaller of the hourly cost and the monthly cap", () => {
+  it("costs each offer the smaller of the hourly cost and the monthly cap", async () => {
     const observations = [...meteredObservations(vultr()), ...meteredObservations(linode())];
-    fc.assert(
+    await fc.assert(
       fc.property(fc.constantFrom(...observations), fc.double({ min: 0, max: 744, noNaN: true }), (observation, hours) => {
         const { hourly, cap } = compute(observation);
         const expected = cap === undefined ? hours * hourly : Math.min(hours, cap) * hourly;
