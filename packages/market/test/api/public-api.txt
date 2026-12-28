@@ -6,248 +6,254 @@
 
 ## . (build/index.d.ts): names
 
-AVAILABILITIES: build/offers.chunk.d.ts#AVAILABILITIES
-type Availability: build/offers.chunk.d.ts#Availability
-type AveragePrice: build/average.chunk.d.ts#AveragePrice
-BOARD_FORMAT: build/index.d.ts#BOARD_FORMAT
-type BestOffer: build/offers.chunk.d.ts#BestOffer
-type BestOfferOptions: build/offers.chunk.d.ts#BestOfferOptions
-type Board: build/index.d.ts#Board
-type BoardDrop: build/index.d.ts#BoardDrop
-type BoardRead: build/index.d.ts#BoardRead
-CONDITIONS: build/offers.chunk.d.ts#CONDITIONS
-type Cited: build/index.d.ts#Cited
-type Condition: build/offers.chunk.d.ts#Condition
-type Dropped: build/index.d.ts#Dropped
-EACH_UNIT: build/index.d.ts#EACH_UNIT
-FORMATS: build/offers.chunk.d.ts#FORMATS
-FREE_SCOPES: build/index.d.ts#FREE_SCOPES
-type Format: build/offers.chunk.d.ts#Format
-type FreeAmount: build/index.d.ts#FreeAmount
-type FreeScope: build/index.d.ts#FreeScope
-type Identifiers: build/offers.chunk.d.ts#Identifiers
-type KeepOptions: build/index.d.ts#KeepOptions
-type Kept: build/index.d.ts#Kept
-type Location: build/index.d.ts#Location
-type LocationFromOsmOptions: build/index.d.ts#LocationFromOsmOptions
-METERED_KINDS: build/index.d.ts#METERED_KINDS
-type Meter: build/index.d.ts#Meter
-type MeterCost: build/index.d.ts#MeterCost
-type MeteredCost: build/index.d.ts#MeteredCost
-type MeteredCostOptions: build/index.d.ts#MeteredCostOptions
-type MeteredKind: build/index.d.ts#MeteredKind
-type MeteredObservation: build/index.d.ts#MeteredObservation
-type MeteredOffer: build/index.d.ts#MeteredOffer
-type MeteredReading: build/index.d.ts#MeteredReading
-type MeteredUsage: build/index.d.ts#MeteredUsage
-OSM_SOURCE: build/index.d.ts#OSM_SOURCE
-OSM_TYPES: build/index.d.ts#OSM_TYPES
-type Observation: build/offers.chunk.d.ts#Observation
-type Offer: build/offers.chunk.d.ts#Offer
-type OfferChoice: build/offers.chunk.d.ts#OfferChoice
-type OsmElement: build/index.d.ts#OsmElement
-type OsmRef: build/index.d.ts#OsmRef
-type PartNumber: build/offers.chunk.d.ts#PartNumber
-type PartWant: build/offers.chunk.d.ts#PartWant
-type PriceBreak: build/offers.chunk.d.ts#PriceBreak
-type PriceReading: build/offers.chunk.d.ts#PriceReading
-type PriceTerm: build/index.d.ts#PriceTerm
-type Product: build/offers.chunk.d.ts#Product
-type Rating: build/offers.chunk.d.ts#Rating
-type ReadInterval: build/index.d.ts#ReadInterval
-type ReadPlan: build/index.d.ts#ReadPlan
-type ReadSize: build/index.d.ts#ReadSize
-type Retention: build/index.d.ts#Retention
-type ScheduleOptions: build/index.d.ts#ScheduleOptions
-type Seller: build/offers.chunk.d.ts#Seller
-type SellerLocation: build/index.d.ts#SellerLocation
-type SettleOptions: build/index.d.ts#SettleOptions
-type Settled: build/index.d.ts#Settled
-type Shipping: build/offers.chunk.d.ts#Shipping
-type Size: build/index.d.ts#Size
-type SourceTerms: build/index.d.ts#SourceTerms
-type Spec: build/offers.chunk.d.ts#Spec
-type StoreHours: build/index.d.ts#StoreHours
-type StorePlace: build/index.d.ts#StorePlace
-type Tier: build/index.d.ts#Tier
-type UnreadSize: build/index.d.ts#UnreadSize
-type WatchEntry: build/index.d.ts#WatchEntry
-averagePriceId: build/average.chunk.d.ts#averagePriceId
-averagePriceSchema: build/average.chunk.d.ts#averagePriceSchema
-bestOffer: build/offers.chunk.d.ts#bestOffer
-boardObservations: build/index.d.ts#boardObservations
-boardReadSchema: build/index.d.ts#boardReadSchema
-boardSchema: build/index.d.ts#boardSchema
-citedSchema: build/index.d.ts#citedSchema
-costOf: build/index.d.ts#costOf
-foldCode: build/offers.chunk.d.ts#foldCode
-freeAmountSchema: build/index.d.ts#freeAmountSchema
-gtinCheckDigit: build/index.d.ts#gtinCheckDigit
-gtinSchema: build/offers.chunk.d.ts#gtinSchema
-instantSchema: build/offers.chunk.d.ts#instantSchema
-isKept: build/index.d.ts#isKept
-keepObservations: build/index.d.ts#keepObservations
-keepUntil: build/index.d.ts#keepUntil
-lastReads: build/index.d.ts#lastReads
-latestAverages: build/average.chunk.d.ts#latestAverages
-latestObservations: build/offers.chunk.d.ts#latestObservations
-locationFromOsm: build/index.d.ts#locationFromOsm
-locationOpenAt: build/index.d.ts#locationOpenAt
-locationSchema: build/index.d.ts#locationSchema
-matchKeys: build/offers.chunk.d.ts#matchKeys
-meterSchema: build/index.d.ts#meterSchema
-meteredCost: build/index.d.ts#meteredCost
-meteredKindOf: build/index.d.ts#meteredKindOf
-meteredObservationSchema: build/index.d.ts#meteredObservationSchema
-meteredOfferSchema: build/index.d.ts#meteredOfferSchema
-meteredPriceSchema: build/index.d.ts#meteredPriceSchema
-meteredReadingSchema: build/index.d.ts#meteredReadingSchema
-moneySchema: build/offers.chunk.d.ts#moneySchema
-monthSchema: build/average.chunk.d.ts#monthSchema
-observationSchema: build/index.d.ts#observationSchema
-offerId: build/offers.chunk.d.ts#offerId
-offerSchema: build/offers.chunk.d.ts#offerSchema
-offersOfPart: build/offers.chunk.d.ts#offersOfPart
-offersPart: build/offers.chunk.d.ts#offersPart
-parseGtin: build/index.d.ts#parseGtin
-parseOsmRef: build/index.d.ts#parseOsmRef
-parseSize: build/index.d.ts#parseSize
-partNumberSchema: build/offers.chunk.d.ts#partNumberSchema
-permitsHistory: build/index.d.ts#permitsHistory
-permitsTrend: build/index.d.ts#permitsTrend
-planReads: build/index.d.ts#planReads
-priceBreakSchema: build/offers.chunk.d.ts#priceBreakSchema
-priceReadingSchema: build/offers.chunk.d.ts#priceReadingSchema
-priceTermSchema: build/index.d.ts#priceTermSchema
-productSchema: build/offers.chunk.d.ts#productSchema
-readInterval: build/index.d.ts#readInterval
-retentionSchema: build/index.d.ts#retentionSchema
-sellerLocationSchema: build/index.d.ts#sellerLocationSchema
-sellerSchema: build/offers.chunk.d.ts#sellerSchema
-settleBoard: build/index.d.ts#settleBoard
-shippingSchema: build/offers.chunk.d.ts#shippingSchema
-sizePrice: build/index.d.ts#sizePrice
-sourceOfOffer: build/offers.chunk.d.ts#sourceOfOffer
-sourceSchema: build/offers.chunk.d.ts#sourceSchema
-sourceTermsSchema: build/index.d.ts#sourceTermsSchema
-specSchema: build/offers.chunk.d.ts#specSchema
-storeHoursSchema: build/index.d.ts#storeHoursSchema
-storePlaceSchema: build/index.d.ts#storePlaceSchema
-textSchema: build/offers.chunk.d.ts#textSchema
-tierSchema: build/index.d.ts#tierSchema
-unitPriceFor: build/index.d.ts#unitPriceFor
-unitPriceSchema: build/offers.chunk.d.ts#unitPriceSchema
-watchEntrySchema: build/index.d.ts#watchEntrySchema
-watchProblems: build/index.d.ts#watchProblems
+AVAILABILITIES: .#AVAILABILITIES
+type Availability: .#Availability
+type AveragePrice: .#AveragePrice
+BOARD_FORMAT: .#BOARD_FORMAT
+type BestOffer: .#BestOffer
+type BestOfferOptions: .#BestOfferOptions
+type Board: .#Board
+type BoardDrop: .#BoardDrop
+type BoardRead: .#BoardRead
+CONDITIONS: .#CONDITIONS
+type Cited: .#Cited
+type Condition: .#Condition
+type Dropped: .#Dropped
+EACH_UNIT: .#EACH_UNIT
+FORMATS: .#FORMATS
+FREE_SCOPES: .#FREE_SCOPES
+type Format: .#Format
+type FreeAmount: .#FreeAmount
+type FreeScope: .#FreeScope
+type Identifiers: .#Identifiers
+type KeepOptions: .#KeepOptions
+type Kept: .#Kept
+type Location: .#Location
+type LocationFromOsmOptions: .#LocationFromOsmOptions
+METERED_KINDS: .#METERED_KINDS
+type Meter: .#Meter
+type MeterCost: .#MeterCost
+type MeteredCost: .#MeteredCost
+type MeteredCostOptions: .#MeteredCostOptions
+type MeteredKind: .#MeteredKind
+type MeteredObservation: .#MeteredObservation
+type MeteredOffer: .#MeteredOffer
+type MeteredReading: .#MeteredReading
+type MeteredUsage: .#MeteredUsage
+OSM_SOURCE: .#OSM_SOURCE
+OSM_TYPES: .#OSM_TYPES
+type Observation: .#Observation
+type Offer: .#Offer
+type OfferChoice: .#OfferChoice
+type OsmElement: .#OsmElement
+type OsmRef: .#OsmRef
+type PartNumber: .#PartNumber
+type PartWant: .#PartWant
+type PriceBreak: .#PriceBreak
+type PriceReading: .#PriceReading
+type PriceTerm: .#PriceTerm
+type Product: .#Product
+type Rating: .#Rating
+type ReadInterval: .#ReadInterval
+type ReadPlan: .#ReadPlan
+type ReadSize: .#ReadSize
+type Retention: .#Retention
+type ScheduleOptions: .#ScheduleOptions
+type Seller: .#Seller
+type SellerLocation: .#SellerLocation
+type SettleOptions: .#SettleOptions
+type Settled: .#Settled
+type Shipping: .#Shipping
+type Size: .#Size
+type SourceTerms: .#SourceTerms
+type Spec: .#Spec
+type StoreHours: .#StoreHours
+type StorePlace: .#StorePlace
+type Tier: .#Tier
+type UnreadSize: .#UnreadSize
+type WatchEntry: .#WatchEntry
+averagePriceId: .#averagePriceId
+averagePriceSchema: .#averagePriceSchema
+bestOffer: .#bestOffer
+boardObservations: .#boardObservations
+boardReadSchema: .#boardReadSchema
+boardSchema: .#boardSchema
+citedSchema: .#citedSchema
+costOf: .#costOf
+foldCode: .#foldCode
+freeAmountSchema: .#freeAmountSchema
+gtinCheckDigit: .#gtinCheckDigit
+gtinSchema: .#gtinSchema
+instantSchema: .#instantSchema
+isKept: .#isKept
+keepObservations: .#keepObservations
+keepUntil: .#keepUntil
+lastReads: .#lastReads
+latestAverages: .#latestAverages
+latestObservations: .#latestObservations
+locationFromOsm: .#locationFromOsm
+locationOpenAt: .#locationOpenAt
+locationSchema: .#locationSchema
+matchKeys: .#matchKeys
+meterSchema: .#meterSchema
+meteredCost: .#meteredCost
+meteredKindOf: .#meteredKindOf
+meteredObservationSchema: .#meteredObservationSchema
+meteredOfferSchema: .#meteredOfferSchema
+meteredPriceSchema: .#meteredPriceSchema
+meteredReadingSchema: .#meteredReadingSchema
+moneySchema: .#moneySchema
+monthSchema: .#monthSchema
+observationSchema: .#observationSchema
+offerId: .#offerId
+offerSchema: .#offerSchema
+offersOfPart: .#offersOfPart
+offersPart: .#offersPart
+parseGtin: .#parseGtin
+parseOsmRef: .#parseOsmRef
+parseSize: .#parseSize
+partNumberSchema: .#partNumberSchema
+permitsHistory: .#permitsHistory
+permitsTrend: .#permitsTrend
+planReads: .#planReads
+priceBreakSchema: .#priceBreakSchema
+priceReadingSchema: .#priceReadingSchema
+priceTermSchema: .#priceTermSchema
+productSchema: .#productSchema
+readInterval: .#readInterval
+retentionSchema: .#retentionSchema
+sellerLocationSchema: .#sellerLocationSchema
+sellerSchema: .#sellerSchema
+settleBoard: .#settleBoard
+shippingSchema: .#shippingSchema
+sizePrice: .#sizePrice
+sourceOfOffer: .#sourceOfOffer
+sourceSchema: .#sourceSchema
+sourceTermsSchema: .#sourceTermsSchema
+specSchema: .#specSchema
+storeHoursSchema: .#storeHoursSchema
+storePlaceSchema: .#storePlaceSchema
+textSchema: .#textSchema
+tierSchema: .#tierSchema
+unitPriceFor: .#unitPriceFor
+unitPriceSchema: .#unitPriceSchema
+watchEntrySchema: .#watchEntrySchema
+watchProblems: .#watchProblems
 
 ## ./plan (build/plan.d.ts): names
 
-BuyBreak: build/plan.d.ts#BuyBreak
-type BuyCandidate: build/order.chunk.d.ts#BuyCandidate
-type BuyCandidates: build/order.chunk.d.ts#BuyCandidates
-BuyChoice: build/plan.d.ts#BuyChoice
-BuyItem: build/plan.d.ts#BuyItem
-type BuyKit: build/order.chunk.d.ts#BuyKit
-BuyNeed: build/plan.d.ts#BuyNeed
-type BuyOrder: build/order.chunk.d.ts#BuyOrder
-BuyPlan: build/plan.d.ts#BuyPlan
-type CandidateOptions: build/order.chunk.d.ts#CandidateOptions
-Fact: build/plan.d.ts#Fact
-NEED_FORMAT: build/plan.d.ts#NEED_FORMAT
-NEED_KEY: build/plan.d.ts#NEED_KEY
-NeedMeasure: build/plan.d.ts#NeedMeasure
-NeedPart: build/plan.d.ts#NeedPart
-NeedRule: build/plan.d.ts#NeedRule
-NeedSlot: build/plan.d.ts#NeedSlot
-type OrderBuy: build/order.chunk.d.ts#OrderBuy
-type OrderOptions: build/order.chunk.d.ts#OrderOptions
-type OrderStage: build/order.chunk.d.ts#OrderStage
-type OrderStageResult: build/order.chunk.d.ts#OrderStageResult
-PLAN_EVALUATIONS: build/plan.d.ts#PLAN_EVALUATIONS
-PLAN_FORMAT: build/plan.d.ts#PLAN_FORMAT
-PlanOptions: build/plan.d.ts#PlanOptions
-type ProductWant: build/order.chunk.d.ts#ProductWant
-SLOT_FIELDS: build/plan.d.ts#SLOT_FIELDS
-SlotCount: build/plan.d.ts#SlotCount
-UnpricedPart: build/plan.d.ts#UnpricedPart
-buyCandidates: build/order.chunk.d.ts#buyCandidates
-buyNeedSchema: build/plan.d.ts#buyNeedSchema
-needProblems: build/plan.d.ts#needProblems
-orderBuys: build/order.chunk.d.ts#orderBuys
-planBuys: build/plan.d.ts#planBuys
+BuyBreak: ./plan#BuyBreak
+type BuyCandidate: ./plan#BuyCandidate
+type BuyCandidates: ./plan#BuyCandidates
+BuyChoice: ./plan#BuyChoice
+BuyItem: ./plan#BuyItem
+type BuyKit: ./plan#BuyKit
+BuyNeed: ./plan#BuyNeed
+type BuyOrder: ./plan#BuyOrder
+BuyPlan: ./plan#BuyPlan
+type CandidateOptions: ./plan#CandidateOptions
+Fact: ./plan#Fact
+NEED_FORMAT: ./plan#NEED_FORMAT
+NEED_KEY: ./plan#NEED_KEY
+NeedMeasure: ./plan#NeedMeasure
+NeedPart: ./plan#NeedPart
+NeedRule: ./plan#NeedRule
+NeedSlot: ./plan#NeedSlot
+type OrderBuy: ./plan#OrderBuy
+type OrderOptions: ./plan#OrderOptions
+type OrderStage: ./plan#OrderStage
+type OrderStageResult: ./plan#OrderStageResult
+PLAN_EVALUATIONS: ./plan#PLAN_EVALUATIONS
+PLAN_FORMAT: ./plan#PLAN_FORMAT
+PlanOptions: ./plan#PlanOptions
+type ProductWant: ./plan#ProductWant
+SLOT_FIELDS: ./plan#SLOT_FIELDS
+SlotCount: ./plan#SlotCount
+UnpricedPart: ./plan#UnpricedPart
+buyCandidates: ./plan#buyCandidates
+buyNeedSchema: ./plan#buyNeedSchema
+needProblems: ./plan#needProblems
+orderBuys: ./plan#orderBuys
+planBuys: ./plan#planBuys
 
 ## ./supplies (build/supplies-entry.d.ts): names
 
-type AverageJoin: build/supplies-entry.d.ts#AverageJoin
-type BoilTemperature: build/supplies-entry.d.ts#BoilTemperature
-type BuyListEnergy: build/supplies-entry.d.ts#BuyListEnergy
-type BuyListEnergyLine: build/supplies-entry.d.ts#BuyListEnergyLine
-type CitedAmount: build/supplies-entry.d.ts#CitedAmount
-type CitedRate: build/supplies-entry.d.ts#CitedRate
-type CitedSpan: build/supplies-entry.d.ts#CitedSpan
-type CookFacts: build/supplies-entry.d.ts#CookFacts
-type DeviceFacts: build/supplies-entry.d.ts#DeviceFacts
-FOOD_PLANS: build/supplies-entry.d.ts#FOOD_PLANS
-FOOD_PLAN_GROUPS: build/supplies-entry.d.ts#FOOD_PLAN_GROUPS
-type FactorRange: build/supplies-entry.d.ts#FactorRange
-type FoodPlan: build/supplies-entry.d.ts#FoodPlan
-type FoodPlanCheck: build/supplies-entry.d.ts#FoodPlanCheck
-type FoodPlanGroup: build/supplies-entry.d.ts#FoodPlanGroup
-type FoodPlanMember: build/supplies-entry.d.ts#FoodPlanMember
-type FoodPlanSize: build/supplies-entry.d.ts#FoodPlanSize
-type FuelEnergy: build/supplies-entry.d.ts#FuelEnergy
-type GiftOf: build/supplies-entry.d.ts#GiftOf
-HEATING_VALUES: build/supplies-entry.d.ts#HEATING_VALUES
-type HeatingValue: build/supplies-entry.d.ts#HeatingValue
-type NoRead: build/supplies-entry.d.ts#NoRead
-type OpenedFacts: build/supplies-entry.d.ts#OpenedFacts
-type QuickSoak: build/supplies-entry.d.ts#QuickSoak
-RATE_BOUNDS: build/supplies-entry.d.ts#RATE_BOUNDS
-type RateBound: build/supplies-entry.d.ts#RateBound
-type RawUse: build/supplies-entry.d.ts#RawUse
-SUPPLY_CATALOG: build/supplies-entry.d.ts#SUPPLY_CATALOG
-SUPPLY_CODES: build/supplies-entry.d.ts#SUPPLY_CODES
-SUPPLY_FORMAT: build/supplies-entry.d.ts#SUPPLY_FORMAT
-SUPPLY_KINDS: build/supplies-entry.d.ts#SUPPLY_KINDS
-type ScaledReason: build/supplies-entry.d.ts#ScaledReason
-type ShelfLife: build/supplies-entry.d.ts#ShelfLife
-type StoveFactor: build/supplies-entry.d.ts#StoveFactor
-type StoveFacts: build/supplies-entry.d.ts#StoveFacts
-type StoveRate: build/supplies-entry.d.ts#StoveRate
-type StoveYield: build/supplies-entry.d.ts#StoveYield
-type SupplyCandidate: build/supplies-entry.d.ts#SupplyCandidate
-type SupplyCandidateOptions: build/supplies-entry.d.ts#SupplyCandidateOptions
-type SupplyCandidates: build/supplies-entry.d.ts#SupplyCandidates
-type SupplyCatalog: build/supplies-entry.d.ts#SupplyCatalog
-type SupplyCode: build/supplies-entry.d.ts#SupplyCode
-type SupplyFinding: build/supplies-entry.d.ts#SupplyFinding
-type SupplyGateOptions: build/supplies-entry.d.ts#SupplyGateOptions
-type SupplyGift: build/supplies-entry.d.ts#SupplyGift
-type SupplyKind: build/supplies-entry.d.ts#SupplyKind
-type SupplyPrice: build/supplies-entry.d.ts#SupplyPrice
-type SupplyProduct: build/supplies-entry.d.ts#SupplyProduct
-type SupplyResource: build/supplies-entry.d.ts#SupplyResource
-averageSupplyPrices: build/supplies-entry.d.ts#averageSupplyPrices
-buyListEnergy: build/supplies-entry.d.ts#buyListEnergy
-checkSupplies: build/supplies-entry.d.ts#checkSupplies
-cookTimeMass: build/supplies-entry.d.ts#cookTimeMass
-cookWater: build/supplies-entry.d.ts#cookWater
-eatenRaw: build/supplies-entry.d.ts#eatenRaw
-foodEnergyPerMass: build/supplies-entry.d.ts#foodEnergyPerMass
-foodPlanCheck: build/supplies-entry.d.ts#foodPlanCheck
-foodPlanCost: build/supplies-entry.d.ts#foodPlanCost
-fuelEnergyPerMass: build/supplies-entry.d.ts#fuelEnergyPerMass
-giftsOf: build/supplies-entry.d.ts#giftsOf
-kitMax: build/supplies-entry.d.ts#kitMax
-quickSoakWater: build/supplies-entry.d.ts#quickSoakWater
-soakWater: build/supplies-entry.d.ts#soakWater
-supplyCandidates: build/supplies-entry.d.ts#supplyCandidates
-supplyWants: build/supplies-entry.d.ts#supplyWants
-unsoakedCookWater: build/supplies-entry.d.ts#unsoakedCookWater
+type AverageJoin: ./supplies#AverageJoin
+type BoilTemperature: ./supplies#BoilTemperature
+type BuyListEnergy: ./supplies#BuyListEnergy
+type BuyListEnergyLine: ./supplies#BuyListEnergyLine
+type CitedAmount: ./supplies#CitedAmount
+type CitedRate: ./supplies#CitedRate
+type CitedSpan: ./supplies#CitedSpan
+type CookFacts: ./supplies#CookFacts
+type DeviceFacts: ./supplies#DeviceFacts
+FOOD_PLANS: ./supplies#FOOD_PLANS
+FOOD_PLAN_GROUPS: ./supplies#FOOD_PLAN_GROUPS
+type FactorRange: ./supplies#FactorRange
+type FoodPlan: ./supplies#FoodPlan
+type FoodPlanCheck: ./supplies#FoodPlanCheck
+type FoodPlanGroup: ./supplies#FoodPlanGroup
+type FoodPlanMember: ./supplies#FoodPlanMember
+type FoodPlanSize: ./supplies#FoodPlanSize
+type FuelEnergy: ./supplies#FuelEnergy
+type GiftOf: ./supplies#GiftOf
+HEATING_VALUES: ./supplies#HEATING_VALUES
+type HeatingValue: ./supplies#HeatingValue
+type NoRead: ./supplies#NoRead
+type OpenedFacts: ./supplies#OpenedFacts
+type QuickSoak: ./supplies#QuickSoak
+RATE_BOUNDS: ./supplies#RATE_BOUNDS
+type RateBound: ./supplies#RateBound
+type RawUse: ./supplies#RawUse
+SUPPLY_CATALOG: ./supplies#SUPPLY_CATALOG
+SUPPLY_CODES: ./supplies#SUPPLY_CODES
+SUPPLY_FORMAT: ./supplies#SUPPLY_FORMAT
+SUPPLY_KINDS: ./supplies#SUPPLY_KINDS
+type ScaledReason: ./supplies#ScaledReason
+type ShelfLife: ./supplies#ShelfLife
+type StoveFactor: ./supplies#StoveFactor
+type StoveFacts: ./supplies#StoveFacts
+type StoveRate: ./supplies#StoveRate
+type StoveYield: ./supplies#StoveYield
+type SupplyCandidate: ./supplies#SupplyCandidate
+type SupplyCandidateOptions: ./supplies#SupplyCandidateOptions
+type SupplyCandidates: ./supplies#SupplyCandidates
+type SupplyCatalog: ./supplies#SupplyCatalog
+type SupplyCode: ./supplies#SupplyCode
+type SupplyFinding: ./supplies#SupplyFinding
+type SupplyGateOptions: ./supplies#SupplyGateOptions
+type SupplyGift: ./supplies#SupplyGift
+type SupplyKind: ./supplies#SupplyKind
+type SupplyPrice: ./supplies#SupplyPrice
+type SupplyProduct: ./supplies#SupplyProduct
+type SupplyResource: ./supplies#SupplyResource
+averageSupplyPrices: ./supplies#averageSupplyPrices
+buyListEnergy: ./supplies#buyListEnergy
+checkSupplies: ./supplies#checkSupplies
+cookTimeMass: ./supplies#cookTimeMass
+cookWater: ./supplies#cookWater
+eatenRaw: ./supplies#eatenRaw
+foodEnergyPerMass: ./supplies#foodEnergyPerMass
+foodPlanCheck: ./supplies#foodPlanCheck
+foodPlanCost: ./supplies#foodPlanCost
+fuelEnergyPerMass: ./supplies#fuelEnergyPerMass
+giftsOf: ./supplies#giftsOf
+kitMax: ./supplies#kitMax
+quickSoakWater: ./supplies#quickSoakWater
+soakWater: ./supplies#soakWater
+supplyCandidates: ./supplies#supplyCandidates
+supplyWants: ./supplies#supplyWants
+unsoakedCookWater: ./supplies#unsoakedCookWater
 
 ## Declarations
 
-### build/average.chunk.d.ts#AveragePrice
+### .#AVAILABILITIES
+export declare const AVAILABILITIES: readonly ["in-stock", "low-stock", "out-of-stock", "preorder", "unknown"];
+
+### .#Availability
+export type Availability = (typeof AVAILABILITIES)[number];
+
+### .#AveragePrice
 export interface AveragePrice {
   readonly id: string;
   readonly source: string;
@@ -260,82 +266,105 @@ export interface AveragePrice {
   readonly footnotes?: readonly string[] | undefined;
 }
 
-### build/average.chunk.d.ts#averagePriceId
-export declare function averagePriceId(source: string, series: string, period: string): string;
-
-### build/average.chunk.d.ts#averagePriceSchema
-export declare const averagePriceSchema: z.ZodType<AveragePrice>;
-
-### build/average.chunk.d.ts#latestAverages
-export declare function latestAverages(prices: readonly AveragePrice[]): readonly AveragePrice[];
-
-### build/average.chunk.d.ts#monthSchema
-export declare const monthSchema: z.ZodType<string>;
-
-### build/index.d.ts#BOARD_FORMAT
+### .#BOARD_FORMAT
 export declare const BOARD_FORMAT = "price-board/1";
 
-### build/index.d.ts#Board
+### .#BestOffer
+export interface BestOffer {
+  readonly best: OfferChoice | null;
+  readonly offers: readonly OfferChoice[];
+  readonly skipped: readonly {
+    readonly offerId: string;
+    readonly why: string;
+  }[];
+}
+
+### .#BestOfferOptions
+export interface BestOfferOptions {
+  readonly currency: string;
+  readonly count?: number;
+  readonly conditions?: readonly Condition[];
+}
+
+### .#Board
 interface Board {
   readonly format: typeof BOARD_FORMAT;
   readonly at: string;
   readonly reads: readonly BoardRead[];
 }
 
-### build/index.d.ts#BoardDrop
+### .#BoardDrop
 interface BoardDrop extends Dropped {
   readonly entry: string;
 }
 
-### build/index.d.ts#BoardRead
+### .#BoardRead
 interface BoardRead {
   readonly name: string;
   readonly at: string;
   readonly observations: readonly Observation[];
 }
 
-### build/index.d.ts#Cited
+### .#CONDITIONS
+export declare const CONDITIONS: readonly ["new", "open-box", "refurbished", "used", "for-parts", "unknown"];
+
+### .#Cited
 interface Cited<T> {
   readonly value: T;
   readonly source: string;
   readonly at: string;
 }
 
-### build/index.d.ts#Dropped
+### .#Condition
+export type Condition = (typeof CONDITIONS)[number];
+
+### .#Dropped
 interface Dropped {
   readonly offerId: string;
   readonly why: string;
 }
 
-### build/index.d.ts#EACH_UNIT
+### .#EACH_UNIT
 export declare const EACH_UNIT = "{each}";
 
-### build/index.d.ts#FREE_SCOPES
+### .#FORMATS
+export declare const FORMATS: readonly ["fixed-price", "auction"];
+
+### .#FREE_SCOPES
 export declare const FREE_SCOPES: readonly ["account", "region", "resource"];
 
-### build/index.d.ts#FreeAmount
+### .#Format
+export type Format = (typeof FORMATS)[number];
+
+### .#FreeAmount
 interface FreeAmount {
   readonly amount: Quantity;
   readonly scope: FreeScope;
 }
 
-### build/index.d.ts#FreeScope
+### .#FreeScope
 type FreeScope = (typeof FREE_SCOPES)[number];
 
-### build/index.d.ts#KeepOptions
+### .#Identifiers
+export interface Identifiers {
+  readonly gtins: readonly string[];
+  readonly partNumbers: readonly PartNumber[];
+}
+
+### .#KeepOptions
 interface KeepOptions {
   readonly terms: readonly SourceTerms[];
   readonly now: string;
   readonly ended?: readonly string[] | undefined;
 }
 
-### build/index.d.ts#Kept
+### .#Kept
 interface Kept {
   readonly kept: readonly Observation[];
   readonly dropped: readonly Dropped[];
 }
 
-### build/index.d.ts#Location
+### .#Location
 interface Location {
   readonly provider: string;
   readonly region: string;
@@ -347,50 +376,50 @@ interface Location {
   } | undefined;
 }
 
-### build/index.d.ts#LocationFromOsmOptions
+### .#LocationFromOsmOptions
 interface LocationFromOsmOptions {
   readonly at: string;
   readonly zone: string;
 }
 
-### build/index.d.ts#METERED_KINDS
+### .#METERED_KINDS
 export declare const METERED_KINDS: readonly ["time", "data-time", "data", "count"];
 
-### build/index.d.ts#Meter
+### .#Meter
 interface Meter {
   readonly name: string;
   readonly tiers: readonly Tier[];
   readonly free?: FreeAmount | undefined;
 }
 
-### build/index.d.ts#MeterCost
+### .#MeterCost
 interface MeterCost {
   readonly name: string;
   readonly cost: Quantity;
 }
 
-### build/index.d.ts#MeteredCost
+### .#MeteredCost
 interface MeteredCost {
   readonly meters: readonly MeterCost[];
   readonly upfront: Quantity;
   readonly total: Quantity;
 }
 
-### build/index.d.ts#MeteredCostOptions
+### .#MeteredCostOptions
 interface MeteredCostOptions {
   readonly freeUsed?: MeteredUsage | undefined;
 }
 
-### build/index.d.ts#MeteredKind
+### .#MeteredKind
 type MeteredKind = (typeof METERED_KINDS)[number];
 
-### build/index.d.ts#MeteredObservation
+### .#MeteredObservation
 interface MeteredObservation {
   readonly offer: MeteredOffer;
   readonly reading: MeteredReading;
 }
 
-### build/index.d.ts#MeteredOffer
+### .#MeteredOffer
 interface MeteredOffer {
   readonly id: string;
   readonly source: string;
@@ -403,7 +432,7 @@ interface MeteredOffer {
   readonly specs: readonly Spec[];
 }
 
-### build/index.d.ts#MeteredReading
+### .#MeteredReading
 interface MeteredReading {
   readonly offerId: string;
   readonly at: string;
@@ -412,321 +441,22 @@ interface MeteredReading {
   readonly upfront?: Quantity | undefined;
 }
 
-### build/index.d.ts#MeteredUsage
+### .#MeteredUsage
 type MeteredUsage = Readonly<Record<string, Quantity>>;
 
-### build/index.d.ts#OSM_SOURCE
+### .#OSM_SOURCE
 export declare const OSM_SOURCE = "openstreetmap";
 
-### build/index.d.ts#OSM_TYPES
+### .#OSM_TYPES
 export declare const OSM_TYPES: readonly ["node", "way", "relation"];
 
-### build/index.d.ts#OsmElement
-interface OsmElement {
-  readonly id: string;
-  readonly point: LatLon;
-  readonly tags: Readonly<Record<string, string>>;
-}
-
-### build/index.d.ts#OsmRef
-interface OsmRef {
-  readonly type: (typeof OSM_TYPES)[number];
-  readonly id: number;
-}
-
-### build/index.d.ts#PriceTerm
-type PriceTerm = {
-  readonly kind: "on-demand";
-} | {
-  readonly kind: "spot";
-  readonly notice?: Quantity | undefined;
-} | {
-  readonly kind: "committed";
-  readonly length: Quantity;
-};
-
-### build/index.d.ts#ReadInterval
-type ReadInterval = {
-  readonly ok: true;
-  readonly ms: number;
-} | {
-  readonly ok: false;
-  readonly why: string;
-};
-
-### build/index.d.ts#ReadPlan
-interface ReadPlan {
-  readonly due: readonly string[];
-  readonly queue: readonly string[];
-  readonly next: string | null;
-}
-
-### build/index.d.ts#ReadSize
-interface ReadSize {
-  readonly ok: true;
-  readonly amount: Quantity;
-  readonly count?: number | undefined;
-  readonly each?: Quantity | undefined;
-}
-
-### build/index.d.ts#Retention
-type Retention = {
-  readonly kind: "keep";
-} | {
-  readonly kind: "max-age";
-  readonly age: Quantity;
-} | {
-  readonly kind: "no-store";
-};
-
-### build/index.d.ts#ScheduleOptions
-interface ScheduleOptions {
-  readonly terms: readonly SourceTerms[];
-  readonly slack: Quantity;
-}
-
-### build/index.d.ts#SellerLocation
-interface SellerLocation {
-  readonly id: string;
-  readonly seller: Seller;
-  readonly name: string;
-  readonly place: Cited<StorePlace>;
-  readonly brands?: Cited<readonly string[]> | undefined;
-  readonly kinds?: Cited<readonly string[]> | undefined;
-  readonly hours?: Cited<StoreHours> | undefined;
-}
-
-### build/index.d.ts#SettleOptions
-interface SettleOptions extends KeepOptions {
-  readonly names?: readonly string[] | undefined;
-}
-
-### build/index.d.ts#Settled
-interface Settled {
-  readonly board: Board;
-  readonly dropped: readonly BoardDrop[];
-}
-
-### build/index.d.ts#Size
-type Size = ReadSize | UnreadSize;
-
-### build/index.d.ts#SourceTerms
-interface SourceTerms {
-  readonly source: string;
-  readonly retention: Retention;
-  readonly deleteWhenEnded: boolean;
-  readonly priceModel: boolean;
-  readonly clause: string;
-}
-
-### build/index.d.ts#StoreHours
-interface StoreHours {
-  readonly schedule: Schedule;
-  readonly text?: string | undefined;
-  readonly problems?: readonly string[] | undefined;
-}
-
-### build/index.d.ts#StorePlace
-interface StorePlace {
-  readonly point: LatLon;
-  readonly osm?: OsmRef | undefined;
-  readonly address?: string | undefined;
-}
-
-### build/index.d.ts#Tier
-interface Tier {
-  readonly from: Quantity;
-  readonly unitPrice: Quantity;
-}
-
-### build/index.d.ts#UnreadSize
-interface UnreadSize {
-  readonly ok: false;
-  readonly why: string;
-}
-
-### build/index.d.ts#WatchEntry
-interface WatchEntry {
-  readonly name: string;
-  readonly source: string;
-  readonly every: Quantity;
-}
-
-### build/index.d.ts#boardObservations
-export declare function boardObservations(board: Board, options: KeepOptions): Observation[];
-
-### build/index.d.ts#boardReadSchema
-export declare const boardReadSchema: z.ZodType<BoardRead>;
-
-### build/index.d.ts#boardSchema
-export declare const boardSchema: z.ZodType<Board>;
-
-### build/index.d.ts#citedSchema
-export declare function citedSchema<T>(value: z.ZodType<T>): z.ZodType<Cited<T>>;
-
-### build/index.d.ts#costOf
-export declare function costOf(reading: PriceReading, count: number): Quantity | null;
-
-### build/index.d.ts#freeAmountSchema
-export declare const freeAmountSchema: z.ZodType<FreeAmount>;
-
-### build/index.d.ts#gtinCheckDigit
-export declare function gtinCheckDigit(body: string): number;
-
-### build/index.d.ts#isKept
-export declare function isKept(terms: SourceTerms, reading: {
-  readonly at: string;
-}, now: string, ended?: boolean): boolean;
-
-### build/index.d.ts#keepObservations
-export declare function keepObservations(observations: readonly Observation[], options: KeepOptions): Kept;
-
-### build/index.d.ts#keepUntil
-export declare function keepUntil(terms: SourceTerms, reading: {
-  readonly at: string;
-}): string | null;
-
-### build/index.d.ts#lastReads
-export declare function lastReads(board: Board): Record<string, string>;
-
-### build/index.d.ts#locationFromOsm
-export declare function locationFromOsm(element: OsmElement, options: LocationFromOsmOptions): SellerLocation;
-
-### build/index.d.ts#locationOpenAt
-export declare function locationOpenAt(location: SellerLocation, instant: number, calendars?: Calendars): boolean | undefined;
-
-### build/index.d.ts#locationSchema
-export declare const locationSchema: z.ZodType<Location>;
-
-### build/index.d.ts#meterSchema
-export declare const meterSchema: z.ZodType<Meter>;
-
-### build/index.d.ts#meteredCost
-export declare function meteredCost(observation: MeteredObservation, usage: MeteredUsage, options?: MeteredCostOptions): MeteredCost;
-
-### build/index.d.ts#meteredKindOf
-export declare function meteredKindOf(unit: string): MeteredKind;
-
-### build/index.d.ts#meteredObservationSchema
-export declare const meteredObservationSchema: z.ZodType<MeteredObservation>;
-
-### build/index.d.ts#meteredOfferSchema
-export declare const meteredOfferSchema: z.ZodType<MeteredOffer>;
-
-### build/index.d.ts#meteredPriceSchema
-export declare const meteredPriceSchema: z.ZodType<Quantity, Quantity>;
-
-### build/index.d.ts#meteredReadingSchema
-export declare const meteredReadingSchema: z.ZodType<MeteredReading>;
-
-### build/index.d.ts#observationSchema
-export declare const observationSchema: z.ZodType<Observation>;
-
-### build/index.d.ts#parseGtin
-export declare function parseGtin(text: string): string | null;
-
-### build/index.d.ts#parseOsmRef
-export declare function parseOsmRef(text: string): OsmRef | undefined;
-
-### build/index.d.ts#parseSize
-export declare function parseSize(text: string): Size;
-
-### build/index.d.ts#permitsHistory
-export declare function permitsHistory(terms: SourceTerms): boolean;
-
-### build/index.d.ts#permitsTrend
-export declare function permitsTrend(terms: SourceTerms): boolean;
-
-### build/index.d.ts#planReads
-export declare function planReads(entries: readonly WatchEntry[], last: Readonly<Record<string, string>>, now: string, options: ScheduleOptions): ReadPlan;
-
-### build/index.d.ts#priceTermSchema
-export declare const priceTermSchema: z.ZodType<PriceTerm>;
-
-### build/index.d.ts#readInterval
-export declare function readInterval(entry: WatchEntry, options: ScheduleOptions): ReadInterval;
-
-### build/index.d.ts#retentionSchema
-export declare const retentionSchema: z.ZodType<Retention>;
-
-### build/index.d.ts#sellerLocationSchema
-export declare const sellerLocationSchema: z.ZodType<SellerLocation>;
-
-### build/index.d.ts#settleBoard
-export declare function settleBoard(board: Board, options: SettleOptions, read?: BoardRead): Settled;
-
-### build/index.d.ts#sizePrice
-export declare function sizePrice(price: Quantity, size: ReadSize): Quantity;
-
-### build/index.d.ts#sourceTermsSchema
-export declare const sourceTermsSchema: z.ZodType<SourceTerms>;
-
-### build/index.d.ts#storeHoursSchema
-export declare const storeHoursSchema: z.ZodType<StoreHours>;
-
-### build/index.d.ts#storePlaceSchema
-export declare const storePlaceSchema: z.ZodType<StorePlace>;
-
-### build/index.d.ts#tierSchema
-export declare const tierSchema: z.ZodType<Tier>;
-
-### build/index.d.ts#unitPriceFor
-export declare function unitPriceFor(reading: PriceReading, count: number): Quantity;
-
-### build/index.d.ts#watchEntrySchema
-export declare const watchEntrySchema: z.ZodType<WatchEntry>;
-
-### build/index.d.ts#watchProblems
-export declare function watchProblems(entries: readonly WatchEntry[], options: ScheduleOptions): string[];
-
-### build/offers.chunk.d.ts#AVAILABILITIES
-export declare const AVAILABILITIES: readonly ["in-stock", "low-stock", "out-of-stock", "preorder", "unknown"];
-
-### build/offers.chunk.d.ts#Availability
-export type Availability = (typeof AVAILABILITIES)[number];
-
-### build/offers.chunk.d.ts#BestOffer
-export interface BestOffer {
-  readonly best: OfferChoice | null;
-  readonly offers: readonly OfferChoice[];
-  readonly skipped: readonly {
-    readonly offerId: string;
-    readonly why: string;
-  }[];
-}
-
-### build/offers.chunk.d.ts#BestOfferOptions
-export interface BestOfferOptions {
-  readonly currency: string;
-  readonly count?: number;
-  readonly conditions?: readonly Condition[];
-}
-
-### build/offers.chunk.d.ts#CONDITIONS
-export declare const CONDITIONS: readonly ["new", "open-box", "refurbished", "used", "for-parts", "unknown"];
-
-### build/offers.chunk.d.ts#Condition
-export type Condition = (typeof CONDITIONS)[number];
-
-### build/offers.chunk.d.ts#FORMATS
-export declare const FORMATS: readonly ["fixed-price", "auction"];
-
-### build/offers.chunk.d.ts#Format
-export type Format = (typeof FORMATS)[number];
-
-### build/offers.chunk.d.ts#Identifiers
-export interface Identifiers {
-  readonly gtins: readonly string[];
-  readonly partNumbers: readonly PartNumber[];
-}
-
-### build/offers.chunk.d.ts#Observation
+### .#Observation
 export interface Observation {
   readonly offer: Offer;
   readonly reading: PriceReading;
 }
 
-### build/offers.chunk.d.ts#Offer
+### .#Offer
 export interface Offer {
   readonly id: string;
   readonly source: string;
@@ -745,7 +475,7 @@ export interface Offer {
   readonly specs: readonly Spec[];
 }
 
-### build/offers.chunk.d.ts#OfferChoice
+### .#OfferChoice
 export interface OfferChoice {
   readonly observation: Observation;
   readonly goods: Quantity;
@@ -753,25 +483,38 @@ export interface OfferChoice {
   readonly inStock: boolean;
 }
 
-### build/offers.chunk.d.ts#PartNumber
+### .#OsmElement
+interface OsmElement {
+  readonly id: string;
+  readonly point: LatLon;
+  readonly tags: Readonly<Record<string, string>>;
+}
+
+### .#OsmRef
+interface OsmRef {
+  readonly type: (typeof OSM_TYPES)[number];
+  readonly id: number;
+}
+
+### .#PartNumber
 export interface PartNumber {
   readonly brand: string;
   readonly partNumber: string;
 }
 
-### build/offers.chunk.d.ts#PartWant
+### .#PartWant
 export interface PartWant {
   readonly brands: readonly string[];
   readonly partNumbers: readonly string[];
 }
 
-### build/offers.chunk.d.ts#PriceBreak
+### .#PriceBreak
 export interface PriceBreak {
   readonly quantity: number;
   readonly unitPrice: Quantity;
 }
 
-### build/offers.chunk.d.ts#PriceReading
+### .#PriceReading
 export interface PriceReading {
   readonly offerId: string;
   readonly at: string;
@@ -786,7 +529,18 @@ export interface PriceReading {
   readonly estimate?: true | undefined;
 }
 
-### build/offers.chunk.d.ts#Product
+### .#PriceTerm
+type PriceTerm = {
+  readonly kind: "on-demand";
+} | {
+  readonly kind: "spot";
+  readonly notice?: Quantity | undefined;
+} | {
+  readonly kind: "committed";
+  readonly length: Quantity;
+};
+
+### .#Product
 export interface Product {
   readonly id: string;
   readonly title: string;
@@ -797,20 +551,82 @@ export interface Product {
   readonly specs: readonly Spec[];
 }
 
-### build/offers.chunk.d.ts#Rating
+### .#Rating
 export interface Rating {
   readonly percent: number;
   readonly count: number;
 }
 
-### build/offers.chunk.d.ts#Seller
+### .#ReadInterval
+type ReadInterval = {
+  readonly ok: true;
+  readonly ms: number;
+} | {
+  readonly ok: false;
+  readonly why: string;
+};
+
+### .#ReadPlan
+interface ReadPlan {
+  readonly due: readonly string[];
+  readonly queue: readonly string[];
+  readonly next: string | null;
+}
+
+### .#ReadSize
+interface ReadSize {
+  readonly ok: true;
+  readonly amount: Quantity;
+  readonly count?: number | undefined;
+  readonly each?: Quantity | undefined;
+}
+
+### .#Retention
+type Retention = {
+  readonly kind: "keep";
+} | {
+  readonly kind: "max-age";
+  readonly age: Quantity;
+} | {
+  readonly kind: "no-store";
+};
+
+### .#ScheduleOptions
+interface ScheduleOptions {
+  readonly terms: readonly SourceTerms[];
+  readonly slack: Quantity;
+}
+
+### .#Seller
 export interface Seller {
   readonly id?: string | undefined;
   readonly name?: string | undefined;
   readonly rating?: Rating | undefined;
 }
 
-### build/offers.chunk.d.ts#Shipping
+### .#SellerLocation
+interface SellerLocation {
+  readonly id: string;
+  readonly seller: Seller;
+  readonly name: string;
+  readonly place: Cited<StorePlace>;
+  readonly brands?: Cited<readonly string[]> | undefined;
+  readonly kinds?: Cited<readonly string[]> | undefined;
+  readonly hours?: Cited<StoreHours> | undefined;
+}
+
+### .#SettleOptions
+interface SettleOptions extends KeepOptions {
+  readonly names?: readonly string[] | undefined;
+}
+
+### .#Settled
+interface Settled {
+  readonly board: Board;
+  readonly dropped: readonly BoardDrop[];
+}
+
+### .#Shipping
 export type Shipping = {
   readonly kind: "free";
 } | {
@@ -822,79 +638,270 @@ export type Shipping = {
   readonly kind: "unknown";
 };
 
-### build/offers.chunk.d.ts#Spec
+### .#Size
+type Size = ReadSize | UnreadSize;
+
+### .#SourceTerms
+interface SourceTerms {
+  readonly source: string;
+  readonly retention: Retention;
+  readonly deleteWhenEnded: boolean;
+  readonly priceModel: boolean;
+  readonly clause: string;
+}
+
+### .#Spec
 export interface Spec {
   readonly name: string;
   readonly value: string;
 }
 
-### build/offers.chunk.d.ts#bestOffer
+### .#StoreHours
+interface StoreHours {
+  readonly schedule: Schedule;
+  readonly text?: string | undefined;
+  readonly problems?: readonly string[] | undefined;
+}
+
+### .#StorePlace
+interface StorePlace {
+  readonly point: LatLon;
+  readonly osm?: OsmRef | undefined;
+  readonly address?: string | undefined;
+}
+
+### .#Tier
+interface Tier {
+  readonly from: Quantity;
+  readonly unitPrice: Quantity;
+}
+
+### .#UnreadSize
+interface UnreadSize {
+  readonly ok: false;
+  readonly why: string;
+}
+
+### .#WatchEntry
+interface WatchEntry {
+  readonly name: string;
+  readonly source: string;
+  readonly every: Quantity;
+}
+
+### .#averagePriceId
+export declare function averagePriceId(source: string, series: string, period: string): string;
+
+### .#averagePriceSchema
+export declare const averagePriceSchema: z.ZodType<AveragePrice>;
+
+### .#bestOffer
 export declare function bestOffer(observations: readonly Observation[], options: BestOfferOptions): BestOffer;
 
-### build/offers.chunk.d.ts#foldCode
+### .#boardObservations
+export declare function boardObservations(board: Board, options: KeepOptions): Observation[];
+
+### .#boardReadSchema
+export declare const boardReadSchema: z.ZodType<BoardRead>;
+
+### .#boardSchema
+export declare const boardSchema: z.ZodType<Board>;
+
+### .#citedSchema
+export declare function citedSchema<T>(value: z.ZodType<T>): z.ZodType<Cited<T>>;
+
+### .#costOf
+export declare function costOf(reading: PriceReading, count: number): Quantity | null;
+
+### .#foldCode
 export declare function foldCode(text: string): string;
 
-### build/offers.chunk.d.ts#gtinSchema
+### .#freeAmountSchema
+export declare const freeAmountSchema: z.ZodType<FreeAmount>;
+
+### .#gtinCheckDigit
+export declare function gtinCheckDigit(body: string): number;
+
+### .#gtinSchema
 export declare const gtinSchema: z.ZodType<string>;
 
-### build/offers.chunk.d.ts#instantSchema
+### .#instantSchema
 export declare const instantSchema: z.ZodType<string>;
 
-### build/offers.chunk.d.ts#latestObservations
+### .#isKept
+export declare function isKept(terms: SourceTerms, reading: {
+  readonly at: string;
+}, now: string, ended?: boolean): boolean;
+
+### .#keepObservations
+export declare function keepObservations(observations: readonly Observation[], options: KeepOptions): Kept;
+
+### .#keepUntil
+export declare function keepUntil(terms: SourceTerms, reading: {
+  readonly at: string;
+}): string | null;
+
+### .#lastReads
+export declare function lastReads(board: Board): Record<string, string>;
+
+### .#latestAverages
+export declare function latestAverages(prices: readonly AveragePrice[]): readonly AveragePrice[];
+
+### .#latestObservations
 export declare function latestObservations(observations: readonly Observation[]): Observation[];
 
-### build/offers.chunk.d.ts#matchKeys
+### .#locationFromOsm
+export declare function locationFromOsm(element: OsmElement, options: LocationFromOsmOptions): SellerLocation;
+
+### .#locationOpenAt
+export declare function locationOpenAt(location: SellerLocation, instant: number, calendars?: Calendars): boolean | undefined;
+
+### .#locationSchema
+export declare const locationSchema: z.ZodType<Location>;
+
+### .#matchKeys
 export declare function matchKeys(identifiers: Identifiers): string[];
 
-### build/offers.chunk.d.ts#moneySchema
+### .#meterSchema
+export declare const meterSchema: z.ZodType<Meter>;
+
+### .#meteredCost
+export declare function meteredCost(observation: MeteredObservation, usage: MeteredUsage, options?: MeteredCostOptions): MeteredCost;
+
+### .#meteredKindOf
+export declare function meteredKindOf(unit: string): MeteredKind;
+
+### .#meteredObservationSchema
+export declare const meteredObservationSchema: z.ZodType<MeteredObservation>;
+
+### .#meteredOfferSchema
+export declare const meteredOfferSchema: z.ZodType<MeteredOffer>;
+
+### .#meteredPriceSchema
+export declare const meteredPriceSchema: z.ZodType<Quantity, Quantity>;
+
+### .#meteredReadingSchema
+export declare const meteredReadingSchema: z.ZodType<MeteredReading>;
+
+### .#moneySchema
 export declare const moneySchema: z.ZodType<Quantity, Quantity>;
 
-### build/offers.chunk.d.ts#offerId
+### .#monthSchema
+export declare const monthSchema: z.ZodType<string>;
+
+### .#observationSchema
+export declare const observationSchema: z.ZodType<Observation>;
+
+### .#offerId
 export declare function offerId(source: string, sourceId: string): string;
 
-### build/offers.chunk.d.ts#offerSchema
+### .#offerSchema
 export declare const offerSchema: z.ZodType<Offer>;
 
-### build/offers.chunk.d.ts#offersOfPart
+### .#offersOfPart
 export declare function offersOfPart(observations: readonly Observation[], want: PartWant): Observation[];
 
-### build/offers.chunk.d.ts#offersPart
+### .#offersPart
 export declare function offersPart(offer: Pick<Offer, "partNumbers">, want: PartWant): boolean;
 
-### build/offers.chunk.d.ts#partNumberSchema
+### .#parseGtin
+export declare function parseGtin(text: string): string | null;
+
+### .#parseOsmRef
+export declare function parseOsmRef(text: string): OsmRef | undefined;
+
+### .#parseSize
+export declare function parseSize(text: string): Size;
+
+### .#partNumberSchema
 export declare const partNumberSchema: z.ZodType<PartNumber>;
 
-### build/offers.chunk.d.ts#priceBreakSchema
+### .#permitsHistory
+export declare function permitsHistory(terms: SourceTerms): boolean;
+
+### .#permitsTrend
+export declare function permitsTrend(terms: SourceTerms): boolean;
+
+### .#planReads
+export declare function planReads(entries: readonly WatchEntry[], last: Readonly<Record<string, string>>, now: string, options: ScheduleOptions): ReadPlan;
+
+### .#priceBreakSchema
 export declare const priceBreakSchema: z.ZodType<PriceBreak>;
 
-### build/offers.chunk.d.ts#priceReadingSchema
+### .#priceReadingSchema
 export declare const priceReadingSchema: z.ZodType<PriceReading>;
 
-### build/offers.chunk.d.ts#productSchema
+### .#priceTermSchema
+export declare const priceTermSchema: z.ZodType<PriceTerm>;
+
+### .#productSchema
 export declare const productSchema: z.ZodType<Product>;
 
-### build/offers.chunk.d.ts#sellerSchema
+### .#readInterval
+export declare function readInterval(entry: WatchEntry, options: ScheduleOptions): ReadInterval;
+
+### .#retentionSchema
+export declare const retentionSchema: z.ZodType<Retention>;
+
+### .#sellerLocationSchema
+export declare const sellerLocationSchema: z.ZodType<SellerLocation>;
+
+### .#sellerSchema
 export declare const sellerSchema: z.ZodType<Seller>;
 
-### build/offers.chunk.d.ts#shippingSchema
+### .#settleBoard
+export declare function settleBoard(board: Board, options: SettleOptions, read?: BoardRead): Settled;
+
+### .#shippingSchema
 export declare const shippingSchema: z.ZodType<Shipping>;
 
-### build/offers.chunk.d.ts#sourceOfOffer
+### .#sizePrice
+export declare function sizePrice(price: Quantity, size: ReadSize): Quantity;
+
+### .#sourceOfOffer
 export declare function sourceOfOffer(id: string): string;
 
-### build/offers.chunk.d.ts#sourceSchema
+### .#sourceSchema
 export declare const sourceSchema: z.ZodType<string>;
 
-### build/offers.chunk.d.ts#specSchema
+### .#sourceTermsSchema
+export declare const sourceTermsSchema: z.ZodType<SourceTerms>;
+
+### .#specSchema
 export declare const specSchema: z.ZodType<Spec>;
 
-### build/offers.chunk.d.ts#textSchema
+### .#storeHoursSchema
+export declare const storeHoursSchema: z.ZodType<StoreHours>;
+
+### .#storePlaceSchema
+export declare const storePlaceSchema: z.ZodType<StorePlace>;
+
+### .#textSchema
 export declare const textSchema: z.ZodType<string>;
 
-### build/offers.chunk.d.ts#unitPriceSchema
+### .#tierSchema
+export declare const tierSchema: z.ZodType<Tier>;
+
+### .#unitPriceFor
+export declare function unitPriceFor(reading: PriceReading, count: number): Quantity;
+
+### .#unitPriceSchema
 export declare const unitPriceSchema: z.ZodType<Quantity, Quantity>;
 
-### build/order.chunk.d.ts#BuyCandidate
+### .#watchEntrySchema
+export declare const watchEntrySchema: z.ZodType<WatchEntry>;
+
+### .#watchProblems
+export declare function watchProblems(entries: readonly WatchEntry[], options: ScheduleOptions): string[];
+
+### ./plan#BuyBreak
+export interface BuyBreak {
+  readonly name: string;
+  readonly count: number;
+  readonly why: string;
+}
+
+### ./plan#BuyCandidate
 export interface BuyCandidate {
   readonly product: string;
   readonly price: number;
@@ -902,7 +909,7 @@ export interface BuyCandidate {
   readonly quote: string;
 }
 
-### build/order.chunk.d.ts#BuyCandidates
+### ./plan#BuyCandidates
 export interface BuyCandidates {
   readonly currency: string;
   readonly candidates: readonly BuyCandidate[];
@@ -912,87 +919,7 @@ export interface BuyCandidates {
   }[];
 }
 
-### build/order.chunk.d.ts#BuyKit
-export interface BuyKit {
-  readonly id: string;
-  readonly parts: Readonly<Record<string, number>>;
-  readonly max?: number | undefined;
-}
-
-### build/order.chunk.d.ts#BuyOrder
-export interface BuyOrder {
-  readonly budget: number;
-  readonly spent: number;
-  readonly buys: readonly OrderBuy[];
-  readonly units: Selection;
-  readonly kits: Selection;
-  readonly stages: readonly OrderStageResult[];
-}
-
-### build/order.chunk.d.ts#CandidateOptions
-export interface CandidateOptions {
-  readonly currency: string;
-  readonly conditions?: readonly Condition[] | undefined;
-}
-
-### build/order.chunk.d.ts#OrderBuy
-export interface OrderBuy {
-  readonly stage: string;
-  readonly product: string;
-  readonly quote: string;
-  readonly cost: number;
-  readonly gain: readonly number[];
-  readonly kit?: Readonly<Record<string, number>> | undefined;
-}
-
-### build/order.chunk.d.ts#OrderOptions
-export interface OrderOptions {
-  readonly budget: number;
-  readonly stages: readonly OrderStage[];
-  readonly goal?: Goal | undefined;
-  readonly start?: Selection | undefined;
-  readonly lazy?: boolean | undefined;
-  readonly kits?: readonly BuyKit[] | undefined;
-}
-
-### build/order.chunk.d.ts#OrderStage
-export interface OrderStage {
-  readonly name: string;
-  readonly value: (units: Selection) => readonly number[];
-}
-
-### build/order.chunk.d.ts#OrderStageResult
-export interface OrderStageResult {
-  readonly name: string;
-  readonly method: "greedy" | "single";
-  readonly before: readonly number[];
-  readonly after: readonly number[];
-  readonly spent: number;
-  readonly stop: GreedyStop;
-  readonly evaluations: number;
-}
-
-### build/order.chunk.d.ts#ProductWant
-export interface ProductWant {
-  readonly product: string;
-  readonly want: PartWant;
-  readonly max?: number | undefined;
-}
-
-### build/order.chunk.d.ts#buyCandidates
-export declare function buyCandidates(wants: readonly ProductWant[], observations: readonly Observation[], options: CandidateOptions): BuyCandidates;
-
-### build/order.chunk.d.ts#orderBuys
-export declare function orderBuys(candidates: readonly BuyCandidate[], options: OrderOptions): BuyOrder;
-
-### build/plan.d.ts#BuyBreak
-export interface BuyBreak {
-  readonly name: string;
-  readonly count: number;
-  readonly why: string;
-}
-
-### build/plan.d.ts#BuyChoice
+### ./plan#BuyChoice
 export interface BuyChoice {
   readonly config: string;
   readonly price: Quantity;
@@ -1000,7 +927,7 @@ export interface BuyChoice {
   readonly items: readonly BuyItem[];
 }
 
-### build/plan.d.ts#BuyItem
+### ./plan#BuyItem
 export interface BuyItem {
   readonly slot: string;
   readonly part: string;
@@ -1009,7 +936,14 @@ export interface BuyItem {
   readonly cost: Quantity;
 }
 
-### build/plan.d.ts#BuyNeed
+### ./plan#BuyKit
+export interface BuyKit {
+  readonly id: string;
+  readonly parts: Readonly<Record<string, number>>;
+  readonly max?: number | undefined;
+}
+
+### ./plan#BuyNeed
 export interface BuyNeed {
   readonly format: typeof NEED_FORMAT;
   readonly id: string;
@@ -1021,7 +955,17 @@ export interface BuyNeed {
   readonly rules?: readonly NeedRule[] | undefined;
 }
 
-### build/plan.d.ts#BuyPlan
+### ./plan#BuyOrder
+export interface BuyOrder {
+  readonly budget: number;
+  readonly spent: number;
+  readonly buys: readonly OrderBuy[];
+  readonly units: Selection;
+  readonly kits: Selection;
+  readonly stages: readonly OrderStageResult[];
+}
+
+### ./plan#BuyPlan
 export interface BuyPlan {
   readonly format: typeof PLAN_FORMAT;
   readonly need: string;
@@ -1036,16 +980,22 @@ export interface BuyPlan {
   readonly unpriced: readonly UnpricedPart[];
 }
 
-### build/plan.d.ts#Fact
+### ./plan#CandidateOptions
+export interface CandidateOptions {
+  readonly currency: string;
+  readonly conditions?: readonly Condition[] | undefined;
+}
+
+### ./plan#Fact
 export type Fact = number | string | boolean;
 
-### build/plan.d.ts#NEED_FORMAT
+### ./plan#NEED_FORMAT
 export declare const NEED_FORMAT = "buy-need/1";
 
-### build/plan.d.ts#NEED_KEY
+### ./plan#NEED_KEY
 export declare const NEED_KEY = "need";
 
-### build/plan.d.ts#NeedMeasure
+### ./plan#NeedMeasure
 export interface NeedMeasure {
   readonly name: string;
   readonly program: unknown;
@@ -1055,65 +1005,115 @@ export interface NeedMeasure {
   readonly max?: number | undefined;
 }
 
-### build/plan.d.ts#NeedPart
+### ./plan#NeedPart
 export interface NeedPart {
   readonly key: string;
   readonly want: PartWant;
   readonly facts?: Readonly<Record<string, Fact>> | undefined;
 }
 
-### build/plan.d.ts#NeedRule
+### ./plan#NeedRule
 export interface NeedRule {
   readonly name: string;
   readonly program: unknown;
 }
 
-### build/plan.d.ts#NeedSlot
+### ./plan#NeedSlot
 export interface NeedSlot {
   readonly name: string;
   readonly parts: readonly NeedPart[];
   readonly count?: SlotCount | undefined;
 }
 
-### build/plan.d.ts#PLAN_EVALUATIONS
+### ./plan#OrderBuy
+export interface OrderBuy {
+  readonly stage: string;
+  readonly product: string;
+  readonly quote: string;
+  readonly cost: number;
+  readonly gain: readonly number[];
+  readonly kit?: Readonly<Record<string, number>> | undefined;
+}
+
+### ./plan#OrderOptions
+export interface OrderOptions {
+  readonly budget: number;
+  readonly stages: readonly OrderStage[];
+  readonly goal?: Goal | undefined;
+  readonly start?: Selection | undefined;
+  readonly lazy?: boolean | undefined;
+  readonly kits?: readonly BuyKit[] | undefined;
+}
+
+### ./plan#OrderStage
+export interface OrderStage {
+  readonly name: string;
+  readonly value: (units: Selection) => readonly number[];
+}
+
+### ./plan#OrderStageResult
+export interface OrderStageResult {
+  readonly name: string;
+  readonly method: "greedy" | "single";
+  readonly before: readonly number[];
+  readonly after: readonly number[];
+  readonly spent: number;
+  readonly stop: GreedyStop;
+  readonly evaluations: number;
+}
+
+### ./plan#PLAN_EVALUATIONS
 export declare const PLAN_EVALUATIONS = 2e3;
 
-### build/plan.d.ts#PLAN_FORMAT
+### ./plan#PLAN_FORMAT
 export declare const PLAN_FORMAT = "buy-plan/1";
 
-### build/plan.d.ts#PlanOptions
+### ./plan#PlanOptions
 export interface PlanOptions {
   readonly evaluations?: number | undefined;
   readonly seed?: number | string | undefined;
   readonly population?: number | undefined;
 }
 
-### build/plan.d.ts#SLOT_FIELDS
+### ./plan#ProductWant
+export interface ProductWant {
+  readonly product: string;
+  readonly want: PartWant;
+  readonly max?: number | undefined;
+}
+
+### ./plan#SLOT_FIELDS
 export declare const SLOT_FIELDS: readonly ["slot", "part", "count", "cost"];
 
-### build/plan.d.ts#SlotCount
+### ./plan#SlotCount
 export interface SlotCount {
   readonly min: number;
   readonly max: number;
 }
 
-### build/plan.d.ts#UnpricedPart
+### ./plan#UnpricedPart
 export interface UnpricedPart {
   readonly slot: string;
   readonly part: string;
   readonly why: string;
 }
 
-### build/plan.d.ts#buyNeedSchema
+### ./plan#buyCandidates
+export declare function buyCandidates(wants: readonly ProductWant[], observations: readonly Observation[], options: CandidateOptions): BuyCandidates;
+
+### ./plan#buyNeedSchema
 export declare const buyNeedSchema: z.ZodType<BuyNeed>;
 
-### build/plan.d.ts#needProblems
+### ./plan#needProblems
 export declare function needProblems(need: BuyNeed): string[];
 
-### build/plan.d.ts#planBuys
+### ./plan#orderBuys
+export declare function orderBuys(candidates: readonly BuyCandidate[], options: OrderOptions): BuyOrder;
+
+### ./plan#planBuys
 export declare function planBuys(need: BuyNeed, observations: readonly Observation[], options?: PlanOptions): BuyPlan;
 
-### build/supplies-entry.d.ts#AverageJoin
+### ./supplies#AverageJoin
 interface AverageJoin {
   readonly read: true;
   readonly source: string;
@@ -1121,20 +1121,20 @@ interface AverageJoin {
   readonly per: CitedAmount;
 }
 
-### build/supplies-entry.d.ts#BoilTemperature
+### ./supplies#BoilTemperature
 interface BoilTemperature {
   readonly celsius: number;
   readonly fact: string;
 }
 
-### build/supplies-entry.d.ts#BuyListEnergy
+### ./supplies#BuyListEnergy
 interface BuyListEnergy {
   readonly lines: readonly BuyListEnergyLine[];
   readonly read: boolean;
   readonly energy: Quantity;
 }
 
-### build/supplies-entry.d.ts#BuyListEnergyLine
+### ./supplies#BuyListEnergyLine
 type BuyListEnergyLine = {
   readonly product: string;
   readonly units: number;
@@ -1149,7 +1149,7 @@ type BuyListEnergyLine = {
   readonly why: string;
 };
 
-### build/supplies-entry.d.ts#CitedAmount
+### ./supplies#CitedAmount
 type CitedAmount = {
   readonly read: true;
   readonly amount: number;
@@ -1184,7 +1184,7 @@ type CitedAmount = {
   readonly scaled?: never;
 };
 
-### build/supplies-entry.d.ts#CitedRate
+### ./supplies#CitedRate
 interface CitedRate {
   readonly amount: number;
   readonly unit: string;
@@ -1195,7 +1195,7 @@ interface CitedRate {
   readonly fact: string;
 }
 
-### build/supplies-entry.d.ts#CitedSpan
+### ./supplies#CitedSpan
 interface CitedSpan {
   readonly low: number;
   readonly high: number;
@@ -1207,7 +1207,7 @@ interface CitedSpan {
   } | undefined;
 }
 
-### build/supplies-entry.d.ts#CookFacts
+### ./supplies#CookFacts
 interface CookFacts {
   readonly water?: CitedRate | undefined;
   readonly soak?: CitedRate | undefined;
@@ -1219,26 +1219,26 @@ interface CookFacts {
   readonly unsoakedWater?: CitedRate | undefined;
 }
 
-### build/supplies-entry.d.ts#DeviceFacts
+### ./supplies#DeviceFacts
 interface DeviceFacts {
   readonly need: string;
   readonly battery: string;
   readonly run: CitedRate | NoRead;
 }
 
-### build/supplies-entry.d.ts#FOOD_PLANS
+### ./supplies#FOOD_PLANS
 export declare const FOOD_PLANS: readonly FoodPlan[];
 
-### build/supplies-entry.d.ts#FOOD_PLAN_GROUPS
+### ./supplies#FOOD_PLAN_GROUPS
 export declare const FOOD_PLAN_GROUPS: readonly ["child-1", "child-2-3", "child-4-5", "child-6-8", "child-9-11", "female-12-13", "female-14-19", "female-20-50", "female-51-70", "female-71-up", "male-12-13", "male-14-19", "male-20-50", "male-51-70", "male-71-up"];
 
-### build/supplies-entry.d.ts#FactorRange
+### ./supplies#FactorRange
 interface FactorRange {
   readonly low: number;
   readonly high: number;
 }
 
-### build/supplies-entry.d.ts#FoodPlan
+### ./supplies#FoodPlan
 interface FoodPlan {
   readonly id: string;
   readonly title: string;
@@ -1250,7 +1250,7 @@ interface FoodPlan {
   readonly sizes: readonly FoodPlanSize[];
 }
 
-### build/supplies-entry.d.ts#FoodPlanCheck
+### ./supplies#FoodPlanCheck
 interface FoodPlanCheck {
   readonly plan: Quantity;
   readonly cost: Quantity;
@@ -1258,28 +1258,28 @@ interface FoodPlanCheck {
   readonly above: boolean;
 }
 
-### build/supplies-entry.d.ts#FoodPlanGroup
+### ./supplies#FoodPlanGroup
 type FoodPlanGroup = (typeof FOOD_PLAN_GROUPS)[number];
 
-### build/supplies-entry.d.ts#FoodPlanMember
+### ./supplies#FoodPlanMember
 interface FoodPlanMember {
   readonly group: FoodPlanGroup;
   readonly count: number;
 }
 
-### build/supplies-entry.d.ts#FoodPlanSize
+### ./supplies#FoodPlanSize
 interface FoodPlanSize {
   readonly from: number;
   readonly to?: number | undefined;
   readonly change: number;
 }
 
-### build/supplies-entry.d.ts#FuelEnergy
+### ./supplies#FuelEnergy
 interface FuelEnergy extends CitedRate {
   readonly heating: HeatingValue;
 }
 
-### build/supplies-entry.d.ts#GiftOf
+### ./supplies#GiftOf
 type GiftOf = {
   readonly resource: string;
   readonly read: true;
@@ -1291,56 +1291,56 @@ type GiftOf = {
   readonly why: string;
 };
 
-### build/supplies-entry.d.ts#HEATING_VALUES
+### ./supplies#HEATING_VALUES
 export declare const HEATING_VALUES: readonly ["higher", "lower"];
 
-### build/supplies-entry.d.ts#HeatingValue
+### ./supplies#HeatingValue
 type HeatingValue = (typeof HEATING_VALUES)[number];
 
-### build/supplies-entry.d.ts#NoRead
+### ./supplies#NoRead
 interface NoRead {
   readonly read: false;
   readonly why: string;
 }
 
-### build/supplies-entry.d.ts#OpenedFacts
+### ./supplies#OpenedFacts
 interface OpenedFacts {
   readonly container: CitedAmount | NoRead;
   readonly noCold: string;
 }
 
-### build/supplies-entry.d.ts#QuickSoak
+### ./supplies#QuickSoak
 interface QuickSoak extends CitedRate {
   readonly boil: CitedSpan;
   readonly stand?: CitedSpan | undefined;
 }
 
-### build/supplies-entry.d.ts#RATE_BOUNDS
+### ./supplies#RATE_BOUNDS
 export declare const RATE_BOUNDS: readonly ["least", "most"];
 
-### build/supplies-entry.d.ts#RateBound
+### ./supplies#RateBound
 type RateBound = (typeof RATE_BOUNDS)[number];
 
-### build/supplies-entry.d.ts#RawUse
+### ./supplies#RawUse
 interface RawUse {
   readonly read: true;
   readonly eaten: boolean;
   readonly fact: string;
 }
 
-### build/supplies-entry.d.ts#SUPPLY_CATALOG
+### ./supplies#SUPPLY_CATALOG
 export declare const SUPPLY_CATALOG: SupplyCatalog;
 
-### build/supplies-entry.d.ts#SUPPLY_CODES
+### ./supplies#SUPPLY_CODES
 export declare const SUPPLY_CODES: readonly ["supplies-format", "supplies-twice", "supplies-kind", "supplies-resource", "supplies-fact", "supplies-basis", "supplies-amount", "supplies-unit", "supplies-shelf", "supplies-unused", "supplies-no-read", "supplies-no-reason", "supplies-energy", "supplies-cook-profile", "supplies-food-energy"];
 
-### build/supplies-entry.d.ts#SUPPLY_FORMAT
+### ./supplies#SUPPLY_FORMAT
 export declare const SUPPLY_FORMAT = "supply-catalog/1";
 
-### build/supplies-entry.d.ts#SUPPLY_KINDS
+### ./supplies#SUPPLY_KINDS
 export declare const SUPPLY_KINDS: readonly ["water", "food", "power", "light", "heat", "first-aid", "communication", "protection"];
 
-### build/supplies-entry.d.ts#ScaledReason
+### ./supplies#ScaledReason
 interface ScaledReason {
   readonly rate: {
     readonly amount: number;
@@ -1372,13 +1372,13 @@ interface ScaledReason {
   };
 }
 
-### build/supplies-entry.d.ts#ShelfLife
+### ./supplies#ShelfLife
 type ShelfLife = CitedAmount | {
   readonly read: true;
   readonly foodKeeper: number;
 } | NoRead;
 
-### build/supplies-entry.d.ts#StoveFactor
+### ./supplies#StoveFactor
 interface StoveFactor {
   readonly factor: number;
   readonly bound?: RateBound | undefined;
@@ -1386,7 +1386,7 @@ interface StoveFactor {
   readonly fact: string;
 }
 
-### build/supplies-entry.d.ts#StoveFacts
+### ./supplies#StoveFacts
 interface StoveFacts {
   readonly fuel: string;
   readonly rate?: StoveRate | undefined;
@@ -1395,30 +1395,30 @@ interface StoveFacts {
   readonly heating?: HeatingValue | undefined;
 }
 
-### build/supplies-entry.d.ts#StoveRate
+### ./supplies#StoveRate
 interface StoveRate extends CitedRate {
   readonly bound?: RateBound | undefined;
 }
 
-### build/supplies-entry.d.ts#StoveYield
+### ./supplies#StoveYield
 interface StoveYield extends StoveRate {
   readonly start?: BoilTemperature | undefined;
   readonly end?: BoilTemperature | undefined;
 }
 
-### build/supplies-entry.d.ts#SupplyCandidate
+### ./supplies#SupplyCandidate
 interface SupplyCandidate extends BuyCandidate {
   readonly basis: "offer" | "average";
 }
 
-### build/supplies-entry.d.ts#SupplyCandidateOptions
+### ./supplies#SupplyCandidateOptions
 interface SupplyCandidateOptions extends CandidateOptions {
   readonly max: (product: SupplyProduct) => number;
   readonly averages?: readonly AveragePrice[] | undefined;
   readonly since?: string | undefined;
 }
 
-### build/supplies-entry.d.ts#SupplyCandidates
+### ./supplies#SupplyCandidates
 interface SupplyCandidates {
   readonly currency: string;
   readonly candidates: readonly SupplyCandidate[];
@@ -1428,7 +1428,7 @@ interface SupplyCandidates {
   }[];
 }
 
-### build/supplies-entry.d.ts#SupplyCatalog
+### ./supplies#SupplyCatalog
 interface SupplyCatalog {
   readonly format: typeof SUPPLY_FORMAT;
   readonly sources: readonly Source[];
@@ -1437,27 +1437,27 @@ interface SupplyCatalog {
   readonly products: readonly SupplyProduct[];
 }
 
-### build/supplies-entry.d.ts#SupplyCode
+### ./supplies#SupplyCode
 type SupplyCode = (typeof SUPPLY_CODES)[number];
 
-### build/supplies-entry.d.ts#SupplyFinding
+### ./supplies#SupplyFinding
 type SupplyFinding = Finding<SupplyCode | FindingCode, "source" | "unit" | "resource" | "product">;
 
-### build/supplies-entry.d.ts#SupplyGateOptions
+### ./supplies#SupplyGateOptions
 interface SupplyGateOptions extends GateOptions {
   readonly foodKeeper?: ReadonlySet<number> | readonly number[] | undefined;
 }
 
-### build/supplies-entry.d.ts#SupplyGift
+### ./supplies#SupplyGift
 interface SupplyGift {
   readonly resource: string;
   readonly amount: CitedAmount | NoRead;
 }
 
-### build/supplies-entry.d.ts#SupplyKind
+### ./supplies#SupplyKind
 type SupplyKind = (typeof SUPPLY_KINDS)[number];
 
-### build/supplies-entry.d.ts#SupplyPrice
+### ./supplies#SupplyPrice
 type SupplyPrice = {
   readonly product: string;
   readonly read: true;
@@ -1470,7 +1470,7 @@ type SupplyPrice = {
   readonly why: string;
 };
 
-### build/supplies-entry.d.ts#SupplyProduct
+### ./supplies#SupplyProduct
 interface SupplyProduct {
   readonly id: string;
   readonly title: string;
@@ -1492,7 +1492,7 @@ interface SupplyProduct {
   readonly opened?: OpenedFacts | undefined;
 }
 
-### build/supplies-entry.d.ts#SupplyResource
+### ./supplies#SupplyResource
 interface SupplyResource {
   readonly code: string;
   readonly unit: string;
@@ -1504,55 +1504,55 @@ interface SupplyResource {
   readonly raw?: RawUse | NoRead | undefined;
 }
 
-### build/supplies-entry.d.ts#averageSupplyPrices
+### ./supplies#averageSupplyPrices
 export declare function averageSupplyPrices(catalog: SupplyCatalog, prices: readonly AveragePrice[], options?: {
   readonly since?: string | undefined;
 }): SupplyPrice[];
 
-### build/supplies-entry.d.ts#buyListEnergy
+### ./supplies#buyListEnergy
 export declare function buyListEnergy(catalog: SupplyCatalog, units: Readonly<Record<string, number>>): BuyListEnergy;
 
-### build/supplies-entry.d.ts#checkSupplies
+### ./supplies#checkSupplies
 export declare function checkSupplies(catalog: SupplyCatalog, options?: SupplyGateOptions): SupplyFinding[];
 
-### build/supplies-entry.d.ts#cookTimeMass
+### ./supplies#cookTimeMass
 export declare function cookTimeMass(time: CitedSpan): Quantity | undefined;
 
-### build/supplies-entry.d.ts#cookWater
+### ./supplies#cookWater
 export declare function cookWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;
 
-### build/supplies-entry.d.ts#eatenRaw
+### ./supplies#eatenRaw
 export declare function eatenRaw(resource: SupplyResource): boolean | undefined;
 
-### build/supplies-entry.d.ts#foodEnergyPerMass
+### ./supplies#foodEnergyPerMass
 export declare function foodEnergyPerMass(resource: SupplyResource): Quantity | undefined;
 
-### build/supplies-entry.d.ts#foodPlanCheck
+### ./supplies#foodPlanCheck
 export declare function foodPlanCheck(cost: Quantity, plan: FoodPlan, members: readonly FoodPlanMember[], days: number): FoodPlanCheck;
 
-### build/supplies-entry.d.ts#foodPlanCost
+### ./supplies#foodPlanCost
 export declare function foodPlanCost(plan: FoodPlan, members: readonly FoodPlanMember[], days: number): Quantity;
 
-### build/supplies-entry.d.ts#fuelEnergyPerMass
+### ./supplies#fuelEnergyPerMass
 export declare function fuelEnergyPerMass(resource: SupplyResource): Quantity | undefined;
 
-### build/supplies-entry.d.ts#giftsOf
+### ./supplies#giftsOf
 export declare function giftsOf(catalog: SupplyCatalog, id: string, units: number): GiftOf[];
 
-### build/supplies-entry.d.ts#kitMax
+### ./supplies#kitMax
 export declare function kitMax(people: number): (product: SupplyProduct) => number;
 
-### build/supplies-entry.d.ts#quickSoakWater
+### ./supplies#quickSoakWater
 export declare function quickSoakWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;
 
-### build/supplies-entry.d.ts#soakWater
+### ./supplies#soakWater
 export declare function soakWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;
 
-### build/supplies-entry.d.ts#supplyCandidates
+### ./supplies#supplyCandidates
 export declare function supplyCandidates(catalog: SupplyCatalog, observations: readonly Observation[], options: SupplyCandidateOptions): SupplyCandidates;
 
-### build/supplies-entry.d.ts#supplyWants
+### ./supplies#supplyWants
 export declare function supplyWants(catalog: SupplyCatalog, max?: (product: SupplyProduct) => number): ProductWant[];
 
-### build/supplies-entry.d.ts#unsoakedCookWater
+### ./supplies#unsoakedCookWater
 export declare function unsoakedCookWater(product: Pick<SupplyProduct, "cook">): Quantity | undefined;
