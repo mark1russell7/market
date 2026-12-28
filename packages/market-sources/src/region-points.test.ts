@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   divisionsOf,
@@ -103,12 +103,12 @@ describe("placeRegions (AL-201)", () => {
     expect(result.placed).toEqual([{ key: "p/area", lat: 11, lon: 21, geonameId: "2", city: "Alpha" }]);
   });
 
-  it("gives each region one result, and each point is the point of a city of the country of the region", () => {
+  it("gives each region one result, and each point is the point of a city of the country of the region", async () => {
     const arbitrary = fc.array(
       fc.record({ country: fc.constantFrom("XA", "XB"), name: fc.constantFrom("Alpha", "Beta", "Gamma", "Delta"), admin1: fc.option(fc.constantFrom("01", "02", "09"), { nil: undefined }) }),
       { maxLength: 12 },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(arbitrary, (list) => {
         const places = list.map((item, index) => ({ key: `p/${String(index)}`, ...item }));
         const result = placeRegions(places, cities, divisionsOf([{ country: "XA", code: "09", name: "Beta" }]), {});

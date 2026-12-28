@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { KROGER_LOCATION, krogerLocationDetails, krogerLocationRecord, krogerLocationSearch, mutated } from "../test/fixtures.ts";
 import { checkKrogerLocation } from "./kroger.ts";
@@ -96,11 +96,11 @@ describe.each([
   { name: "parseKrogerLocation", parse: parseKrogerLocation, fixture: krogerLocationDetails },
   { name: "parseKrogerLocations", parse: parseKrogerLocations, fixture: krogerLocationSearch },
 ])("$name", ({ parse, fixture }) => {
-  it("never throws on a mutated answer, and gives only valid records", () => {
-    fc.assert(fc.property(mutated(fixture), (answer) => expectValid(parse(answer))), { numRuns: 300 });
+  it("never throws on a mutated answer, and gives only valid records", async () => {
+    await fc.assert(fc.property(mutated(fixture), (answer) => expectValid(parse(answer))), { numRuns: 300 });
   });
 
-  it("never throws on a random JSON value, and gives only valid records", () => {
-    fc.assert(fc.property(fc.jsonValue(), (answer) => expectValid(parse(answer))), { numRuns: 200 });
+  it("never throws on a random JSON value, and gives only valid records", async () => {
+    await fc.assert(fc.property(fc.jsonValue(), (answer) => expectValid(parse(answer))), { numRuns: 200 });
   });
 });
