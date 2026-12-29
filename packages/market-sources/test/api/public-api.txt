@@ -6,246 +6,246 @@
 
 ## . (build/index.d.ts): names
 
-AZURE_API_VERSION: build/index.d.ts#AZURE_API_VERSION
-AZURE_FILTER_FIELDS: build/index.d.ts#AZURE_FILTER_FIELDS
-AZURE_HOST: build/index.d.ts#AZURE_HOST
-AZURE_PACE_MS: build/index.d.ts#AZURE_PACE_MS
-AZURE_PAGE_LIMIT: build/index.d.ts#AZURE_PAGE_LIMIT
-AZURE_PLACE_COUNTRIES: build/index.d.ts#AZURE_PLACE_COUNTRIES
-AZURE_PRICES_URL: build/index.d.ts#AZURE_PRICES_URL
-AZURE_PROVIDER: build/index.d.ts#AZURE_PROVIDER
-AZURE_REGIONS_SOURCE: build/index.d.ts#AZURE_REGIONS_SOURCE
-AZURE_REGION_TABLE: build/index.d.ts#AZURE_REGION_TABLE
-AZURE_SOURCE: build/index.d.ts#AZURE_SOURCE
-AZURE_TERMS: build/index.d.ts#AZURE_TERMS
-AZURE_VM_SIZES_SOURCE: build/index.d.ts#AZURE_VM_SIZES_SOURCE
-AZURE_VM_SIZE_TABLE: build/index.d.ts#AZURE_VM_SIZE_TABLE
+AZURE_API_VERSION: .#AZURE_API_VERSION
+AZURE_FILTER_FIELDS: .#AZURE_FILTER_FIELDS
+AZURE_HOST: .#AZURE_HOST
+AZURE_PACE_MS: .#AZURE_PACE_MS
+AZURE_PAGE_LIMIT: .#AZURE_PAGE_LIMIT
+AZURE_PLACE_COUNTRIES: .#AZURE_PLACE_COUNTRIES
+AZURE_PRICES_URL: .#AZURE_PRICES_URL
+AZURE_PROVIDER: .#AZURE_PROVIDER
+AZURE_REGIONS_SOURCE: .#AZURE_REGIONS_SOURCE
+AZURE_REGION_TABLE: .#AZURE_REGION_TABLE
+AZURE_SOURCE: .#AZURE_SOURCE
+AZURE_TERMS: .#AZURE_TERMS
+AZURE_VM_SIZES_SOURCE: .#AZURE_VM_SIZES_SOURCE
+AZURE_VM_SIZE_TABLE: .#AZURE_VM_SIZE_TABLE
 ApiError: polite-crawler/api#ApiError (external)
 type ApiScheduler: polite-crawler/api#ApiScheduler (external)
-type AverageParseResult: build/index.d.ts#AverageParseResult
-type AzureClient: build/index.d.ts#AzureClient
-type AzureClientOptions: build/index.d.ts#AzureClientOptions
-type AzureFilter: build/index.d.ts#AzureFilter
-type AzureFilterField: build/index.d.ts#AzureFilterField
-type AzureReadOptions: build/index.d.ts#AzureReadOptions
-type AzureRegion: build/index.d.ts#AzureRegion
-type AzureRegionsResult: build/index.d.ts#AzureRegionsResult
-type AzureRegionsSource: build/index.d.ts#AzureRegionsSource
-type AzureSizeTablesResult: build/index.d.ts#AzureSizeTablesResult
-type AzureUnit: build/index.d.ts#AzureUnit
-type AzureVmSize: build/index.d.ts#AzureVmSize
-type AzureVmSizesSource: build/index.d.ts#AzureVmSizesSource
-BEST_BUY_HOST: build/index.d.ts#BEST_BUY_HOST
-BEST_BUY_PACE_MS: build/index.d.ts#BEST_BUY_PACE_MS
-BEST_BUY_PAGE_LIMIT: build/index.d.ts#BEST_BUY_PAGE_LIMIT
-BEST_BUY_QUOTA: build/index.d.ts#BEST_BUY_QUOTA
-BEST_BUY_QUOTA_KEY: build/index.d.ts#BEST_BUY_QUOTA_KEY
-BEST_BUY_SOURCE: build/index.d.ts#BEST_BUY_SOURCE
-BEST_BUY_TERMS: build/index.d.ts#BEST_BUY_TERMS
-BLS_API_URL: build/index.d.ts#BLS_API_URL
-BLS_HOST: build/index.d.ts#BLS_HOST
-BLS_PACE_MS: build/index.d.ts#BLS_PACE_MS
-BLS_QUOTA: build/index.d.ts#BLS_QUOTA
-BLS_QUOTA_KEY: build/index.d.ts#BLS_QUOTA_KEY
-BLS_SERIES_LIMIT: build/index.d.ts#BLS_SERIES_LIMIT
-BLS_SOURCE: build/index.d.ts#BLS_SOURCE
-BLS_STAPLES: build/index.d.ts#BLS_STAPLES
-BLS_STATEMENT: build/index.d.ts#BLS_STATEMENT
-BLS_TERMS: build/index.d.ts#BLS_TERMS
-BLS_YEAR_LIMIT: build/index.d.ts#BLS_YEAR_LIMIT
-type BestBuyClient: build/index.d.ts#BestBuyClient
-type BestBuyClientOptions: build/index.d.ts#BestBuyClientOptions
-type BlsClient: build/index.d.ts#BlsClient
-type BlsClientOptions: build/index.d.ts#BlsClientOptions
-type BlsSeries: build/index.d.ts#BlsSeries
-DIGIKEY_HOST: build/index.d.ts#DIGIKEY_HOST
-DIGIKEY_PACE_MS: build/index.d.ts#DIGIKEY_PACE_MS
-DIGIKEY_QUOTA: build/index.d.ts#DIGIKEY_QUOTA
-DIGIKEY_QUOTA_KEY: build/index.d.ts#DIGIKEY_QUOTA_KEY
-DIGIKEY_SANDBOX_HOST: build/index.d.ts#DIGIKEY_SANDBOX_HOST
-DIGIKEY_SEARCH_LIMIT: build/index.d.ts#DIGIKEY_SEARCH_LIMIT
-DIGIKEY_SELLER: build/index.d.ts#DIGIKEY_SELLER
-DIGIKEY_SOURCE: build/index.d.ts#DIGIKEY_SOURCE
-DIGIKEY_TERMS: build/index.d.ts#DIGIKEY_TERMS
-DIGIKEY_US: build/index.d.ts#DIGIKEY_US
-type DigiKeyClient: build/index.d.ts#DigiKeyClient
-type DigiKeyClientOptions: build/index.d.ts#DigiKeyClientOptions
-type DigiKeyLocale: build/index.d.ts#DigiKeyLocale
-EBAY_HOST: build/index.d.ts#EBAY_HOST
-EBAY_PACE_MS: build/index.d.ts#EBAY_PACE_MS
-EBAY_QUOTA: build/index.d.ts#EBAY_QUOTA
-EBAY_QUOTA_KEY: build/index.d.ts#EBAY_QUOTA_KEY
-EBAY_SANDBOX_HOST: build/index.d.ts#EBAY_SANDBOX_HOST
-EBAY_SCOPE: build/index.d.ts#EBAY_SCOPE
-EBAY_SEARCH_LIMIT: build/index.d.ts#EBAY_SEARCH_LIMIT
-EBAY_SOURCE: build/index.d.ts#EBAY_SOURCE
-EBAY_TERMS: build/index.d.ts#EBAY_TERMS
-EBAY_US: build/index.d.ts#EBAY_US
-type EbayClient: build/index.d.ts#EbayClient
-type EbayClientOptions: build/index.d.ts#EbayClientOptions
+type AverageParseResult: .#AverageParseResult
+type AzureClient: .#AzureClient
+type AzureClientOptions: .#AzureClientOptions
+type AzureFilter: .#AzureFilter
+type AzureFilterField: .#AzureFilterField
+type AzureReadOptions: .#AzureReadOptions
+type AzureRegion: .#AzureRegion
+type AzureRegionsResult: .#AzureRegionsResult
+type AzureRegionsSource: .#AzureRegionsSource
+type AzureSizeTablesResult: .#AzureSizeTablesResult
+type AzureUnit: .#AzureUnit
+type AzureVmSize: .#AzureVmSize
+type AzureVmSizesSource: .#AzureVmSizesSource
+BEST_BUY_HOST: .#BEST_BUY_HOST
+BEST_BUY_PACE_MS: .#BEST_BUY_PACE_MS
+BEST_BUY_PAGE_LIMIT: .#BEST_BUY_PAGE_LIMIT
+BEST_BUY_QUOTA: .#BEST_BUY_QUOTA
+BEST_BUY_QUOTA_KEY: .#BEST_BUY_QUOTA_KEY
+BEST_BUY_SOURCE: .#BEST_BUY_SOURCE
+BEST_BUY_TERMS: .#BEST_BUY_TERMS
+BLS_API_URL: .#BLS_API_URL
+BLS_HOST: .#BLS_HOST
+BLS_PACE_MS: .#BLS_PACE_MS
+BLS_QUOTA: .#BLS_QUOTA
+BLS_QUOTA_KEY: .#BLS_QUOTA_KEY
+BLS_SERIES_LIMIT: .#BLS_SERIES_LIMIT
+BLS_SOURCE: .#BLS_SOURCE
+BLS_STAPLES: .#BLS_STAPLES
+BLS_STATEMENT: .#BLS_STATEMENT
+BLS_TERMS: .#BLS_TERMS
+BLS_YEAR_LIMIT: .#BLS_YEAR_LIMIT
+type BestBuyClient: .#BestBuyClient
+type BestBuyClientOptions: .#BestBuyClientOptions
+type BlsClient: .#BlsClient
+type BlsClientOptions: .#BlsClientOptions
+type BlsSeries: .#BlsSeries
+DIGIKEY_HOST: .#DIGIKEY_HOST
+DIGIKEY_PACE_MS: .#DIGIKEY_PACE_MS
+DIGIKEY_QUOTA: .#DIGIKEY_QUOTA
+DIGIKEY_QUOTA_KEY: .#DIGIKEY_QUOTA_KEY
+DIGIKEY_SANDBOX_HOST: .#DIGIKEY_SANDBOX_HOST
+DIGIKEY_SEARCH_LIMIT: .#DIGIKEY_SEARCH_LIMIT
+DIGIKEY_SELLER: .#DIGIKEY_SELLER
+DIGIKEY_SOURCE: .#DIGIKEY_SOURCE
+DIGIKEY_TERMS: .#DIGIKEY_TERMS
+DIGIKEY_US: .#DIGIKEY_US
+type DigiKeyClient: .#DigiKeyClient
+type DigiKeyClientOptions: .#DigiKeyClientOptions
+type DigiKeyLocale: .#DigiKeyLocale
+EBAY_HOST: .#EBAY_HOST
+EBAY_PACE_MS: .#EBAY_PACE_MS
+EBAY_QUOTA: .#EBAY_QUOTA
+EBAY_QUOTA_KEY: .#EBAY_QUOTA_KEY
+EBAY_SANDBOX_HOST: .#EBAY_SANDBOX_HOST
+EBAY_SCOPE: .#EBAY_SCOPE
+EBAY_SEARCH_LIMIT: .#EBAY_SEARCH_LIMIT
+EBAY_SOURCE: .#EBAY_SOURCE
+EBAY_TERMS: .#EBAY_TERMS
+EBAY_US: .#EBAY_US
+type EbayClient: .#EbayClient
+type EbayClientOptions: .#EbayClientOptions
 type Exchange: polite-crawler/api#Exchange (external)
-type GeoNamesCity: build/index.d.ts#GeoNamesCity
-KROGER_HOST: build/index.d.ts#KROGER_HOST
-KROGER_LOCATIONS_QUOTA: build/index.d.ts#KROGER_LOCATIONS_QUOTA
-KROGER_LOCATIONS_QUOTA_KEY: build/index.d.ts#KROGER_LOCATIONS_QUOTA_KEY
-KROGER_LOCATION_LIMIT: build/index.d.ts#KROGER_LOCATION_LIMIT
-KROGER_PACE_MS: build/index.d.ts#KROGER_PACE_MS
-KROGER_QUOTA: build/index.d.ts#KROGER_QUOTA
-KROGER_QUOTA_KEY: build/index.d.ts#KROGER_QUOTA_KEY
-KROGER_RADIUS_LIMIT: build/index.d.ts#KROGER_RADIUS_LIMIT
-KROGER_SANDBOX_HOST: build/index.d.ts#KROGER_SANDBOX_HOST
-KROGER_SCOPE: build/index.d.ts#KROGER_SCOPE
-KROGER_SEARCH_LIMIT: build/index.d.ts#KROGER_SEARCH_LIMIT
-KROGER_SOURCE: build/index.d.ts#KROGER_SOURCE
-KROGER_START_LIMIT: build/index.d.ts#KROGER_START_LIMIT
-KROGER_TERMS: build/index.d.ts#KROGER_TERMS
-type KrogerAddress: build/index.d.ts#KrogerAddress
-type KrogerClient: build/index.d.ts#KrogerClient
-type KrogerClientOptions: build/index.d.ts#KrogerClientOptions
-type KrogerLocation: build/index.d.ts#KrogerLocation
-type KrogerLocationClient: build/index.d.ts#KrogerLocationClient
-type KrogerLocationClientOptions: build/index.d.ts#KrogerLocationClientOptions
-type KrogerLocationsResult: build/index.d.ts#KrogerLocationsResult
-type KrogerNearOptions: build/index.d.ts#KrogerNearOptions
-type KrogerPlace: build/index.d.ts#KrogerPlace
-LINODE_PLANS: build/index.d.ts#LINODE_PLANS
-LINODE_SOURCE: build/index.d.ts#LINODE_SOURCE
-LINODE_TERMS: build/index.d.ts#LINODE_TERMS
+type GeoNamesCity: .#GeoNamesCity
+KROGER_HOST: .#KROGER_HOST
+KROGER_LOCATIONS_QUOTA: .#KROGER_LOCATIONS_QUOTA
+KROGER_LOCATIONS_QUOTA_KEY: .#KROGER_LOCATIONS_QUOTA_KEY
+KROGER_LOCATION_LIMIT: .#KROGER_LOCATION_LIMIT
+KROGER_PACE_MS: .#KROGER_PACE_MS
+KROGER_QUOTA: .#KROGER_QUOTA
+KROGER_QUOTA_KEY: .#KROGER_QUOTA_KEY
+KROGER_RADIUS_LIMIT: .#KROGER_RADIUS_LIMIT
+KROGER_SANDBOX_HOST: .#KROGER_SANDBOX_HOST
+KROGER_SCOPE: .#KROGER_SCOPE
+KROGER_SEARCH_LIMIT: .#KROGER_SEARCH_LIMIT
+KROGER_SOURCE: .#KROGER_SOURCE
+KROGER_START_LIMIT: .#KROGER_START_LIMIT
+KROGER_TERMS: .#KROGER_TERMS
+type KrogerAddress: .#KrogerAddress
+type KrogerClient: .#KrogerClient
+type KrogerClientOptions: .#KrogerClientOptions
+type KrogerLocation: .#KrogerLocation
+type KrogerLocationClient: .#KrogerLocationClient
+type KrogerLocationClientOptions: .#KrogerLocationClientOptions
+type KrogerLocationsResult: .#KrogerLocationsResult
+type KrogerNearOptions: .#KrogerNearOptions
+type KrogerPlace: .#KrogerPlace
+LINODE_PLANS: .#LINODE_PLANS
+LINODE_SOURCE: .#LINODE_SOURCE
+LINODE_TERMS: .#LINODE_TERMS
 type MeteredObservation: @mark1russell7/market#MeteredObservation (external)
-type MeteredParseResult: build/index.d.ts#MeteredParseResult
+type MeteredParseResult: .#MeteredParseResult
 type Observation: @mark1russell7/market#Observation (external)
-PLAN_METER: build/index.d.ts#PLAN_METER
-PLAN_PAGE_LIMIT: build/index.d.ts#PLAN_PAGE_LIMIT
-PLAN_PRICING_SPEC: build/index.d.ts#PLAN_PRICING_SPEC
-PLAN_PROVIDERS: build/index.d.ts#PLAN_PROVIDERS
+PLAN_METER: .#PLAN_METER
+PLAN_PAGE_LIMIT: .#PLAN_PAGE_LIMIT
+PLAN_PRICING_SPEC: .#PLAN_PRICING_SPEC
+PLAN_PROVIDERS: .#PLAN_PROVIDERS
 type Pace: polite-crawler/api#Pace (external)
-type ParseResult: build/index.d.ts#ParseResult
-type PlaceResult: build/index.d.ts#PlaceResult
-type PlacedRegion: build/index.d.ts#PlacedRegion
-type PlanAnswers: build/index.d.ts#PlanAnswers
-type PlanClient: build/index.d.ts#PlanClient
-type PlanClientOptions: build/index.d.ts#PlanClientOptions
-type PlanListRead: build/index.d.ts#PlanListRead
-type PlanNextPage: build/index.d.ts#PlanNextPage
-type PlanPaging: build/index.d.ts#PlanPaging
-type PlanPlaces: build/index.d.ts#PlanPlaces
-type PlanProvider: build/index.d.ts#PlanProvider
-type PlanProviderRead: build/index.d.ts#PlanProviderRead
-type PlanReadOptions: build/index.d.ts#PlanReadOptions
-type PlanRegionPrices: build/index.d.ts#PlanRegionPrices
-type PlanRegions: build/index.d.ts#PlanRegions
-type PlanSpec: build/index.d.ts#PlanSpec
-type PlanTerm: build/index.d.ts#PlanTerm
-REGION_ALIASES: build/index.d.ts#REGION_ALIASES
-REGION_POINTS_SOURCES: build/index.d.ts#REGION_POINTS_SOURCES
-REGION_POINT_TABLE: build/index.d.ts#REGION_POINT_TABLE
-type RegionAlias: build/index.d.ts#RegionAlias
-type RegionPlace: build/index.d.ts#RegionPlace
-type RegionPointsSource: build/index.d.ts#RegionPointsSource
+type ParseResult: .#ParseResult
+type PlaceResult: .#PlaceResult
+type PlacedRegion: .#PlacedRegion
+type PlanAnswers: .#PlanAnswers
+type PlanClient: .#PlanClient
+type PlanClientOptions: .#PlanClientOptions
+type PlanListRead: .#PlanListRead
+type PlanNextPage: .#PlanNextPage
+type PlanPaging: .#PlanPaging
+type PlanPlaces: .#PlanPlaces
+type PlanProvider: .#PlanProvider
+type PlanProviderRead: .#PlanProviderRead
+type PlanReadOptions: .#PlanReadOptions
+type PlanRegionPrices: .#PlanRegionPrices
+type PlanRegions: .#PlanRegions
+type PlanSpec: .#PlanSpec
+type PlanTerm: .#PlanTerm
+REGION_ALIASES: .#REGION_ALIASES
+REGION_POINTS_SOURCES: .#REGION_POINTS_SOURCES
+REGION_POINT_TABLE: .#REGION_POINT_TABLE
+type RegionAlias: .#RegionAlias
+type RegionPlace: .#RegionPlace
+type RegionPointsSource: .#RegionPointsSource
 type Reply: polite-crawler/api#Reply (external)
-SECRET_MARK: build/index.d.ts#SECRET_MARK
-SOURCE_TERMS: build/index.d.ts#SOURCE_TERMS
+SECRET_MARK: .#SECRET_MARK
+SOURCE_TERMS: .#SOURCE_TERMS
 type Signal: polite-crawler/api#Signal (external)
 type Transport: polite-crawler/api#Transport (external)
-VULTR_PLANS: build/index.d.ts#VULTR_PLANS
-VULTR_SOURCE: build/index.d.ts#VULTR_SOURCE
-VULTR_TERMS: build/index.d.ts#VULTR_TERMS
-azureNextPage: build/index.d.ts#azureNextPage
-azurePricesUrl: build/index.d.ts#azurePricesUrl
-azureRegion: build/index.d.ts#azureRegion
-azureRegionsDataText: build/index.d.ts#azureRegionsDataText
-azureUnit: build/index.d.ts#azureUnit
-azureVmOs: build/index.d.ts#azureVmOs
-azureVmSize: build/index.d.ts#azureVmSize
-bestBuyCondition: build/index.d.ts#bestBuyCondition
-blsRequest: build/index.d.ts#blsRequest
-checkKrogerLocation: build/index.d.ts#checkKrogerLocation
-createAzureClient: build/index.d.ts#createAzureClient
-createBestBuyClient: build/index.d.ts#createBestBuyClient
-createBlsClient: build/index.d.ts#createBlsClient
-createDigiKeyClient: build/index.d.ts#createDigiKeyClient
-createEbayClient: build/index.d.ts#createEbayClient
-createKrogerClient: build/index.d.ts#createKrogerClient
-createKrogerLocationClient: build/index.d.ts#createKrogerLocationClient
-createPlanClient: build/index.d.ts#createPlanClient
-divisionsOf: build/index.d.ts#divisionsOf
-ebayCondition: build/index.d.ts#ebayCondition
-isAzurePricesUrl: build/index.d.ts#isAzurePricesUrl
-krogerGtin: build/index.d.ts#krogerGtin
-linodePlace: build/index.d.ts#linodePlace
-parseAzureRegionsPage: build/index.d.ts#parseAzureRegionsPage
-parseAzureRetailPricePages: build/index.d.ts#parseAzureRetailPricePages
-parseAzureRetailPrices: build/index.d.ts#parseAzureRetailPrices
-parseAzureSizeTables: build/index.d.ts#parseAzureSizeTables
-parseBestBuyOpenBox: build/index.d.ts#parseBestBuyOpenBox
-parseBestBuyProduct: build/index.d.ts#parseBestBuyProduct
-parseBestBuyProducts: build/index.d.ts#parseBestBuyProducts
-parseBlsSeries: build/index.d.ts#parseBlsSeries
-parseDigiKeyKeywordSearch: build/index.d.ts#parseDigiKeyKeywordSearch
-parseDigiKeyProductDetails: build/index.d.ts#parseDigiKeyProductDetails
-parseEbayItem: build/index.d.ts#parseEbayItem
-parseEbaySearch: build/index.d.ts#parseEbaySearch
-parseGeoNamesCities: build/index.d.ts#parseGeoNamesCities
-parseKrogerLocation: build/index.d.ts#parseKrogerLocation
-parseKrogerLocations: build/index.d.ts#parseKrogerLocations
-parseKrogerProduct: build/index.d.ts#parseKrogerProduct
-parseKrogerProducts: build/index.d.ts#parseKrogerProducts
-parsePlanLists: build/index.d.ts#parsePlanLists
-parsePlanProvider: build/index.d.ts#parsePlanProvider
-placeKey: build/index.d.ts#placeKey
-placeRegions: build/index.d.ts#placeRegions
-planListUrl: build/index.d.ts#planListUrl
-planNextPage: build/index.d.ts#planNextPage
-planProviderSchema: build/index.d.ts#planProviderSchema
-redact: build/index.d.ts#redact
-regionPoint: build/index.d.ts#regionPoint
-regionPointsDataText: build/index.d.ts#regionPointsDataText
+VULTR_PLANS: .#VULTR_PLANS
+VULTR_SOURCE: .#VULTR_SOURCE
+VULTR_TERMS: .#VULTR_TERMS
+azureNextPage: .#azureNextPage
+azurePricesUrl: .#azurePricesUrl
+azureRegion: .#azureRegion
+azureRegionsDataText: .#azureRegionsDataText
+azureUnit: .#azureUnit
+azureVmOs: .#azureVmOs
+azureVmSize: .#azureVmSize
+bestBuyCondition: .#bestBuyCondition
+blsRequest: .#blsRequest
+checkKrogerLocation: .#checkKrogerLocation
+createAzureClient: .#createAzureClient
+createBestBuyClient: .#createBestBuyClient
+createBlsClient: .#createBlsClient
+createDigiKeyClient: .#createDigiKeyClient
+createEbayClient: .#createEbayClient
+createKrogerClient: .#createKrogerClient
+createKrogerLocationClient: .#createKrogerLocationClient
+createPlanClient: .#createPlanClient
+divisionsOf: .#divisionsOf
+ebayCondition: .#ebayCondition
+isAzurePricesUrl: .#isAzurePricesUrl
+krogerGtin: .#krogerGtin
+linodePlace: .#linodePlace
+parseAzureRegionsPage: .#parseAzureRegionsPage
+parseAzureRetailPricePages: .#parseAzureRetailPricePages
+parseAzureRetailPrices: .#parseAzureRetailPrices
+parseAzureSizeTables: .#parseAzureSizeTables
+parseBestBuyOpenBox: .#parseBestBuyOpenBox
+parseBestBuyProduct: .#parseBestBuyProduct
+parseBestBuyProducts: .#parseBestBuyProducts
+parseBlsSeries: .#parseBlsSeries
+parseDigiKeyKeywordSearch: .#parseDigiKeyKeywordSearch
+parseDigiKeyProductDetails: .#parseDigiKeyProductDetails
+parseEbayItem: .#parseEbayItem
+parseEbaySearch: .#parseEbaySearch
+parseGeoNamesCities: .#parseGeoNamesCities
+parseKrogerLocation: .#parseKrogerLocation
+parseKrogerLocations: .#parseKrogerLocations
+parseKrogerProduct: .#parseKrogerProduct
+parseKrogerProducts: .#parseKrogerProducts
+parsePlanLists: .#parsePlanLists
+parsePlanProvider: .#parsePlanProvider
+placeKey: .#placeKey
+placeRegions: .#placeRegions
+planListUrl: .#planListUrl
+planNextPage: .#planNextPage
+planProviderSchema: .#planProviderSchema
+redact: .#redact
+regionPoint: .#regionPoint
+regionPointsDataText: .#regionPointsDataText
 
 ## Declarations
 
-### build/index.d.ts#AZURE_API_VERSION
+### .#AZURE_API_VERSION
 export declare const AZURE_API_VERSION = "2023-01-01-preview";
 
-### build/index.d.ts#AZURE_FILTER_FIELDS
+### .#AZURE_FILTER_FIELDS
 export declare const AZURE_FILTER_FIELDS: readonly ["armRegionName", "location", "meterId", "meterName", "productId", "skuId", "productName", "skuName", "serviceName", "serviceId", "serviceFamily", "priceType", "armSkuName"];
 
-### build/index.d.ts#AZURE_HOST
+### .#AZURE_HOST
 export declare const AZURE_HOST = "prices.azure.com";
 
-### build/index.d.ts#AZURE_PACE_MS
+### .#AZURE_PACE_MS
 export declare const AZURE_PACE_MS = 6e3;
 
-### build/index.d.ts#AZURE_PAGE_LIMIT
+### .#AZURE_PAGE_LIMIT
 export declare const AZURE_PAGE_LIMIT = 10;
 
-### build/index.d.ts#AZURE_PLACE_COUNTRIES
+### .#AZURE_PLACE_COUNTRIES
 export declare const AZURE_PLACE_COUNTRIES: Readonly<Record<string, string>>;
 
-### build/index.d.ts#AZURE_PRICES_URL
+### .#AZURE_PRICES_URL
 export declare const AZURE_PRICES_URL = "https://prices.azure.com/api/retail/prices";
 
-### build/index.d.ts#AZURE_PROVIDER
+### .#AZURE_PROVIDER
 export declare const AZURE_PROVIDER = "azure";
 
-### build/index.d.ts#AZURE_REGIONS_SOURCE
+### .#AZURE_REGIONS_SOURCE
 export declare const AZURE_REGIONS_SOURCE: AzureRegionsSource;
 
-### build/index.d.ts#AZURE_REGION_TABLE
+### .#AZURE_REGION_TABLE
 export declare const AZURE_REGION_TABLE: Readonly<Record<string, readonly [country: string, place: string]>>;
 
-### build/index.d.ts#AZURE_SOURCE
+### .#AZURE_SOURCE
 export declare const AZURE_SOURCE = "azure";
 
-### build/index.d.ts#AZURE_TERMS
+### .#AZURE_TERMS
 export declare const AZURE_TERMS: SourceTerms;
 
-### build/index.d.ts#AZURE_VM_SIZES_SOURCE
+### .#AZURE_VM_SIZES_SOURCE
 export declare const AZURE_VM_SIZES_SOURCE: AzureVmSizesSource;
 
-### build/index.d.ts#AZURE_VM_SIZE_TABLE
+### .#AZURE_VM_SIZE_TABLE
 export declare const AZURE_VM_SIZE_TABLE: Readonly<Record<string, readonly [vcpu: number, memoryGiB: number]>>;
 
-### build/index.d.ts#AverageParseResult
+### .#AverageParseResult
 type AverageParseResult = {
   readonly ok: true;
   readonly prices: readonly AveragePrice[];
@@ -254,44 +254,44 @@ type AverageParseResult = {
   readonly threshold?: true | undefined;
 });
 
-### build/index.d.ts#AzureClient
+### .#AzureClient
 interface AzureClient<S extends Signal> {
   prices(filter: AzureFilter, options?: AzureReadOptions, signal?: S): Promise<MeteredParseResult>;
   more(next: string, pages?: number, signal?: S): Promise<MeteredParseResult>;
 }
 
-### build/index.d.ts#AzureClientOptions
+### .#AzureClientOptions
 interface AzureClientOptions<S extends Signal> {
   readonly transport: Transport<S>;
   readonly pace: Pace<S>;
 }
 
-### build/index.d.ts#AzureFilter
+### .#AzureFilter
 type AzureFilter = { readonly [Field in AzureFilterField]?: string; };
 
-### build/index.d.ts#AzureFilterField
+### .#AzureFilterField
 type AzureFilterField = (typeof AZURE_FILTER_FIELDS)[number];
 
-### build/index.d.ts#AzureReadOptions
+### .#AzureReadOptions
 interface AzureReadOptions {
   readonly pages?: number | undefined;
   readonly currency?: string | undefined;
 }
 
-### build/index.d.ts#AzureRegion
+### .#AzureRegion
 interface AzureRegion {
   readonly region: string;
   readonly country: string;
   readonly place: string;
 }
 
-### build/index.d.ts#AzureRegionsResult
+### .#AzureRegionsResult
 interface AzureRegionsResult {
   readonly regions: readonly AzureRegion[];
   readonly notes: readonly string[];
 }
 
-### build/index.d.ts#AzureRegionsSource
+### .#AzureRegionsSource
 interface AzureRegionsSource {
   readonly page: string;
   readonly read: string;
@@ -299,27 +299,27 @@ interface AzureRegionsSource {
   readonly attribution: string;
 }
 
-### build/index.d.ts#AzureSizeTablesResult
+### .#AzureSizeTablesResult
 interface AzureSizeTablesResult {
   readonly sizes: readonly AzureVmSize[];
   readonly includes: readonly string[];
   readonly notes: readonly string[];
 }
 
-### build/index.d.ts#AzureUnit
+### .#AzureUnit
 interface AzureUnit {
   readonly count: number;
   readonly unit: string;
 }
 
-### build/index.d.ts#AzureVmSize
+### .#AzureVmSize
 interface AzureVmSize {
   readonly sku: string;
   readonly vcpu: number;
   readonly memoryGiB: number;
 }
 
-### build/index.d.ts#AzureVmSizesSource
+### .#AzureVmSizesSource
 interface AzureVmSizesSource {
   readonly repository: string;
   readonly commit: string;
@@ -330,68 +330,68 @@ interface AzureVmSizesSource {
   readonly attribution: string;
 }
 
-### build/index.d.ts#BEST_BUY_HOST
+### .#BEST_BUY_HOST
 export declare const BEST_BUY_HOST = "api.bestbuy.com";
 
-### build/index.d.ts#BEST_BUY_PACE_MS
+### .#BEST_BUY_PACE_MS
 export declare const BEST_BUY_PACE_MS = 1e3;
 
-### build/index.d.ts#BEST_BUY_PAGE_LIMIT
+### .#BEST_BUY_PAGE_LIMIT
 export declare const BEST_BUY_PAGE_LIMIT = 100;
 
-### build/index.d.ts#BEST_BUY_QUOTA
+### .#BEST_BUY_QUOTA
 export declare const BEST_BUY_QUOTA: Quota;
 
-### build/index.d.ts#BEST_BUY_QUOTA_KEY
+### .#BEST_BUY_QUOTA_KEY
 export declare const BEST_BUY_QUOTA_KEY = "bestbuy:api-key";
 
-### build/index.d.ts#BEST_BUY_SOURCE
+### .#BEST_BUY_SOURCE
 export declare const BEST_BUY_SOURCE = "bestbuy";
 
-### build/index.d.ts#BEST_BUY_TERMS
+### .#BEST_BUY_TERMS
 export declare const BEST_BUY_TERMS: SourceTerms;
 
-### build/index.d.ts#BLS_API_URL
+### .#BLS_API_URL
 export declare const BLS_API_URL = "https://api.bls.gov/publicAPI/v1/timeseries/data/";
 
-### build/index.d.ts#BLS_HOST
+### .#BLS_HOST
 export declare const BLS_HOST = "api.bls.gov";
 
-### build/index.d.ts#BLS_PACE_MS
+### .#BLS_PACE_MS
 export declare const BLS_PACE_MS = 1e4;
 
-### build/index.d.ts#BLS_QUOTA
+### .#BLS_QUOTA
 export declare const BLS_QUOTA: Quota;
 
-### build/index.d.ts#BLS_QUOTA_KEY
+### .#BLS_QUOTA_KEY
 export declare const BLS_QUOTA_KEY = "bls:v1";
 
-### build/index.d.ts#BLS_SERIES_LIMIT
+### .#BLS_SERIES_LIMIT
 export declare const BLS_SERIES_LIMIT = 25;
 
-### build/index.d.ts#BLS_SOURCE
+### .#BLS_SOURCE
 export declare const BLS_SOURCE = "bls-ap";
 
-### build/index.d.ts#BLS_STAPLES
+### .#BLS_STAPLES
 export declare const BLS_STAPLES: readonly BlsSeries[];
 
-### build/index.d.ts#BLS_STATEMENT
+### .#BLS_STATEMENT
 export declare const BLS_STATEMENT = "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.";
 
-### build/index.d.ts#BLS_TERMS
+### .#BLS_TERMS
 export declare const BLS_TERMS: SourceTerms;
 
-### build/index.d.ts#BLS_YEAR_LIMIT
+### .#BLS_YEAR_LIMIT
 export declare const BLS_YEAR_LIMIT = 10;
 
-### build/index.d.ts#BestBuyClient
+### .#BestBuyClient
 interface BestBuyClient<S extends Signal> {
   product(sku: string, signal?: S): Promise<ParseResult>;
   search(words: string, pageSize?: number, signal?: S): Promise<ParseResult>;
   openBox(sku: string, signal?: S): Promise<ParseResult>;
 }
 
-### build/index.d.ts#BestBuyClientOptions
+### .#BestBuyClientOptions
 interface BestBuyClientOptions<S extends Signal> {
   readonly apiKey: string;
   readonly transport: Transport<S>;
@@ -399,7 +399,7 @@ interface BestBuyClientOptions<S extends Signal> {
   readonly quota?: QuotaGate | undefined;
 }
 
-### build/index.d.ts#BlsClient
+### .#BlsClient
 interface BlsClient<S extends Signal> {
   averages(series?: readonly BlsSeries[], years?: {
     readonly start: number;
@@ -407,14 +407,14 @@ interface BlsClient<S extends Signal> {
   }, signal?: S): Promise<AverageParseResult>;
 }
 
-### build/index.d.ts#BlsClientOptions
+### .#BlsClientOptions
 interface BlsClientOptions<S extends Signal> {
   readonly transport: Transport<S>;
   readonly pace: Pace<S>;
   readonly quota?: QuotaGate | undefined;
 }
 
-### build/index.d.ts#BlsSeries
+### .#BlsSeries
 interface BlsSeries {
   readonly series: string;
   readonly item: string;
@@ -422,43 +422,43 @@ interface BlsSeries {
   readonly unit: string;
 }
 
-### build/index.d.ts#DIGIKEY_HOST
+### .#DIGIKEY_HOST
 export declare const DIGIKEY_HOST = "api.digikey.com";
 
-### build/index.d.ts#DIGIKEY_PACE_MS
+### .#DIGIKEY_PACE_MS
 export declare const DIGIKEY_PACE_MS = 500;
 
-### build/index.d.ts#DIGIKEY_QUOTA
+### .#DIGIKEY_QUOTA
 export declare const DIGIKEY_QUOTA: Quota;
 
-### build/index.d.ts#DIGIKEY_QUOTA_KEY
+### .#DIGIKEY_QUOTA_KEY
 export declare const DIGIKEY_QUOTA_KEY = "digikey:product-information-v4";
 
-### build/index.d.ts#DIGIKEY_SANDBOX_HOST
+### .#DIGIKEY_SANDBOX_HOST
 export declare const DIGIKEY_SANDBOX_HOST = "sandbox-api.digikey.com";
 
-### build/index.d.ts#DIGIKEY_SEARCH_LIMIT
+### .#DIGIKEY_SEARCH_LIMIT
 export declare const DIGIKEY_SEARCH_LIMIT = 50;
 
-### build/index.d.ts#DIGIKEY_SELLER
+### .#DIGIKEY_SELLER
 export declare const DIGIKEY_SELLER = "Digi-Key";
 
-### build/index.d.ts#DIGIKEY_SOURCE
+### .#DIGIKEY_SOURCE
 export declare const DIGIKEY_SOURCE = "digikey";
 
-### build/index.d.ts#DIGIKEY_TERMS
+### .#DIGIKEY_TERMS
 export declare const DIGIKEY_TERMS: SourceTerms;
 
-### build/index.d.ts#DIGIKEY_US
+### .#DIGIKEY_US
 export declare const DIGIKEY_US: DigiKeyLocale;
 
-### build/index.d.ts#DigiKeyClient
+### .#DigiKeyClient
 interface DigiKeyClient<S extends Signal> {
   productDetails(productNumber: string, signal?: S): Promise<ParseResult>;
   keywordSearch(keywords: string, limit?: number, signal?: S): Promise<ParseResult>;
 }
 
-### build/index.d.ts#DigiKeyClientOptions
+### .#DigiKeyClientOptions
 interface DigiKeyClientOptions<S extends Signal> {
   readonly clientId: string;
   readonly clientSecret: string;
@@ -469,50 +469,50 @@ interface DigiKeyClientOptions<S extends Signal> {
   readonly quota?: QuotaGate | undefined;
 }
 
-### build/index.d.ts#DigiKeyLocale
+### .#DigiKeyLocale
 interface DigiKeyLocale {
   readonly site: string;
   readonly language: string;
   readonly currency: string;
 }
 
-### build/index.d.ts#EBAY_HOST
+### .#EBAY_HOST
 export declare const EBAY_HOST = "api.ebay.com";
 
-### build/index.d.ts#EBAY_PACE_MS
+### .#EBAY_PACE_MS
 export declare const EBAY_PACE_MS = 1e3;
 
-### build/index.d.ts#EBAY_QUOTA
+### .#EBAY_QUOTA
 export declare const EBAY_QUOTA: Quota;
 
-### build/index.d.ts#EBAY_QUOTA_KEY
+### .#EBAY_QUOTA_KEY
 export declare const EBAY_QUOTA_KEY = "ebay:browse";
 
-### build/index.d.ts#EBAY_SANDBOX_HOST
+### .#EBAY_SANDBOX_HOST
 export declare const EBAY_SANDBOX_HOST = "api.sandbox.ebay.com";
 
-### build/index.d.ts#EBAY_SCOPE
+### .#EBAY_SCOPE
 export declare const EBAY_SCOPE = "https://api.ebay.com/oauth/api_scope";
 
-### build/index.d.ts#EBAY_SEARCH_LIMIT
+### .#EBAY_SEARCH_LIMIT
 export declare const EBAY_SEARCH_LIMIT = 200;
 
-### build/index.d.ts#EBAY_SOURCE
+### .#EBAY_SOURCE
 export declare const EBAY_SOURCE = "ebay";
 
-### build/index.d.ts#EBAY_TERMS
+### .#EBAY_TERMS
 export declare const EBAY_TERMS: SourceTerms;
 
-### build/index.d.ts#EBAY_US
+### .#EBAY_US
 export declare const EBAY_US = "EBAY_US";
 
-### build/index.d.ts#EbayClient
+### .#EbayClient
 interface EbayClient<S extends Signal> {
   item(itemId: string, signal?: S): Promise<ParseResult>;
   search(words: string, limit?: number, signal?: S): Promise<ParseResult>;
 }
 
-### build/index.d.ts#EbayClientOptions
+### .#EbayClientOptions
 interface EbayClientOptions<S extends Signal> {
   readonly clientId: string;
   readonly clientSecret: string;
@@ -524,7 +524,7 @@ interface EbayClientOptions<S extends Signal> {
   readonly quota?: QuotaGate | undefined;
 }
 
-### build/index.d.ts#GeoNamesCity
+### .#GeoNamesCity
 interface GeoNamesCity {
   readonly geonameId: string;
   readonly name: string;
@@ -536,49 +536,49 @@ interface GeoNamesCity {
   readonly population: number;
 }
 
-### build/index.d.ts#KROGER_HOST
+### .#KROGER_HOST
 export declare const KROGER_HOST = "api.kroger.com";
 
-### build/index.d.ts#KROGER_LOCATIONS_QUOTA
+### .#KROGER_LOCATIONS_QUOTA
 export declare const KROGER_LOCATIONS_QUOTA: Quota;
 
-### build/index.d.ts#KROGER_LOCATIONS_QUOTA_KEY
+### .#KROGER_LOCATIONS_QUOTA_KEY
 export declare const KROGER_LOCATIONS_QUOTA_KEY = "kroger:locations";
 
-### build/index.d.ts#KROGER_LOCATION_LIMIT
+### .#KROGER_LOCATION_LIMIT
 export declare const KROGER_LOCATION_LIMIT = 200;
 
-### build/index.d.ts#KROGER_PACE_MS
+### .#KROGER_PACE_MS
 export declare const KROGER_PACE_MS = 1e3;
 
-### build/index.d.ts#KROGER_QUOTA
+### .#KROGER_QUOTA
 export declare const KROGER_QUOTA: Quota;
 
-### build/index.d.ts#KROGER_QUOTA_KEY
+### .#KROGER_QUOTA_KEY
 export declare const KROGER_QUOTA_KEY = "kroger:products";
 
-### build/index.d.ts#KROGER_RADIUS_LIMIT
+### .#KROGER_RADIUS_LIMIT
 export declare const KROGER_RADIUS_LIMIT = 100;
 
-### build/index.d.ts#KROGER_SANDBOX_HOST
+### .#KROGER_SANDBOX_HOST
 export declare const KROGER_SANDBOX_HOST = "api-ce.kroger.com";
 
-### build/index.d.ts#KROGER_SCOPE
+### .#KROGER_SCOPE
 export declare const KROGER_SCOPE = "product.compact";
 
-### build/index.d.ts#KROGER_SEARCH_LIMIT
+### .#KROGER_SEARCH_LIMIT
 export declare const KROGER_SEARCH_LIMIT = 50;
 
-### build/index.d.ts#KROGER_SOURCE
+### .#KROGER_SOURCE
 export declare const KROGER_SOURCE = "kroger";
 
-### build/index.d.ts#KROGER_START_LIMIT
+### .#KROGER_START_LIMIT
 export declare const KROGER_START_LIMIT = 250;
 
-### build/index.d.ts#KROGER_TERMS
+### .#KROGER_TERMS
 export declare const KROGER_TERMS: SourceTerms;
 
-### build/index.d.ts#KrogerAddress
+### .#KrogerAddress
 interface KrogerAddress {
   readonly line1: string;
   readonly line2: string | undefined;
@@ -587,13 +587,13 @@ interface KrogerAddress {
   readonly zipCode: string;
 }
 
-### build/index.d.ts#KrogerClient
+### .#KrogerClient
 interface KrogerClient<S extends Signal> {
   product(productId: string, signal?: S): Promise<ParseResult>;
   search(term: string, limit?: number, start?: number, signal?: S): Promise<ParseResult>;
 }
 
-### build/index.d.ts#KrogerClientOptions
+### .#KrogerClientOptions
 interface KrogerClientOptions<S extends Signal> {
   readonly clientId: string;
   readonly clientSecret: string;
@@ -605,7 +605,7 @@ interface KrogerClientOptions<S extends Signal> {
   readonly quota?: QuotaGate | undefined;
 }
 
-### build/index.d.ts#KrogerLocation
+### .#KrogerLocation
 interface KrogerLocation {
   readonly locationId: string;
   readonly chain: string | undefined;
@@ -618,13 +618,13 @@ interface KrogerLocation {
   readonly phone: string | undefined;
 }
 
-### build/index.d.ts#KrogerLocationClient
+### .#KrogerLocationClient
 interface KrogerLocationClient<S extends Signal> {
   near(place: KrogerPlace, options?: KrogerNearOptions, signal?: S): Promise<KrogerLocationsResult>;
   location(locationId: string, signal?: S): Promise<KrogerLocationsResult>;
 }
 
-### build/index.d.ts#KrogerLocationClientOptions
+### .#KrogerLocationClientOptions
 interface KrogerLocationClientOptions<S extends Signal> {
   readonly clientId: string;
   readonly clientSecret: string;
@@ -635,21 +635,21 @@ interface KrogerLocationClientOptions<S extends Signal> {
   readonly quota?: QuotaGate | undefined;
 }
 
-### build/index.d.ts#KrogerLocationsResult
+### .#KrogerLocationsResult
 type KrogerLocationsResult = {
   readonly ok: true;
   readonly locations: readonly KrogerLocation[];
   readonly notes: readonly string[];
 } | Refused;
 
-### build/index.d.ts#KrogerNearOptions
+### .#KrogerNearOptions
 interface KrogerNearOptions {
   readonly radiusMiles?: number | undefined;
   readonly limit?: number | undefined;
   readonly chain?: string | undefined;
 }
 
-### build/index.d.ts#KrogerPlace
+### .#KrogerPlace
 type KrogerPlace = {
   readonly zipCode: string;
 } | {
@@ -659,16 +659,16 @@ type KrogerPlace = {
   };
 };
 
-### build/index.d.ts#LINODE_PLANS
+### .#LINODE_PLANS
 export declare const LINODE_PLANS: PlanProvider;
 
-### build/index.d.ts#LINODE_SOURCE
+### .#LINODE_SOURCE
 export declare const LINODE_SOURCE = "linode";
 
-### build/index.d.ts#LINODE_TERMS
+### .#LINODE_TERMS
 export declare const LINODE_TERMS: SourceTerms;
 
-### build/index.d.ts#MeteredParseResult
+### .#MeteredParseResult
 type MeteredParseResult = {
   readonly ok: true;
   readonly observations: readonly MeteredObservation[];
@@ -676,19 +676,19 @@ type MeteredParseResult = {
   readonly next: string | null;
 } | Refused;
 
-### build/index.d.ts#PLAN_METER
+### .#PLAN_METER
 export declare const PLAN_METER = "compute";
 
-### build/index.d.ts#PLAN_PAGE_LIMIT
+### .#PLAN_PAGE_LIMIT
 export declare const PLAN_PAGE_LIMIT = 20;
 
-### build/index.d.ts#PLAN_PRICING_SPEC
+### .#PLAN_PRICING_SPEC
 export declare const PLAN_PRICING_SPEC = "pricing";
 
-### build/index.d.ts#PLAN_PROVIDERS
+### .#PLAN_PROVIDERS
 export declare const PLAN_PROVIDERS: readonly PlanProvider[];
 
-### build/index.d.ts#ParseResult
+### .#ParseResult
 type ParseResult = {
   readonly ok: true;
   readonly observations: readonly Observation[];
@@ -698,7 +698,7 @@ type ParseResult = {
   readonly problems: readonly string[];
 };
 
-### build/index.d.ts#PlaceResult
+### .#PlaceResult
 interface PlaceResult {
   readonly placed: readonly PlacedRegion[];
   readonly unplaced: readonly {
@@ -707,7 +707,7 @@ interface PlaceResult {
   }[];
 }
 
-### build/index.d.ts#PlacedRegion
+### .#PlacedRegion
 interface PlacedRegion {
   readonly key: string;
   readonly lat: number;
@@ -716,25 +716,25 @@ interface PlacedRegion {
   readonly city: string;
 }
 
-### build/index.d.ts#PlanAnswers
+### .#PlanAnswers
 interface PlanAnswers {
   readonly plans: readonly unknown[];
   readonly regions?: readonly unknown[] | undefined;
   readonly places?: readonly unknown[] | undefined;
 }
 
-### build/index.d.ts#PlanClient
+### .#PlanClient
 interface PlanClient<S extends Signal> {
   plans(provider: PlanProvider, options?: PlanReadOptions, signal?: S): Promise<MeteredParseResult>;
 }
 
-### build/index.d.ts#PlanClientOptions
+### .#PlanClientOptions
 interface PlanClientOptions<S extends Signal> {
   readonly transport: Transport<S>;
   readonly pace: Pace<S>;
 }
 
-### build/index.d.ts#PlanListRead
+### .#PlanListRead
 interface PlanListRead {
   readonly path: string;
   readonly query: Readonly<Record<string, string>>;
@@ -742,7 +742,7 @@ interface PlanListRead {
   readonly paging: PlanPaging;
 }
 
-### build/index.d.ts#PlanNextPage
+### .#PlanNextPage
 type PlanNextPage = {
   readonly kind: "next";
   readonly after: string;
@@ -753,7 +753,7 @@ type PlanNextPage = {
   readonly why: string;
 };
 
-### build/index.d.ts#PlanPaging
+### .#PlanPaging
 type PlanPaging = {
   readonly kind: "none";
 } | {
@@ -766,14 +766,14 @@ type PlanPaging = {
   readonly next: string;
 };
 
-### build/index.d.ts#PlanPlaces
+### .#PlanPlaces
 interface PlanPlaces {
   readonly read: PlanListRead;
   readonly id: string;
   readonly country: string;
 }
 
-### build/index.d.ts#PlanProvider
+### .#PlanProvider
 interface PlanProvider {
   readonly source: string;
   readonly provider: string;
@@ -792,7 +792,7 @@ interface PlanProvider {
   readonly specs: readonly PlanSpec[];
 }
 
-### build/index.d.ts#PlanProviderRead
+### .#PlanProviderRead
 type PlanProviderRead = {
   readonly ok: true;
   readonly provider: PlanProvider;
@@ -801,12 +801,12 @@ type PlanProviderRead = {
   readonly problems: readonly string[];
 };
 
-### build/index.d.ts#PlanReadOptions
+### .#PlanReadOptions
 interface PlanReadOptions {
   readonly pages?: number | undefined;
 }
 
-### build/index.d.ts#PlanRegionPrices
+### .#PlanRegionPrices
 type PlanRegionPrices = {
   readonly kind: "none";
 } | {
@@ -818,7 +818,7 @@ type PlanRegionPrices = {
   readonly id: string;
 };
 
-### build/index.d.ts#PlanRegions
+### .#PlanRegions
 type PlanRegions = {
   readonly kind: "field";
   readonly path: string;
@@ -830,14 +830,14 @@ type PlanRegions = {
   readonly available: string;
 };
 
-### build/index.d.ts#PlanSpec
+### .#PlanSpec
 interface PlanSpec {
   readonly name: string;
   readonly path: string;
   readonly unit?: string | undefined;
 }
 
-### build/index.d.ts#PlanTerm
+### .#PlanTerm
 interface PlanTerm {
   readonly key: string;
   readonly term: PriceTerm;
@@ -848,23 +848,23 @@ interface PlanTerm {
   readonly regionMonthly?: string | undefined;
 }
 
-### build/index.d.ts#REGION_ALIASES
+### .#REGION_ALIASES
 export declare const REGION_ALIASES: Readonly<Record<string, RegionAlias>>;
 
-### build/index.d.ts#REGION_POINTS_SOURCES
+### .#REGION_POINTS_SOURCES
 export declare const REGION_POINTS_SOURCES: readonly RegionPointsSource[];
 
-### build/index.d.ts#REGION_POINT_TABLE
+### .#REGION_POINT_TABLE
 export declare const REGION_POINT_TABLE: Readonly<Record<string, readonly [lat: number, lon: number, geonameId: string, city: string]>>;
 
-### build/index.d.ts#RegionAlias
+### .#RegionAlias
 interface RegionAlias {
   readonly name: string;
   readonly admin1?: string | undefined;
   readonly reason: string;
 }
 
-### build/index.d.ts#RegionPlace
+### .#RegionPlace
 interface RegionPlace {
   readonly key: string;
   readonly country: string;
@@ -872,7 +872,7 @@ interface RegionPlace {
   readonly admin1?: string | undefined;
 }
 
-### build/index.d.ts#RegionPointsSource
+### .#RegionPointsSource
 interface RegionPointsSource {
   readonly name: string;
   readonly url: string;
@@ -881,46 +881,46 @@ interface RegionPointsSource {
   readonly attribution: string;
 }
 
-### build/index.d.ts#SECRET_MARK
+### .#SECRET_MARK
 export declare const SECRET_MARK = "[secret]";
 
-### build/index.d.ts#SOURCE_TERMS
+### .#SOURCE_TERMS
 export declare const SOURCE_TERMS: readonly SourceTerms[];
 
-### build/index.d.ts#VULTR_PLANS
+### .#VULTR_PLANS
 export declare const VULTR_PLANS: PlanProvider;
 
-### build/index.d.ts#VULTR_SOURCE
+### .#VULTR_SOURCE
 export declare const VULTR_SOURCE = "vultr";
 
-### build/index.d.ts#VULTR_TERMS
+### .#VULTR_TERMS
 export declare const VULTR_TERMS: SourceTerms;
 
-### build/index.d.ts#azureNextPage
+### .#azureNextPage
 export declare function azureNextPage(answer: unknown): string | null;
 
-### build/index.d.ts#azurePricesUrl
+### .#azurePricesUrl
 export declare function azurePricesUrl(filter: AzureFilter, currency?: string): string;
 
-### build/index.d.ts#azureRegion
+### .#azureRegion
 export declare function azureRegion(name: string | undefined): AzureRegion | undefined;
 
-### build/index.d.ts#azureRegionsDataText
+### .#azureRegionsDataText
 export declare function azureRegionsDataText(source: AzureRegionsSource, regions: readonly AzureRegion[]): string;
 
-### build/index.d.ts#azureUnit
+### .#azureUnit
 export declare function azureUnit(unitOfMeasure: string): AzureUnit | undefined;
 
-### build/index.d.ts#azureVmOs
+### .#azureVmOs
 export declare function azureVmOs(productName: string): "windows" | "linux";
 
-### build/index.d.ts#azureVmSize
+### .#azureVmSize
 export declare function azureVmSize(armSkuName: string | undefined): AzureVmSize | undefined;
 
-### build/index.d.ts#bestBuyCondition
+### .#bestBuyCondition
 export declare function bestBuyCondition(condition: unknown, preowned: unknown): Condition;
 
-### build/index.d.ts#blsRequest
+### .#blsRequest
 export declare function blsRequest(series: readonly string[], years?: {
   readonly start: number;
   readonly end: number;
@@ -931,132 +931,132 @@ export declare function blsRequest(series: readonly string[], years?: {
   readonly body: string;
 };
 
-### build/index.d.ts#checkKrogerLocation
+### .#checkKrogerLocation
 export declare function checkKrogerLocation(locationId: string): string;
 
-### build/index.d.ts#createAzureClient
+### .#createAzureClient
 export declare function createAzureClient<S extends Signal>(options: AzureClientOptions<S>): AzureClient<S>;
 
-### build/index.d.ts#createBestBuyClient
+### .#createBestBuyClient
 export declare function createBestBuyClient<S extends Signal>(options: BestBuyClientOptions<S>): BestBuyClient<S>;
 
-### build/index.d.ts#createBlsClient
+### .#createBlsClient
 export declare function createBlsClient<S extends Signal>(options: BlsClientOptions<S>): BlsClient<S>;
 
-### build/index.d.ts#createDigiKeyClient
+### .#createDigiKeyClient
 export declare function createDigiKeyClient<S extends Signal>(options: DigiKeyClientOptions<S>): DigiKeyClient<S>;
 
-### build/index.d.ts#createEbayClient
+### .#createEbayClient
 export declare function createEbayClient<S extends Signal>(options: EbayClientOptions<S>): EbayClient<S>;
 
-### build/index.d.ts#createKrogerClient
+### .#createKrogerClient
 export declare function createKrogerClient<S extends Signal>(options: KrogerClientOptions<S>): KrogerClient<S>;
 
-### build/index.d.ts#createKrogerLocationClient
+### .#createKrogerLocationClient
 export declare function createKrogerLocationClient<S extends Signal>(options: KrogerLocationClientOptions<S>): KrogerLocationClient<S>;
 
-### build/index.d.ts#createPlanClient
+### .#createPlanClient
 export declare function createPlanClient<S extends Signal>(options: PlanClientOptions<S>): PlanClient<S>;
 
-### build/index.d.ts#divisionsOf
+### .#divisionsOf
 export declare function divisionsOf(rows: readonly {
   readonly country: string;
   readonly code: string;
   readonly name: string;
 }[]): Map<string, Set<string>>;
 
-### build/index.d.ts#ebayCondition
+### .#ebayCondition
 export declare function ebayCondition(conditionId: unknown): Condition;
 
-### build/index.d.ts#isAzurePricesUrl
+### .#isAzurePricesUrl
 export declare function isAzurePricesUrl(link: string): boolean;
 
-### build/index.d.ts#krogerGtin
+### .#krogerGtin
 export declare function krogerGtin(productId: unknown): string | null;
 
-### build/index.d.ts#linodePlace
+### .#linodePlace
 export declare function linodePlace(id: string, label: string, country: string): RegionPlace;
 
-### build/index.d.ts#parseAzureRegionsPage
+### .#parseAzureRegionsPage
 export declare function parseAzureRegionsPage(html: string): AzureRegionsResult;
 
-### build/index.d.ts#parseAzureRetailPricePages
+### .#parseAzureRetailPricePages
 export declare function parseAzureRetailPricePages(answers: readonly unknown[], at: string): MeteredParseResult;
 
-### build/index.d.ts#parseAzureRetailPrices
+### .#parseAzureRetailPrices
 export declare function parseAzureRetailPrices(answer: unknown, at: string): MeteredParseResult;
 
-### build/index.d.ts#parseAzureSizeTables
+### .#parseAzureSizeTables
 export declare function parseAzureSizeTables(markdown: string): AzureSizeTablesResult;
 
-### build/index.d.ts#parseBestBuyOpenBox
+### .#parseBestBuyOpenBox
 export declare function parseBestBuyOpenBox(answer: unknown, at: string): ParseResult;
 
-### build/index.d.ts#parseBestBuyProduct
+### .#parseBestBuyProduct
 export declare function parseBestBuyProduct(answer: unknown, at: string): ParseResult;
 
-### build/index.d.ts#parseBestBuyProducts
+### .#parseBestBuyProducts
 export declare function parseBestBuyProducts(answer: unknown, at: string): ParseResult;
 
-### build/index.d.ts#parseBlsSeries
+### .#parseBlsSeries
 export declare function parseBlsSeries(json: unknown, at: string, known?: readonly BlsSeries[]): AverageParseResult;
 
-### build/index.d.ts#parseDigiKeyKeywordSearch
+### .#parseDigiKeyKeywordSearch
 export declare function parseDigiKeyKeywordSearch(answer: unknown, at: string): ParseResult;
 
-### build/index.d.ts#parseDigiKeyProductDetails
+### .#parseDigiKeyProductDetails
 export declare function parseDigiKeyProductDetails(answer: unknown, at: string): ParseResult;
 
-### build/index.d.ts#parseEbayItem
+### .#parseEbayItem
 export declare function parseEbayItem(answer: unknown, at: string): ParseResult;
 
-### build/index.d.ts#parseEbaySearch
+### .#parseEbaySearch
 export declare function parseEbaySearch(answer: unknown, at: string): ParseResult;
 
-### build/index.d.ts#parseGeoNamesCities
+### .#parseGeoNamesCities
 export declare function parseGeoNamesCities(text: string): GeoNamesCity[];
 
-### build/index.d.ts#parseKrogerLocation
+### .#parseKrogerLocation
 export declare function parseKrogerLocation(answer: unknown): KrogerLocationsResult;
 
-### build/index.d.ts#parseKrogerLocations
+### .#parseKrogerLocations
 export declare function parseKrogerLocations(answer: unknown): KrogerLocationsResult;
 
-### build/index.d.ts#parseKrogerProduct
+### .#parseKrogerProduct
 export declare function parseKrogerProduct(answer: unknown, at: string, locationId: string): ParseResult;
 
-### build/index.d.ts#parseKrogerProducts
+### .#parseKrogerProducts
 export declare function parseKrogerProducts(answer: unknown, at: string, locationId: string): ParseResult;
 
-### build/index.d.ts#parsePlanLists
+### .#parsePlanLists
 export declare function parsePlanLists(provider: PlanProvider, answers: PlanAnswers, at: string): MeteredParseResult;
 
-### build/index.d.ts#parsePlanProvider
+### .#parsePlanProvider
 export declare function parsePlanProvider(value: unknown): PlanProviderRead;
 
-### build/index.d.ts#placeKey
+### .#placeKey
 export declare function placeKey(name: string): string;
 
-### build/index.d.ts#placeRegions
+### .#placeRegions
 export declare function placeRegions(places: readonly RegionPlace[], cities: readonly GeoNamesCity[], divisions: ReadonlyMap<string, ReadonlySet<string>>, aliases?: Readonly<Record<string, RegionAlias>>): PlaceResult;
 
-### build/index.d.ts#planListUrl
+### .#planListUrl
 export declare function planListUrl(provider: PlanProvider, read: PlanListRead, after?: string): string;
 
-### build/index.d.ts#planNextPage
+### .#planNextPage
 export declare function planNextPage(read: PlanListRead, answer: unknown, page: number): PlanNextPage;
 
-### build/index.d.ts#planProviderSchema
+### .#planProviderSchema
 export declare const planProviderSchema: z.ZodType<PlanProvider>;
 
-### build/index.d.ts#redact
+### .#redact
 export declare function redact(text: string, secrets: readonly string[]): string;
 
-### build/index.d.ts#regionPoint
+### .#regionPoint
 export declare function regionPoint(provider: string, region: string): {
   readonly lat: number;
   readonly lon: number;
 } | undefined;
 
-### build/index.d.ts#regionPointsDataText
+### .#regionPointsDataText
 export declare function regionPointsDataText(sources: readonly RegionPointsSource[], placed: readonly PlacedRegion[]): string;
