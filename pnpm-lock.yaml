@@ -347,7 +347,7 @@ importers:
         version: 0.1.8
       '@mark1russell7/strategy-space':
         specifier: ^0.1.0
-        version: 0.1.3
+        version: 0.1.4
       '@mark1russell7/vex':
         specifier: ^0.19.1
         version: 0.19.1(zod@4.6.7)
@@ -363,7 +363,7 @@ importers:
         version: 8.0.0
       '@mark1russell7/stock':
         specifier: ^0.4.0
-        version: 0.4.3(zod@4.6.7)
+        version: 0.4.4(zod@4.6.7)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.12
@@ -1060,16 +1060,16 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/stock@0.4.3':
-    resolution: {integrity: sha512-H2XHJb0xM72koBb6iNycxNvyvRZcGEQ2yIXR+GYKLkVBI7i3UEexVJw0SX2u/L+Gxg1BcnQHrn4hV1SYKsysZw==}
+  '@mark1russell7/stock@0.4.4':
+    resolution: {integrity: sha512-8UbjfQB0dvcGoOT8F+5R3q70p3OKsA+ylD0QXYeMz3Mpxm6xWtcdt38eIlzeNv6U/hlFl4eFGg85WMYXtwGCRA==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/strategy-search@0.1.8':
     resolution: {integrity: sha512-cueuWf8gxId6VEO2F8V/KEstMkPiG51HM4WnYWLk1u/WFfoe1LqE6KaTob0TqNw3gahpxIuOFLfoBH+2AceSvw==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/strategy-space@0.1.3':
-    resolution: {integrity: sha512-d4CjXn9fVxMqTJXcuk5C8rVc8B/fPbZkeL9nsZTyLGLnuzaXl4mUHMJXxzV1zkhQKZnMnvY27WDSOO0mAPtdFQ==}
+  '@mark1russell7/strategy-space@0.1.4':
+    resolution: {integrity: sha512-nuye2ygRYh6QamsurGcox+ZDdQliT1aPTO8YoGCmmOiMeOv4mNkVdc+uZzXkZ6ilsHXcWFuMtT/4eFJG+k1tfQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/template-cli@0.2.0':
@@ -2895,7 +2895,7 @@ snapshots:
       '@mark1russell7/files': 0.0.13
       js-tokens: 10.0.3
 
-  '@mark1russell7/stock@0.4.3(zod@4.6.7)':
+  '@mark1russell7/stock@0.4.4(zod@4.6.7)':
     dependencies:
       '@mark1russell7/algebra': 0.9.18(zod@4.6.7)
       '@mark1russell7/rigor-generators': 0.2.10
@@ -2905,9 +2905,9 @@ snapshots:
   '@mark1russell7/strategy-search@0.1.8':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/strategy-space': 0.1.3
+      '@mark1russell7/strategy-space': 0.1.4
 
-  '@mark1russell7/strategy-space@0.1.3':
+  '@mark1russell7/strategy-space@0.1.4':
     dependencies:
       '@mark1russell7/rigor-generators': 0.2.10
       '@mark1russell7/rigor-statistics': 0.2.45
